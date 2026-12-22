@@ -1,0 +1,66 @@
+{
+  "fixtureOnly": true,
+  "results": [
+    {
+      "test": "mobile 102 preview",
+      "passed": true
+    },
+    {
+      "test": "mobile 103 preview",
+      "passed": true
+    },
+    {
+      "test": "mobile 104 preview",
+      "passed": true
+    },
+    {
+      "test": "mobile real empty public ledger and source/block",
+      "passed": true
+    },
+    {
+      "test": "mobile real 401 without mock fallback",
+      "passed": true
+    },
+    {
+      "test": "mobile real 403 without mock fallback",
+      "passed": true
+    },
+    {
+      "test": "mobile real 503 without mock fallback",
+      "passed": true
+    },
+    {
+      "test": "PC district mock layout",
+      "passed": true
+    },
+    {
+      "test": "PC bank-a mock layout",
+      "passed": true
+    },
+    {
+      "test": "PC bank-h mock layout",
+      "passed": true
+    },
+    {
+      "test": "PC bank-b mock layout",
+      "passed": true
+    },
+    {
+      "test": "PC bok mock layout",
+      "passed": true
+    },
+    {
+      "test": "PC miyuol mock layout",
+      "passed": true
+    },
+    {
+      "test": "PC vendor mock layout",
+      "passed": true
+    },
+    {
+      "test": "PC operator mock layout",
+      "passed": true
+    }
+  ],
+  "pageErrors": []
+}

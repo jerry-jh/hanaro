@@ -1,0 +1,6066 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hanaro Shared Parking Backend",
+    "description": "Role-checked action jobs with optional, explicitly gated GIWA Sepolia signing, dispatch and receipt tracking. Writes remain disabled unless deployment and operator safeguards are all configured.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/actions": {
+      "get": {
+        "tags": [
+          "actions"
+        ],
+        "summary": "Get Actions",
+        "operationId": "get_actions_v1_actions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/ledger/{building_id}": {
+      "get": {
+        "tags": [
+          "ledger"
+        ],
+        "summary": "Get Ledger",
+        "operationId": "get_ledger_v1_ledger__building_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          },
+          {},
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "member",
+                "public"
+              ],
+              "type": "string",
+              "default": "member",
+              "title": "View"
+            }
+          },
+          {
+            "name": "include_activity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Activity"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "from_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Block"
+            }
+          },
+          {
+            "name": "to_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Block"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LedgerResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "description": "Default view requires Bearer. Only view=public permits anonymous, redacted activity."
+      }
+    },
+    "/v1/actions/{action}": {
+      "post": {
+        "tags": [
+          "actions"
+        ],
+        "summary": "Create Action",
+        "operationId": "create_action_v1_actions__action__post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Action"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Get Job",
+        "operationId": "get_job_v1_jobs__job_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/dispatch": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Dispatch Job",
+        "operationId": "dispatch_job_v1_jobs__job_id__dispatch_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/demo/clock": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Clock",
+        "operationId": "clock_v1_demo_clock_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Building Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClockResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/policy": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Policy",
+        "operationId": "policy_v1_buildings__building_id__policy_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "from_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Block"
+            }
+          },
+          {
+            "name": "to_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Block"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GovernanceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/proposals/{proposal_id}": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Proposal",
+        "operationId": "proposal_v1_buildings__building_id__proposals__proposal_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 115792089237316195423570985008687907853269984665640564039457584007913129639935,
+              "minimum": 1,
+              "title": "Proposal Id"
+            }
+          },
+          {
+            "name": "from_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Block"
+            }
+          },
+          {
+            "name": "to_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Block"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProposalResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/policy/rules/{purpose}": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Rule",
+        "operationId": "rule_v1_buildings__building_id__policy_rules__purpose__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{64}$",
+              "title": "Purpose"
+            }
+          },
+          {
+            "name": "recipient",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^0x[0-9a-fA-F]{40}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Recipient"
+            }
+          },
+          {
+            "name": "from_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Block"
+            }
+          },
+          {
+            "name": "to_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Block"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuleResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/requests/{request_id}": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Payment",
+        "operationId": "payment_v1_buildings__building_id__requests__request_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 115792089237316195423570985008687907853269984665640564039457584007913129639935,
+              "minimum": 1,
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "from_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Block"
+            }
+          },
+          {
+            "name": "to_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Block"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentReadResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/support": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Support",
+        "operationId": "support_v1_buildings__building_id__support_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "from_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Block"
+            }
+          },
+          {
+            "name": "to_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Block"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/claims/{program}/{period}": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Claim",
+        "operationId": "claim_v1_buildings__building_id__claims__program___period__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "program",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Program"
+            }
+          },
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 999912,
+              "minimum": 197002,
+              "title": "Period"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/support/history": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Support History",
+        "operationId": "support_history_v1_buildings__building_id__support_history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportHistoryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/claims/{program}/{period}/history": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Claim History",
+        "operationId": "claim_history_v1_buildings__building_id__claims__program___period__history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "program",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Program"
+            }
+          },
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 999912,
+              "minimum": 197002,
+              "title": "Period"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportHistoryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/proposals/{proposal_id}/history": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Proposal History",
+        "operationId": "proposal_history_v1_buildings__building_id__proposals__proposal_id__history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 115792089237316195423570985008687907853269984665640564039457584007913129639935,
+              "minimum": 1,
+              "title": "Proposal Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "from_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Block"
+            }
+          },
+          {
+            "name": "to_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Block"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessHistoryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/requests/{request_id}/history": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Payment History",
+        "operationId": "payment_history_v1_buildings__building_id__requests__request_id__history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 115792089237316195423570985008687907853269984665640564039457584007913129639935,
+              "minimum": 1,
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "from_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From Block"
+            }
+          },
+          {
+            "name": "to_block",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To Block"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessHistoryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/audit": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Building Audit",
+        "operationId": "building_audit_v1_buildings__building_id__audit_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/jobs/{job_id}/audit": {
+      "get": {
+        "tags": [
+          "business reads"
+        ],
+        "summary": "Job Audit",
+        "operationId": "job_audit_v1_jobs__job_id__audit_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/settlement/deposit-confirmation": {
+      "post": {
+        "tags": [
+          "settlements"
+        ],
+        "summary": "Confirm Deposit",
+        "operationId": "confirm_deposit_v1_buildings__building_id__settlement_deposit_confirmation_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DepositConfirmationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepositConfirmationResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/settlement": {
+      "get": {
+        "tags": [
+          "settlements"
+        ],
+        "summary": "Settlement View",
+        "operationId": "settlement_view_v1_buildings__building_id__settlement_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "settlement_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "title": "Settlement Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementReadResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/buildings/{building_id}/settlement/history": {
+      "get": {
+        "tags": [
+          "settlements"
+        ],
+        "summary": "Settlement History",
+        "operationId": "settlement_history_v1_buildings__building_id__settlement_history_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "building_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Building Id"
+            }
+          },
+          {
+            "name": "settlement_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32,
+              "title": "Settlement Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettlementHistoryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionCreateRequest": {
+        "properties": {
+          "building_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Building Id"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "building_id",
+          "payload"
+        ],
+        "title": "ActionCreateRequest"
+      },
+      "ActionInfo": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "allowed_roles": {
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "type": "array",
+            "title": "Allowed Roles"
+          },
+          "contract": {
+            "type": "string",
+            "title": "Contract"
+          },
+          "function": {
+            "type": "string",
+            "title": "Function"
+          },
+          "signer_role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Role"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "execution": {
+            "type": "string",
+            "const": "dispatch",
+            "title": "Execution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "allowed_roles",
+          "contract",
+          "function",
+          "signer_role",
+          "execution"
+        ],
+        "title": "ActionInfo"
+      },
+      "ActionsResponse": {
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionInfo"
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "chain_writes_enabled": {
+            "type": "boolean",
+            "title": "Chain Writes Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actions",
+          "chain_writes_enabled"
+        ],
+        "title": "ActionsResponse"
+      },
+      "ApiError": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ApiError"
+      },
+      "ApiErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ApiErrorResponse"
+      },
+      "ApprovalRead": {
+        "properties": {
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved"
+          }
+        },
+        "type": "object",
+        "required": [
+          "address",
+          "approved"
+        ],
+        "title": "ApprovalRead"
+      },
+      "AuditEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Id"
+          },
+          "actor_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Role"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "outcome": {
+            "type": "string",
+            "title": "Outcome"
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code"
+          },
+          "tx_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tx Hash"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "job_id",
+          "actor_role",
+          "action",
+          "outcome",
+          "reason_code",
+          "tx_hash",
+          "details",
+          "recorded_at"
+        ],
+        "title": "AuditEntry"
+      },
+      "AuditResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "database",
+            "title": "Source",
+            "default": "database"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/AuditEntry"
+            },
+            "type": "array",
+            "title": "Entries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "building_id",
+          "chain_id",
+          "limit",
+          "offset",
+          "has_more",
+          "entries"
+        ],
+        "title": "AuditResponse"
+      },
+      "BusinessHistoryResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain+database",
+            "title": "Source",
+            "default": "chain+database"
+          },
+          "business_kind": {
+            "type": "string",
+            "enum": [
+              "proposal",
+              "payment"
+            ],
+            "title": "Business Kind"
+          },
+          "business_id": {
+            "type": "string",
+            "title": "Business Id"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProposalResponse"
+              },
+              {
+                "$ref": "#/components/schemas/PaymentReadResponse"
+              }
+            ],
+            "title": "State"
+          },
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/JobResponse"
+            },
+            "type": "array",
+            "title": "Jobs"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          }
+        },
+        "type": "object",
+        "required": [
+          "business_kind",
+          "business_id",
+          "state",
+          "jobs",
+          "limit",
+          "offset",
+          "has_more"
+        ],
+        "title": "BusinessHistoryResponse"
+      },
+      "ClaimResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain",
+            "title": "Source",
+            "default": "chain"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "demo_timestamp": {
+            "type": "integer",
+            "title": "Demo Timestamp"
+          },
+          "demo_period": {
+            "type": "integer",
+            "title": "Demo Period"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit",
+            "default": "KRW"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          },
+          "building_wallet": {
+            "type": "string",
+            "title": "Building Wallet"
+          },
+          "program": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Program"
+          },
+          "period": {
+            "type": "integer",
+            "title": "Period"
+          },
+          "exists": {
+            "type": "boolean",
+            "title": "Exists"
+          },
+          "first": {
+            "type": "integer",
+            "title": "First"
+          },
+          "second": {
+            "type": "integer",
+            "title": "Second"
+          },
+          "first_meaning": {
+            "type": "string",
+            "title": "First Meaning"
+          },
+          "second_meaning": {
+            "type": "string",
+            "title": "Second Meaning"
+          },
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Missing",
+              "Recorded",
+              "Held",
+              "Rejected",
+              "Approved",
+              "Issued"
+            ],
+            "title": "Status"
+          },
+          "status_code": {
+            "type": "integer",
+            "title": "Status Code"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code"
+          },
+          "issued_amount": {
+            "type": "integer",
+            "title": "Issued Amount"
+          },
+          "voucher_balance": {
+            "type": "integer",
+            "title": "Voucher Balance"
+          },
+          "unallocated_budget": {
+            "type": "integer",
+            "title": "Unallocated Budget"
+          },
+          "budget_scope": {
+            "type": "string",
+            "const": "program_global_unallocated",
+            "title": "Budget Scope",
+            "default": "program_global_unallocated"
+          },
+          "expiry": {
+            "type": "integer",
+            "title": "Expiry"
+          },
+          "expired": {
+            "type": "boolean",
+            "title": "Expired"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "building_id",
+          "block_number",
+          "block_hash",
+          "confirmations",
+          "demo_timestamp",
+          "demo_period",
+          "building_wallet",
+          "program",
+          "period",
+          "exists",
+          "first",
+          "second",
+          "first_meaning",
+          "second_meaning",
+          "amount",
+          "status",
+          "status_code",
+          "reason",
+          "issued_amount",
+          "voucher_balance",
+          "unallocated_budget",
+          "expiry",
+          "expired"
+        ],
+        "title": "ClaimResponse"
+      },
+      "ClockResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain",
+            "title": "Source",
+            "default": "chain"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "demo_timestamp": {
+            "type": "integer",
+            "title": "Demo Timestamp"
+          },
+          "demo_period": {
+            "type": "integer",
+            "title": "Demo Period"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit",
+            "default": "KRW"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          },
+          "timestamp": {
+            "type": "integer",
+            "title": "Timestamp"
+          },
+          "period": {
+            "type": "integer",
+            "title": "Period"
+          },
+          "timezone": {
+            "type": "string",
+            "const": "UTC+09:00",
+            "title": "Timezone",
+            "default": "UTC+09:00"
+          },
+          "operator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator"
+          },
+          "operator_visible": {
+            "type": "boolean",
+            "title": "Operator Visible"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "building_id",
+          "block_number",
+          "block_hash",
+          "confirmations",
+          "demo_timestamp",
+          "demo_period",
+          "timestamp",
+          "period",
+          "operator",
+          "operator_visible"
+        ],
+        "title": "ClockResponse"
+      },
+      "DepositConfirmationRequest": {
+        "properties": {
+          "settlement_id": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Settlement Id"
+          },
+          "amount": {
+            "type": "integer",
+            "maximum": 1.157920892373162e+77,
+            "exclusiveMinimum": 0.0,
+            "title": "Amount"
+          },
+          "reference": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+            "title": "Reference"
+          },
+          "simulation_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulation Only"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "settlement_id",
+          "amount",
+          "reference",
+          "simulation_only"
+        ],
+        "title": "DepositConfirmationRequest"
+      },
+      "DepositConfirmationResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "database",
+            "title": "Source",
+            "default": "database"
+          },
+          "settlement_id_hex": {
+            "type": "string",
+            "title": "Settlement Id Hex"
+          },
+          "confirmation_kind": {
+            "type": "string",
+            "const": "demo_evidence_only",
+            "title": "Confirmation Kind",
+            "default": "demo_evidence_only"
+          },
+          "simulation_only": {
+            "type": "boolean",
+            "const": true,
+            "title": "Simulation Only",
+            "default": true
+          },
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "actor_role": {
+            "type": "string",
+            "const": "bankA",
+            "title": "Actor Role",
+            "default": "bankA"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "settlement_id_hex",
+          "amount",
+          "reference",
+          "recorded_at"
+        ],
+        "title": "DepositConfirmationResponse"
+      },
+      "EnrollmentRead": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "None",
+              "OperatingSubsidy",
+              "FacilityImprovement"
+            ],
+            "title": "Mode"
+          },
+          "spaces": {
+            "type": "integer",
+            "title": "Spaces"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "enrolled": {
+            "type": "boolean",
+            "title": "Enrolled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "spaces",
+          "start",
+          "end",
+          "enrolled"
+        ],
+        "title": "EnrollmentRead"
+      },
+      "EventReference": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "chain_log",
+              "database_receipt"
+            ],
+            "title": "Source"
+          },
+          "event": {
+            "type": "string",
+            "title": "Event"
+          },
+          "tx_hash": {
+            "type": "string",
+            "title": "Tx Hash"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "log_index": {
+            "type": "integer",
+            "title": "Log Index"
+          },
+          "recorded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "event",
+          "tx_hash",
+          "block_number",
+          "block_hash",
+          "log_index"
+        ],
+        "title": "EventReference"
+      },
+      "EventWindow": {
+        "properties": {
+          "from_block": {
+            "type": "integer",
+            "title": "From Block"
+          },
+          "to_block": {
+            "type": "integer",
+            "title": "To Block"
+          },
+          "full_history": {
+            "type": "boolean",
+            "const": false,
+            "title": "Full History",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_block",
+          "to_block"
+        ],
+        "title": "EventWindow"
+      },
+      "GovernanceResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain",
+            "title": "Source",
+            "default": "chain"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "demo_timestamp": {
+            "type": "integer",
+            "title": "Demo Timestamp"
+          },
+          "demo_period": {
+            "type": "integer",
+            "title": "Demo Period"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit",
+            "default": "KRW"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          },
+          "active_policy_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Policy Id"
+          },
+          "current_proposal_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Proposal Id"
+          },
+          "owner_count": {
+            "type": "integer",
+            "title": "Owner Count"
+          },
+          "total_weight": {
+            "type": "integer",
+            "title": "Total Weight"
+          },
+          "caller_voting_eligible": {
+            "type": "boolean",
+            "title": "Caller Voting Eligible"
+          },
+          "event_window": {
+            "$ref": "#/components/schemas/EventWindow"
+          },
+          "current_proposal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProposalRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "active_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProposalRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "building_id",
+          "block_number",
+          "block_hash",
+          "confirmations",
+          "demo_timestamp",
+          "demo_period",
+          "active_policy_id",
+          "current_proposal_id",
+          "owner_count",
+          "total_weight",
+          "caller_voting_eligible",
+          "event_window",
+          "current_proposal",
+          "active_policy"
+        ],
+        "title": "GovernanceResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "database": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
+            "title": "Database"
+          },
+          "chain": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "not_configured",
+              "unavailable",
+              "misconfigured"
+            ],
+            "title": "Chain"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "ready",
+          "database",
+          "chain",
+          "chain_id"
+        ],
+        "title": "HealthResponse"
+      },
+      "JobResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CREATED",
+              "SIGNED",
+              "SUBMITTED",
+              "CONFIRMED",
+              "REVERTED",
+              "PRECHECK_FAILED",
+              "SUBMISSION_UNKNOWN"
+            ],
+            "title": "Status"
+          },
+          "execution": {
+            "type": "string",
+            "const": "dispatch",
+            "title": "Execution",
+            "default": "dispatch"
+          },
+          "actor_role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "contract": {
+            "type": "string",
+            "title": "Contract"
+          },
+          "function": {
+            "type": "string",
+            "title": "Function"
+          },
+          "contract_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Address"
+          },
+          "signer_role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Role"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "signer_address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signer Address"
+          },
+          "nonce": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nonce"
+          },
+          "tx_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tx Hash"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "proposal_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Id"
+          },
+          "target_proposal_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Proposal Id"
+          },
+          "target_request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Request Id"
+          },
+          "program": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Program"
+          },
+          "claim_period": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claim Period"
+          },
+          "claim_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claim Id"
+          },
+          "approval_job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Job Id"
+          },
+          "audit_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audit Url"
+          },
+          "precheck_selector": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precheck Selector"
+          },
+          "error_selector": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Selector"
+          },
+          "error_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Name"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "receipt_status": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receipt Status"
+          },
+          "block_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations",
+            "default": 0
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receipt"
+          },
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "signed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed At"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          },
+          "confirmed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "building_id",
+          "action",
+          "status",
+          "actor_role",
+          "chain_id",
+          "contract",
+          "function",
+          "signer_role",
+          "created_at"
+        ],
+        "title": "JobResponse"
+      },
+      "LedgerActivityPage": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain+database",
+            "title": "Source",
+            "default": "chain+database"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "demo_timestamp": {
+            "type": "integer",
+            "title": "Demo Timestamp"
+          },
+          "demo_period": {
+            "type": "integer",
+            "title": "Demo Period"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit",
+            "default": "KRW"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "public",
+              "resident",
+              "institution"
+            ],
+            "title": "Audience"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerActivityRead"
+            },
+            "type": "array",
+            "title": "Entries"
+          },
+          "event_window": {
+            "$ref": "#/components/schemas/EventWindow"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "database_scan_limit": {
+            "type": "integer",
+            "title": "Database Scan Limit",
+            "default": 201
+          },
+          "database_window": {
+            "type": "string",
+            "const": "latest_records_not_pinned_to_chain_block",
+            "title": "Database Window",
+            "default": "latest_records_not_pinned_to_chain_block"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "building_id",
+          "block_number",
+          "block_hash",
+          "confirmations",
+          "demo_timestamp",
+          "demo_period",
+          "audience",
+          "entries",
+          "event_window",
+          "limit",
+          "offset",
+          "has_more"
+        ],
+        "title": "LedgerActivityPage"
+      },
+      "LedgerActivityRead": {
+        "properties": {
+          "entry_key": {
+            "type": "string",
+            "title": "Entry Key"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "none",
+              "deposit",
+              "payment",
+              "issue",
+              "return",
+              "budget_fund",
+              "budget_return"
+            ],
+            "title": "Effect"
+          },
+          "funds": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerFundRead"
+            },
+            "type": "array",
+            "title": "Funds"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "amount_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "chain_event",
+                  "database_request"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount Source"
+          },
+          "purpose": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "cleaning",
+                  "painting",
+                  "lighting",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purpose"
+          },
+          "program": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Program"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Id"
+          },
+          "business_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Kind"
+          },
+          "business_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Id"
+          },
+          "requested_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Role"
+          },
+          "signer_role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signer Role"
+          },
+          "job_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Status"
+          },
+          "chain_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chain Status"
+          },
+          "proof_status": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "reverted",
+              "pending",
+              "missing_receipt",
+              "missing_event",
+              "database_only"
+            ],
+            "title": "Proof Status"
+          },
+          "tx_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tx Hash"
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LedgerReceiptRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerEventRead"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "reason_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason Code"
+          },
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "demo_timestamp": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demo Timestamp"
+          },
+          "demo_time_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "receipt_block_end",
+                  "database_audit_snapshot"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demo Time Source"
+          },
+          "block_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Block Number"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "chain",
+              "database",
+              "chain+database"
+            ],
+            "title": "Source"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entry_key",
+          "action",
+          "category",
+          "effect",
+          "funds",
+          "proof_status",
+          "events",
+          "stage",
+          "source"
+        ],
+        "title": "LedgerActivityRead"
+      },
+      "LedgerBalance": {
+        "properties": {
+          "fund": {
+            "type": "string",
+            "enum": [
+              "parking_revenue",
+              "operating_voucher",
+              "incentive_voucher"
+            ],
+            "title": "Fund"
+          },
+          "amount": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Amount"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit"
+          },
+          "custody": {
+            "type": "string",
+            "title": "Custody"
+          },
+          "source": {
+            "type": "string",
+            "const": "chain",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fund",
+          "amount",
+          "unit",
+          "custody",
+          "source"
+        ],
+        "title": "LedgerBalance"
+      },
+      "LedgerEventRead": {
+        "properties": {
+          "contract": {
+            "type": "string",
+            "title": "Contract"
+          },
+          "event": {
+            "type": "string",
+            "title": "Event"
+          },
+          "log_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Log Index"
+          },
+          "values": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Values"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contract",
+          "event",
+          "values"
+        ],
+        "title": "LedgerEventRead"
+      },
+      "LedgerFundRead": {
+        "properties": {
+          "fund": {
+            "type": "string",
+            "title": "Fund"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fund"
+        ],
+        "title": "LedgerFundRead"
+      },
+      "LedgerReceiptRead": {
+        "properties": {
+          "status": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Status"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "gas_used": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gas Used"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "block_number",
+          "confirmations"
+        ],
+        "title": "LedgerReceiptRead"
+      },
+      "LedgerResponse": {
+        "properties": {
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "balances": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerBalance"
+            },
+            "type": "array",
+            "title": "Balances"
+          },
+          "settlements": {
+            "items": {
+              "$ref": "#/components/schemas/SettlementLedgerEntry"
+            },
+            "type": "array",
+            "title": "Settlements"
+          },
+          "source": {
+            "type": "string",
+            "const": "chain+database",
+            "title": "Source"
+          },
+          "activity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LedgerActivityPage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "building_id",
+          "chain_id",
+          "block_number",
+          "balances",
+          "settlements",
+          "source"
+        ],
+        "title": "LedgerResponse"
+      },
+      "PaymentReadResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain",
+            "title": "Source",
+            "default": "chain"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "demo_timestamp": {
+            "type": "integer",
+            "title": "Demo Timestamp"
+          },
+          "demo_period": {
+            "type": "integer",
+            "title": "Demo Period"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit",
+            "default": "KRW"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "request_id_source": {
+            "type": "string",
+            "const": "PaymentRequested",
+            "title": "Request Id Source",
+            "default": "PaymentRequested"
+          },
+          "amount": {
+            "type": "integer",
+            "title": "Amount"
+          },
+          "recipient": {
+            "type": "string",
+            "title": "Recipient"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "payment_source": {
+            "type": "string",
+            "enum": [
+              "ParkingRevenue",
+              "Voucher"
+            ],
+            "title": "Payment Source"
+          },
+          "created_period": {
+            "type": "integer",
+            "title": "Created Period"
+          },
+          "approval_count": {
+            "type": "integer",
+            "title": "Approval Count"
+          },
+          "approvals_required": {
+            "type": "integer",
+            "title": "Approvals Required"
+          },
+          "service_confirmed": {
+            "type": "boolean",
+            "title": "Service Confirmed"
+          },
+          "paid": {
+            "type": "boolean",
+            "title": "Paid"
+          },
+          "chain_status": {
+            "type": "string",
+            "enum": [
+              "AwaitingApproval",
+              "Ready",
+              "Paid"
+            ],
+            "title": "Chain Status"
+          },
+          "chain_status_code": {
+            "type": "integer",
+            "title": "Chain Status Code"
+          },
+          "approvals": {
+            "items": {
+              "$ref": "#/components/schemas/ApprovalRead"
+            },
+            "type": "array",
+            "title": "Approvals"
+          },
+          "request_event": {
+            "$ref": "#/components/schemas/EventReference"
+          },
+          "execution_event": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EventReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "event_window": {
+            "$ref": "#/components/schemas/EventWindow"
+          },
+          "related_jobs": {
+            "items": {
+              "$ref": "#/components/schemas/RelatedJobRead"
+            },
+            "type": "array",
+            "title": "Related Jobs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "building_id",
+          "block_number",
+          "block_hash",
+          "confirmations",
+          "demo_timestamp",
+          "demo_period",
+          "request_id",
+          "amount",
+          "recipient",
+          "purpose",
+          "payment_source",
+          "created_period",
+          "approval_count",
+          "approvals_required",
+          "service_confirmed",
+          "paid",
+          "chain_status",
+          "chain_status_code",
+          "approvals",
+          "request_event",
+          "execution_event",
+          "event_window"
+        ],
+        "title": "PaymentReadResponse"
+      },
+      "PolicyRuleRead": {
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "monthly_limit": {
+            "type": "integer",
+            "title": "Monthly Limit"
+          },
+          "approvals_required": {
+            "type": "integer",
+            "title": "Approvals Required"
+          },
+          "recipients": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Recipients"
+          }
+        },
+        "type": "object",
+        "required": [
+          "purpose",
+          "scope",
+          "monthly_limit",
+          "approvals_required",
+          "recipients"
+        ],
+        "title": "PolicyRuleRead"
+      },
+      "ProgramRead": {
+        "properties": {
+          "program": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Program"
+          },
+          "fund": {
+            "type": "string",
+            "enum": [
+              "operating_voucher",
+              "incentive_voucher"
+            ],
+            "title": "Fund"
+          },
+          "min_spaces": {
+            "type": "integer",
+            "title": "Min Spaces"
+          },
+          "rate": {
+            "type": "integer",
+            "title": "Rate"
+          },
+          "threshold_bps": {
+            "type": "integer",
+            "title": "Threshold Bps"
+          },
+          "cap": {
+            "type": "integer",
+            "title": "Cap"
+          },
+          "expiry": {
+            "type": "integer",
+            "title": "Expiry"
+          },
+          "expired": {
+            "type": "boolean",
+            "title": "Expired"
+          },
+          "voucher_balance": {
+            "type": "integer",
+            "title": "Voucher Balance"
+          },
+          "unallocated_budget": {
+            "type": "integer",
+            "title": "Unallocated Budget"
+          },
+          "budget_scope": {
+            "type": "string",
+            "const": "program_global_unallocated",
+            "title": "Budget Scope",
+            "default": "program_global_unallocated"
+          },
+          "allowed_scopes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowed Scopes"
+          },
+          "scopes_complete": {
+            "type": "boolean",
+            "title": "Scopes Complete"
+          }
+        },
+        "type": "object",
+        "required": [
+          "program",
+          "fund",
+          "min_spaces",
+          "rate",
+          "threshold_bps",
+          "cap",
+          "expiry",
+          "expired",
+          "voucher_balance",
+          "unallocated_budget",
+          "allowed_scopes",
+          "scopes_complete"
+        ],
+        "title": "ProgramRead"
+      },
+      "ProposalRead": {
+        "properties": {
+          "agreement_recorded": {
+            "type": "boolean",
+            "title": "Agreement Recorded",
+            "default": false
+          },
+          "decision_method": {
+            "type": "string",
+            "enum": [
+              "onchain_votes",
+              "representative_reported_agreement",
+              "unknown"
+            ],
+            "title": "Decision Method",
+            "default": "unknown"
+          },
+          "proposal_id": {
+            "type": "string",
+            "title": "Proposal Id"
+          },
+          "deadline": {
+            "type": "integer",
+            "title": "Deadline"
+          },
+          "votes": {
+            "type": "integer",
+            "title": "Votes"
+          },
+          "yes_count": {
+            "type": "integer",
+            "title": "Yes Count"
+          },
+          "yes_weight": {
+            "type": "integer",
+            "title": "Yes Weight"
+          },
+          "support_mode": {
+            "type": "string",
+            "enum": [
+              "None",
+              "OperatingSubsidy",
+              "FacilityImprovement"
+            ],
+            "title": "Support Mode"
+          },
+          "opening_terms": {
+            "type": "string",
+            "title": "Opening Terms"
+          },
+          "closed": {
+            "type": "boolean",
+            "title": "Closed"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "deadline_passed": {
+            "type": "boolean",
+            "title": "Deadline Passed"
+          },
+          "voting_open": {
+            "type": "boolean",
+            "title": "Voting Open"
+          },
+          "can_close": {
+            "type": "boolean",
+            "title": "Can Close"
+          },
+          "voters": {
+            "items": {
+              "$ref": "#/components/schemas/VoterRead"
+            },
+            "type": "array",
+            "title": "Voters"
+          },
+          "rules": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PolicyRuleRead"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rules"
+          },
+          "rules_complete": {
+            "type": "boolean",
+            "title": "Rules Complete"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "deadline",
+          "votes",
+          "yes_count",
+          "yes_weight",
+          "support_mode",
+          "opening_terms",
+          "closed",
+          "passed",
+          "deadline_passed",
+          "voting_open",
+          "can_close",
+          "voters",
+          "rules",
+          "rules_complete"
+        ],
+        "title": "ProposalRead"
+      },
+      "ProposalResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain",
+            "title": "Source",
+            "default": "chain"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "demo_timestamp": {
+            "type": "integer",
+            "title": "Demo Timestamp"
+          },
+          "demo_period": {
+            "type": "integer",
+            "title": "Demo Period"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit",
+            "default": "KRW"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          },
+          "owner_count": {
+            "type": "integer",
+            "title": "Owner Count"
+          },
+          "total_weight": {
+            "type": "integer",
+            "title": "Total Weight"
+          },
+          "active_policy_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Policy Id"
+          },
+          "caller_voting_eligible": {
+            "type": "boolean",
+            "title": "Caller Voting Eligible"
+          },
+          "event_window": {
+            "$ref": "#/components/schemas/EventWindow"
+          },
+          "proposal": {
+            "$ref": "#/components/schemas/ProposalRead"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "building_id",
+          "block_number",
+          "block_hash",
+          "confirmations",
+          "demo_timestamp",
+          "demo_period",
+          "owner_count",
+          "total_weight",
+          "active_policy_id",
+          "caller_voting_eligible",
+          "event_window",
+          "proposal"
+        ],
+        "title": "ProposalResponse"
+      },
+      "RelatedJobRead": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "source": {
+            "type": "string",
+            "const": "database",
+            "title": "Source",
+            "default": "database"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recorded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status",
+          "recorded_at"
+        ],
+        "title": "RelatedJobRead"
+      },
+      "Role": {
+        "type": "string",
+        "enum": [
+          "viewer",
+          "auditor",
+          "admin",
+          "platform",
+          "representative",
+          "owner1",
+          "owner2",
+          "owner3",
+          "owner4",
+          "owner5",
+          "owner6",
+          "owner7",
+          "owner8",
+          "bankA",
+          "bankH",
+          "bankC",
+          "bankD",
+          "bankB",
+          "district",
+          "operator",
+          "centralBank"
+        ],
+        "title": "Role"
+      },
+      "RuleResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain",
+            "title": "Source",
+            "default": "chain"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "demo_timestamp": {
+            "type": "integer",
+            "title": "Demo Timestamp"
+          },
+          "demo_period": {
+            "type": "integer",
+            "title": "Demo Period"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit",
+            "default": "KRW"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          },
+          "active_policy_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Policy Id"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "registered": {
+            "type": "boolean",
+            "title": "Registered"
+          },
+          "monthly_limit": {
+            "type": "integer",
+            "title": "Monthly Limit"
+          },
+          "paid_this_period": {
+            "type": "integer",
+            "title": "Paid This Period"
+          },
+          "approvals_required": {
+            "type": "integer",
+            "title": "Approvals Required"
+          },
+          "recipient": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient"
+          },
+          "recipient_allowed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipient Allowed"
+          },
+          "recipients": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recipients"
+          },
+          "recipients_complete": {
+            "type": "boolean",
+            "title": "Recipients Complete"
+          },
+          "event_window": {
+            "$ref": "#/components/schemas/EventWindow"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "building_id",
+          "block_number",
+          "block_hash",
+          "confirmations",
+          "demo_timestamp",
+          "demo_period",
+          "active_policy_id",
+          "purpose",
+          "scope",
+          "registered",
+          "monthly_limit",
+          "paid_this_period",
+          "approvals_required",
+          "recipient",
+          "recipient_allowed",
+          "recipients",
+          "recipients_complete",
+          "event_window"
+        ],
+        "title": "RuleResponse"
+      },
+      "SettlementChainResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain",
+            "title": "Source",
+            "default": "chain"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "demo_timestamp": {
+            "type": "integer",
+            "title": "Demo Timestamp"
+          },
+          "demo_period": {
+            "type": "integer",
+            "title": "Demo Period"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit",
+            "default": "KRW"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          },
+          "settlement_id": {
+            "type": "string",
+            "title": "Settlement Id"
+          },
+          "settlement_id_hex": {
+            "type": "string",
+            "title": "Settlement Id Hex"
+          },
+          "exists": {
+            "type": "boolean",
+            "title": "Exists"
+          },
+          "converted": {
+            "type": "boolean",
+            "title": "Converted"
+          },
+          "building_share": {
+            "type": "integer",
+            "title": "Building Share"
+          },
+          "vault_balance": {
+            "type": "integer",
+            "title": "Vault Balance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "building_id",
+          "block_number",
+          "block_hash",
+          "confirmations",
+          "demo_timestamp",
+          "demo_period",
+          "settlement_id",
+          "settlement_id_hex",
+          "exists",
+          "converted",
+          "building_share",
+          "vault_balance"
+        ],
+        "title": "SettlementChainResponse"
+      },
+      "SettlementHistoryResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain+database",
+            "title": "Source",
+            "default": "chain+database"
+          },
+          "state": {
+            "$ref": "#/components/schemas/SettlementReadResponse"
+          },
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/JobResponse"
+            },
+            "type": "array",
+            "title": "Jobs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "jobs"
+        ],
+        "title": "SettlementHistoryResponse"
+      },
+      "SettlementLedgerEntry": {
+        "properties": {
+          "settlement_id": {
+            "type": "string",
+            "title": "Settlement Id"
+          },
+          "period": {
+            "type": "integer",
+            "title": "Period"
+          },
+          "building_share": {
+            "type": "integer",
+            "title": "Building Share"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "SUBMITTED",
+              "CONVERTED",
+              "REVERTED"
+            ],
+            "title": "State"
+          },
+          "source": {
+            "type": "string",
+            "const": "database",
+            "title": "Source"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "settlement_id",
+          "period",
+          "building_share",
+          "state",
+          "source",
+          "created_at"
+        ],
+        "title": "SettlementLedgerEntry"
+      },
+      "SettlementReadResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain+database",
+            "title": "Source",
+            "default": "chain+database"
+          },
+          "record": {
+            "$ref": "#/components/schemas/SettlementRecordResponse"
+          },
+          "chain": {
+            "$ref": "#/components/schemas/SettlementChainResponse"
+          },
+          "amount_matches": {
+            "type": "boolean",
+            "title": "Amount Matches"
+          },
+          "submission_event": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EventReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversion_event": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EventReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversion_verified": {
+            "type": "boolean",
+            "title": "Conversion Verified"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          }
+        },
+        "type": "object",
+        "required": [
+          "record",
+          "chain",
+          "amount_matches",
+          "submission_event",
+          "conversion_event",
+          "conversion_verified"
+        ],
+        "title": "SettlementReadResponse"
+      },
+      "SettlementRecordResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "database",
+            "title": "Source",
+            "default": "database"
+          },
+          "record_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Record Id"
+          },
+          "period": {
+            "type": "integer",
+            "title": "Period"
+          },
+          "settlement_id": {
+            "type": "string",
+            "title": "Settlement Id"
+          },
+          "building_share": {
+            "type": "integer",
+            "title": "Building Share"
+          },
+          "gross_amount": {
+            "type": "integer",
+            "title": "Gross Amount"
+          },
+          "pg_fee_amount": {
+            "type": "integer",
+            "title": "Pg Fee Amount"
+          },
+          "net_amount": {
+            "type": "integer",
+            "title": "Net Amount"
+          },
+          "operator_share": {
+            "type": "integer",
+            "title": "Operator Share"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "submitter_role": {
+            "type": "string",
+            "const": "platform",
+            "title": "Submitter Role",
+            "default": "platform"
+          },
+          "offchain_reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offchain Reference"
+          },
+          "submit_job_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submit Job Id"
+          },
+          "convert_job_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Convert Job Id"
+          },
+          "deposit_confirmation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DepositConfirmationResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "record_id",
+          "period",
+          "settlement_id",
+          "building_share",
+          "gross_amount",
+          "pg_fee_amount",
+          "net_amount",
+          "operator_share",
+          "state",
+          "offchain_reference",
+          "submit_job_id",
+          "convert_job_id",
+          "deposit_confirmation"
+        ],
+        "title": "SettlementRecordResponse"
+      },
+      "SupportHistoryResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain+database",
+            "title": "Source",
+            "default": "chain+database"
+          },
+          "business_kind": {
+            "type": "string",
+            "enum": [
+              "support",
+              "claim"
+            ],
+            "title": "Business Kind"
+          },
+          "business_id": {
+            "type": "string",
+            "title": "Business Id"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SupportResponse"
+              },
+              {
+                "$ref": "#/components/schemas/ClaimResponse"
+              }
+            ],
+            "title": "State"
+          },
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/JobResponse"
+            },
+            "type": "array",
+            "title": "Jobs"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          }
+        },
+        "type": "object",
+        "required": [
+          "business_kind",
+          "business_id",
+          "state",
+          "jobs",
+          "limit",
+          "offset",
+          "has_more"
+        ],
+        "title": "SupportHistoryResponse"
+      },
+      "SupportResponse": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "chain",
+            "title": "Source",
+            "default": "chain"
+          },
+          "chain_id": {
+            "type": "integer",
+            "title": "Chain Id"
+          },
+          "building_id": {
+            "type": "string",
+            "title": "Building Id"
+          },
+          "block_number": {
+            "type": "integer",
+            "title": "Block Number"
+          },
+          "block_hash": {
+            "type": "string",
+            "title": "Block Hash"
+          },
+          "confirmations": {
+            "type": "integer",
+            "title": "Confirmations"
+          },
+          "demo_timestamp": {
+            "type": "integer",
+            "title": "Demo Timestamp"
+          },
+          "demo_period": {
+            "type": "integer",
+            "title": "Demo Period"
+          },
+          "unit": {
+            "type": "string",
+            "const": "KRW",
+            "title": "Unit",
+            "default": "KRW"
+          },
+          "unsupported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unsupported"
+          },
+          "building_wallet": {
+            "type": "string",
+            "title": "Building Wallet"
+          },
+          "active_support_mode": {
+            "type": "string",
+            "enum": [
+              "None",
+              "OperatingSubsidy",
+              "FacilityImprovement"
+            ],
+            "title": "Active Support Mode"
+          },
+          "application_mode": {
+            "type": "string",
+            "enum": [
+              "None",
+              "OperatingSubsidy",
+              "FacilityImprovement"
+            ],
+            "title": "Application Mode"
+          },
+          "registered_vault": {
+            "type": "boolean",
+            "title": "Registered Vault"
+          },
+          "enrollment": {
+            "$ref": "#/components/schemas/EnrollmentRead"
+          },
+          "programs": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramRead"
+            },
+            "type": "array",
+            "title": "Programs"
+          },
+          "balances": {
+            "items": {
+              "$ref": "#/components/schemas/LedgerBalance"
+            },
+            "type": "array",
+            "title": "Balances"
+          },
+          "event_window": {
+            "$ref": "#/components/schemas/EventWindow"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chain_id",
+          "building_id",
+          "block_number",
+          "block_hash",
+          "confirmations",
+          "demo_timestamp",
+          "demo_period",
+          "building_wallet",
+          "active_support_mode",
+          "application_mode",
+          "registered_vault",
+          "enrollment",
+          "programs",
+          "balances",
+          "event_window"
+        ],
+        "title": "SupportResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VoterRead": {
+        "properties": {
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "eligible": {
+            "type": "boolean",
+            "title": "Eligible"
+          },
+          "weight": {
+            "type": "integer",
+            "title": "Weight"
+          },
+          "voted": {
+            "type": "boolean",
+            "title": "Voted"
+          },
+          "support": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Support"
+          }
+        },
+        "type": "object",
+        "required": [
+          "address",
+          "eligible",
+          "weight",
+          "voted"
+        ],
+        "title": "VoterRead"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

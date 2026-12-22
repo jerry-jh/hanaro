@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-21T08:31:59.846092+00:00",
+  "results": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/ready",
+      "status": 404
+    },
+    {
+      "path": "/openapi.json",
+      "status": 200
+    },
+    {
+      "path": "/v1/ledger/building-1?view=public",
+      "status": 200
+    }
+  ]
+}

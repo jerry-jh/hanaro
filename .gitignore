@@ -1,0 +1,36 @@
+# Local secrets; only documented examples belong in Git.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies, builds and local runtime state.
+node_modules/
+.next/
+out/
+cache/
+broadcast/
+.vercel/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+*.log
+*.db
+*.sqlite
+*.sqlite3
+.local-kit/
+.evm-verification/
+*.local.json
+.npm-cache/
+.frontend-verification/
+.vscode/
+.DS_Store
+
+# Operational evidence stays local unless individually reviewed for publication.
+back/docs/verification/

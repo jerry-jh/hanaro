@@ -1,0 +1,1000 @@
+{
+  "verification": "actual local Anvil read through new ledger API; no new EVM writes",
+  "public_response": {
+    "building_id": "building-1",
+    "chain_id": 91342,
+    "block_number": 55,
+    "balances": [
+      {
+        "fund": "parking_revenue",
+        "amount": 13120,
+        "unit": "KRW",
+        "custody": "MockDepositToken (bank A) / SettlementVault",
+        "source": "chain"
+      },
+      {
+        "fund": "operating_voucher",
+        "amount": 0,
+        "unit": "KRW",
+        "custody": "VoucherIssuer / program 0",
+        "source": "chain"
+      },
+      {
+        "fund": "incentive_voucher",
+        "amount": 0,
+        "unit": "KRW",
+        "custody": "VoucherIssuer / program 1",
+        "source": "chain"
+      }
+    ],
+    "settlements": [],
+    "source": "chain+database",
+    "activity": {
+      "source": "chain+database",
+      "chain_id": 91342,
+      "building_id": "building-1",
+      "block_number": 55,
+      "block_hash": "0xbc58d8795650799b6e5c0bb4535b3ea6b327b31d204389e57c6f74d674d5f259",
+      "confirmations": 1,
+      "demo_timestamp": 1791417601,
+      "demo_period": 202610,
+      "unit": "KRW",
+      "unsupported": [
+        "bounded_window_not_full_history",
+        "external_failed_transactions_without_logs_or_jobs_not_discoverable"
+      ],
+      "audience": "public",
+      "entries": [
+        {
+          "entry_key": "6163f9edd9ed78459c8934bb",
+          "action": "confirm_settlement_deposit",
+          "category": "demo_deposit_confirmation",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": null,
+          "business_id": null,
+          "requested_role": "bankA",
+          "signer_role": null,
+          "job_status": null,
+          "chain_status": null,
+          "proof_status": "database_only",
+          "tx_hash": null,
+          "receipt": null,
+          "events": [],
+          "reason_code": "DEMO_EVIDENCE_ONLY",
+          "stage": "validation",
+          "demo_timestamp": null,
+          "demo_time_source": null,
+          "block_number": null,
+          "source": "database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "049da61032b7777932a59b33",
+          "action": "execute_payment",
+          "category": "parking_payment",
+          "effect": "payment",
+          "funds": [
+            {
+              "fund": "parking_revenue",
+              "amount": 80000
+            }
+          ],
+          "amount": 80000,
+          "amount_source": "chain_event",
+          "purpose": "cleaning",
+          "program": null,
+          "period": 202610,
+          "job_id": null,
+          "business_kind": "payment",
+          "business_id": null,
+          "requested_role": "bankA",
+          "signer_role": "bankA",
+          "job_status": "CONFIRMED",
+          "chain_status": "Paid",
+          "proof_status": "confirmed",
+          "tx_hash": "0xdbdfe1406f3ca673b79b566bd4e5933a4d284025e192495761237bd7f2b302db",
+          "receipt": {
+            "status": 1,
+            "block_number": 51,
+            "confirmations": 5,
+            "gas_used": 270377
+          },
+          "events": [
+            {
+              "contract": "MockDepositToken",
+              "event": "Transfer",
+              "log_index": 0,
+              "values": {
+                "value": 80000
+              }
+            },
+            {
+              "contract": "MockDepositToken",
+              "event": "InterbankSent",
+              "log_index": 1,
+              "values": {
+                "amount": 80000
+              }
+            },
+            {
+              "contract": "MockWholesaleCBDC",
+              "event": "Transfer",
+              "log_index": 2,
+              "values": {
+                "value": 80000
+              }
+            },
+            {
+              "contract": "MockDepositTokenB",
+              "event": "Transfer",
+              "log_index": 3,
+              "values": {
+                "value": 80000
+              }
+            },
+            {
+              "contract": "MockDepositTokenB",
+              "event": "InterbankReceived",
+              "log_index": 4,
+              "values": {
+                "amount": 80000
+              }
+            },
+            {
+              "contract": "InterbankSettlement",
+              "event": "InterbankSettled",
+              "log_index": 5,
+              "values": {
+                "amount": 80000
+              }
+            },
+            {
+              "contract": "SettlementVault",
+              "event": "PaymentExecuted",
+              "log_index": 6,
+              "values": {
+                "requestId": 1,
+                "amount": 80000,
+                "period": 202610,
+                "policyId": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1791417601,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 51,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "d3a86bc34ce571257080a44d",
+          "action": "approve_payment",
+          "category": "approve_payment",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "payment",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Paid",
+          "proof_status": "confirmed",
+          "tx_hash": "0xf8cdbc7995999b70128ce1761d17bf3066a3ba2b8445e79af278403533ef514c",
+          "receipt": {
+            "status": 1,
+            "block_number": 50,
+            "confirmations": 6,
+            "gas_used": 61053
+          },
+          "events": [
+            {
+              "contract": "SettlementVault",
+              "event": "PaymentApproved",
+              "log_index": 0,
+              "values": {
+                "requestId": 1,
+                "approvalCount": 2
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1791417601,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 50,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "69f6edc250e4f17784f23cf2",
+          "action": "approve_payment",
+          "category": "approve_payment",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "payment",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Paid",
+          "proof_status": "confirmed",
+          "tx_hash": "0x611afab8e67c6c7210a974cfed59ac2c011bcbff60e565bb235ee45fd75f4769",
+          "receipt": {
+            "status": 1,
+            "block_number": 49,
+            "confirmations": 7,
+            "gas_used": 78153
+          },
+          "events": [
+            {
+              "contract": "SettlementVault",
+              "event": "PaymentApproved",
+              "log_index": 0,
+              "values": {
+                "requestId": 1,
+                "approvalCount": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1791417601,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 49,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "60fa07892ec311d6b40daedf",
+          "action": "confirm_service",
+          "category": "confirm_service",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "payment",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Paid",
+          "proof_status": "confirmed",
+          "tx_hash": "0x89ad4cfc4ae48991947e6025591a9cb4a390ddb265d4080ead5fb0d980dd8743",
+          "receipt": {
+            "status": 1,
+            "block_number": 48,
+            "confirmations": 8,
+            "gas_used": 53161
+          },
+          "events": [
+            {
+              "contract": "SettlementVault",
+              "event": "ServiceConfirmed",
+              "log_index": 0,
+              "values": {
+                "requestId": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1791417601,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 48,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "a470df4bda12d58e3fa48b6c",
+          "action": "request_payment",
+          "category": "request_payment",
+          "effect": "none",
+          "funds": [
+            {
+              "fund": "parking_revenue",
+              "amount": 80000
+            }
+          ],
+          "amount": 80000,
+          "amount_source": "chain_event",
+          "purpose": "cleaning",
+          "program": null,
+          "period": 202610,
+          "job_id": null,
+          "business_kind": "payment",
+          "business_id": null,
+          "requested_role": "representative",
+          "signer_role": "representative",
+          "job_status": "CONFIRMED",
+          "chain_status": "Paid",
+          "proof_status": "confirmed",
+          "tx_hash": "0xc77b7c9c240a6e2670b7c31beb037362eed02144411300a1f879a04601840ec9",
+          "receipt": {
+            "status": 1,
+            "block_number": 47,
+            "confirmations": 9,
+            "gas_used": 168380
+          },
+          "events": [
+            {
+              "contract": "SettlementVault",
+              "event": "PaymentRequested",
+              "log_index": 0,
+              "values": {
+                "requestId": 1,
+                "amount": 80000,
+                "source": 0,
+                "period": 202610
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1791417601,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 47,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "9c228b00241f6dc4daac0ed9",
+          "action": "convert_settlement",
+          "category": "parking_conversion",
+          "effect": "deposit",
+          "funds": [
+            {
+              "fund": "parking_revenue",
+              "amount": 93120
+            }
+          ],
+          "amount": 93120,
+          "amount_source": "chain_event",
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "settlement",
+          "business_id": null,
+          "requested_role": "bankA",
+          "signer_role": "bankA",
+          "job_status": "CONFIRMED",
+          "chain_status": "Converted",
+          "proof_status": "confirmed",
+          "tx_hash": "0xdd2cdda0b92d4bd7b855de2136ad0c44a5502c3b0901a08b2e8991a3ccc80ac7",
+          "receipt": {
+            "status": 1,
+            "block_number": 46,
+            "confirmations": 10,
+            "gas_used": 147122
+          },
+          "events": [
+            {
+              "contract": "SettlementVault",
+              "event": "SettlementConverted",
+              "log_index": 0,
+              "values": {
+                "amount": 93120
+              }
+            },
+            {
+              "contract": "MockDepositToken",
+              "event": "DepositRecorded",
+              "log_index": 1,
+              "values": {
+                "amount": 93120
+              }
+            },
+            {
+              "contract": "MockDepositToken",
+              "event": "Transfer",
+              "log_index": 2,
+              "values": {
+                "value": 93120
+              }
+            },
+            {
+              "contract": "MockDepositToken",
+              "event": "DepositIssued",
+              "log_index": 3,
+              "values": {
+                "amount": 93120
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1791417601,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 46,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "9ab3d3514bbb81c6dd21c13e",
+          "action": "submit_settlement",
+          "category": "submit_settlement",
+          "effect": "none",
+          "funds": [],
+          "amount": 93120,
+          "amount_source": "chain_event",
+          "purpose": null,
+          "program": null,
+          "period": 202610,
+          "job_id": null,
+          "business_kind": "settlement",
+          "business_id": null,
+          "requested_role": "platform",
+          "signer_role": "platform",
+          "job_status": "CONFIRMED",
+          "chain_status": "Converted",
+          "proof_status": "confirmed",
+          "tx_hash": "0xdd5b5a016974adc4bbde8e3ce155d1642868c907eed1ccec92528a4d420efb66",
+          "receipt": {
+            "status": 1,
+            "block_number": 45,
+            "confirmations": 11,
+            "gas_used": 67999
+          },
+          "events": [
+            {
+              "contract": "SettlementVault",
+              "event": "SettlementSubmitted",
+              "log_index": 0,
+              "values": {
+                "buildingShare": 93120
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1791417601,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 45,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "f621a76657c6bc929acc6a2d",
+          "action": "close_proposal",
+          "category": "close_proposal",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "proposal",
+          "business_id": null,
+          "requested_role": "operator",
+          "signer_role": "operator",
+          "job_status": "CONFIRMED",
+          "chain_status": "Passed",
+          "proof_status": "confirmed",
+          "tx_hash": "0x644f6232bcf4b8243f3e9bc3a94674cd40f15aef43d4a8bf47d483b0eaf7d22c",
+          "receipt": {
+            "status": 1,
+            "block_number": 44,
+            "confirmations": 12,
+            "gas_used": 82093
+          },
+          "events": [
+            {
+              "contract": "BuildingGovernance",
+              "event": "ProposalClosedEvent",
+              "log_index": 0,
+              "values": {
+                "proposalId": 1,
+                "passed": true,
+                "yesCount": 6,
+                "yesWeight": 6
+              }
+            },
+            {
+              "contract": "BuildingGovernance",
+              "event": "PolicyActivated",
+              "log_index": 1,
+              "values": {
+                "proposalId": 1,
+                "previousPolicy": 0
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1791417601,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 44,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "3c3c6b32b0aa47440d05ec66",
+          "action": "advance_clock",
+          "category": "advance_clock",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": null,
+          "business_id": null,
+          "requested_role": "operator",
+          "signer_role": "operator",
+          "job_status": "CONFIRMED",
+          "chain_status": null,
+          "proof_status": "confirmed",
+          "tx_hash": "0x75c27975ad0c119c38cd1367cf1831031e6f988964ff9b5c9a5326303e487c4c",
+          "receipt": {
+            "status": 1,
+            "block_number": 43,
+            "confirmations": 13,
+            "gas_used": 28007
+          },
+          "events": [
+            {
+              "contract": "DemoClock",
+              "event": "ClockAdvanced",
+              "log_index": 0,
+              "values": {
+                "previousTimestamp": 1790812800,
+                "timestamp": 1791417601
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1791417601,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 43,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "0ca885270f30448b7fce2091",
+          "action": "vote",
+          "category": "vote",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "proposal",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Passed",
+          "proof_status": "confirmed",
+          "tx_hash": "0xf971d57bba08a1f2c4083b1cbe1f94695d3b8ba0404d104dcd82bcd399bf7c06",
+          "receipt": {
+            "status": 1,
+            "block_number": 42,
+            "confirmations": 14,
+            "gas_used": 65399
+          },
+          "events": [
+            {
+              "contract": "BuildingGovernance",
+              "event": "VoteCast",
+              "log_index": 0,
+              "values": {
+                "proposalId": 1,
+                "support": false,
+                "weight": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1790812800,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 42,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "df3b758e2301412d87d9d560",
+          "action": "vote",
+          "category": "vote",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "proposal",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Passed",
+          "proof_status": "confirmed",
+          "tx_hash": "0x8beeb0a5d4af199634a5065fc0a009194af061385c4da9d483128f786beb6607",
+          "receipt": {
+            "status": 1,
+            "block_number": 41,
+            "confirmations": 15,
+            "gas_used": 75778
+          },
+          "events": [
+            {
+              "contract": "BuildingGovernance",
+              "event": "VoteCast",
+              "log_index": 0,
+              "values": {
+                "proposalId": 1,
+                "support": true,
+                "weight": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1790812800,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 41,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "eb49801924024f5375a42049",
+          "action": "vote",
+          "category": "vote",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "proposal",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Passed",
+          "proof_status": "confirmed",
+          "tx_hash": "0xfd8104d1713ef667ce3c6ad1230b1519515909f3f955b4a58ef3616c6a49e7bf",
+          "receipt": {
+            "status": 1,
+            "block_number": 40,
+            "confirmations": 16,
+            "gas_used": 75778
+          },
+          "events": [
+            {
+              "contract": "BuildingGovernance",
+              "event": "VoteCast",
+              "log_index": 0,
+              "values": {
+                "proposalId": 1,
+                "support": true,
+                "weight": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1790812800,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 40,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "b80016dd3f8b5525025d9c28",
+          "action": "vote",
+          "category": "vote",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "proposal",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Passed",
+          "proof_status": "confirmed",
+          "tx_hash": "0x61b679b88783180cbc435aef9c7a7511d96d44817695b69fc50392a3b4bf47eb",
+          "receipt": {
+            "status": 1,
+            "block_number": 39,
+            "confirmations": 17,
+            "gas_used": 75778
+          },
+          "events": [
+            {
+              "contract": "BuildingGovernance",
+              "event": "VoteCast",
+              "log_index": 0,
+              "values": {
+                "proposalId": 1,
+                "support": true,
+                "weight": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1790812800,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 39,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "34948c83b714a4bf2522bcaf",
+          "action": "vote",
+          "category": "vote",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "proposal",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Passed",
+          "proof_status": "confirmed",
+          "tx_hash": "0x7e3fd90bcd4f1524cf6a931d148da29fdd2bbbc84508c5c6ed936e501171d76d",
+          "receipt": {
+            "status": 1,
+            "block_number": 38,
+            "confirmations": 18,
+            "gas_used": 75778
+          },
+          "events": [
+            {
+              "contract": "BuildingGovernance",
+              "event": "VoteCast",
+              "log_index": 0,
+              "values": {
+                "proposalId": 1,
+                "support": true,
+                "weight": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1790812800,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 38,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "dd9821604179a6ee64d8d9c4",
+          "action": "vote",
+          "category": "vote",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "proposal",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Passed",
+          "proof_status": "confirmed",
+          "tx_hash": "0x66da7b2dcfa5bc7291271ea37c59a758f84fddd6a3a4688f43d3c5fbc78f1741",
+          "receipt": {
+            "status": 1,
+            "block_number": 37,
+            "confirmations": 19,
+            "gas_used": 75778
+          },
+          "events": [
+            {
+              "contract": "BuildingGovernance",
+              "event": "VoteCast",
+              "log_index": 0,
+              "values": {
+                "proposalId": 1,
+                "support": true,
+                "weight": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1790812800,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 37,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "03f61f034e9fdd623ef635d2",
+          "action": "vote",
+          "category": "vote",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "proposal",
+          "business_id": null,
+          "requested_role": "resident",
+          "signer_role": "resident",
+          "job_status": "CONFIRMED",
+          "chain_status": "Passed",
+          "proof_status": "confirmed",
+          "tx_hash": "0x0eee16f940873668fc0f59f9e14fe9669aa3552bc161c11c0dcf9540a60a0f62",
+          "receipt": {
+            "status": 1,
+            "block_number": 36,
+            "confirmations": 20,
+            "gas_used": 127078
+          },
+          "events": [
+            {
+              "contract": "BuildingGovernance",
+              "event": "VoteCast",
+              "log_index": 0,
+              "values": {
+                "proposalId": 1,
+                "support": true,
+                "weight": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1790812800,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 36,
+          "source": "chain+database",
+          "unsupported": []
+        },
+        {
+          "entry_key": "268aa1ad1aa087a61fbc8ee9",
+          "action": "propose_policy",
+          "category": "propose_policy",
+          "effect": "none",
+          "funds": [],
+          "amount": null,
+          "amount_source": null,
+          "purpose": null,
+          "program": null,
+          "period": null,
+          "job_id": null,
+          "business_kind": "proposal",
+          "business_id": null,
+          "requested_role": "representative",
+          "signer_role": "representative",
+          "job_status": "CONFIRMED",
+          "chain_status": "Passed",
+          "proof_status": "confirmed",
+          "tx_hash": "0x7ca917e7858c7b31e02c4aa3ec3b75bc0f8f285efabcb07cd86eebffcb6ea287",
+          "receipt": {
+            "status": 1,
+            "block_number": 35,
+            "confirmations": 21,
+            "gas_used": 196795
+          },
+          "events": [
+            {
+              "contract": "BuildingGovernance",
+              "event": "ProposalRegistered",
+              "log_index": 0,
+              "values": {
+                "proposalId": 1,
+                "deadline": 1791417600,
+                "supportMode": 1
+              }
+            },
+            {
+              "contract": "BuildingGovernance",
+              "event": "RuleRegistered",
+              "log_index": 1,
+              "values": {
+                "proposalId": 1,
+                "limit": 80000,
+                "approvalsRequired": 2
+              }
+            },
+            {
+              "contract": "BuildingGovernance",
+              "event": "RecipientRegistered",
+              "log_index": 2,
+              "values": {
+                "proposalId": 1
+              }
+            }
+          ],
+          "reason_code": null,
+          "stage": "receipt",
+          "demo_timestamp": 1790812800,
+          "demo_time_source": "receipt_block_end",
+          "block_number": 35,
+          "source": "chain+database",
+          "unsupported": []
+        }
+      ],
+      "event_window": {
+        "from_block": 0,
+        "to_block": 55,
+        "full_history": false
+      },
+      "limit": 100,
+      "offset": 0,
+      "has_more": false,
+      "database_scan_limit": 201,
+      "database_window": "latest_records_not_pinned_to_chain_block"
+    }
+  },
+  "institution_visible_jobs": 17,
+  "database_read_only": true,
+  "database_unchanged": true,
+  "api_sha256": {
+    "app\\main.py": "90b6b47c86ac398bdcf995e280ab41dc01b30f4ff9675248443e2bc0d7df3686",
+    "app\\ledger.py": "68283204e193b6e73218723d6c6e19a633d61c617880f6df3df47050f46d742c",
+    "app\\auth.py": "4d9c97adfd91cfef38be71f6a2348b2f8c3adbc692c0aae2a7e0cc01b7019775",
+    "app\\schemas.py": "f76061f0df2598a4eba4f20dd8f69de0fe6cdbed2a0ee03a9761aad90827eb0a"
+  },
+  "subsequent_change": {
+    "scope": "missing-receipt external canonical-log provenance classification only; normal receipt branch unchanged",
+    "synthetic_ledger_and_scene_regression_passed": 12,
+    "final_api_sha256": {
+      "app\\main.py": "90b6b47c86ac398bdcf995e280ab41dc01b30f4ff9675248443e2bc0d7df3686",
+      "app\\ledger.py": "3efd532eddf24ed1e42745b825e0b4f25d791ec86e35d4d2751b740234f66e36",
+      "app\\auth.py": "4d9c97adfd91cfef38be71f6a2348b2f8c3adbc692c0aae2a7e0cc01b7019775",
+      "app\\schemas.py": "f76061f0df2598a4eba4f20dd8f69de0fe6cdbed2a0ee03a9761aad90827eb0a"
+    }
+  }
+}

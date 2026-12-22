@@ -1,0 +1,15 @@
+# Keep local review material and generated files out of deployments.
+work/
+apps/frontend-v2/
+.outputs/
+*.tsbuildinfo
+*.code-workspace.local
+.vscode/
+.github/
+docs/
+.env*
+!.env.example
+node_modules/
+.next/
+.vercel/
+.git/

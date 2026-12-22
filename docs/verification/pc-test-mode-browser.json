@@ -1,0 +1,13 @@
+{
+  "fixtureOnly": true,
+  "results": [
+    "test button opens original mock without upstream request",
+    "institution switch preserves mock",
+    "refresh preserves mock without hydration errors",
+    "saved contract evidence shows verified routes, balances and reverted business state",
+    "original mock is preserved after viewing evidence",
+    "saved evidence survives refresh without upstream traffic",
+    "return button restores real public mode"
+  ],
+  "pageErrors": []
+}

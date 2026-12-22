@@ -1,0 +1,136 @@
+
+> console@0.1.0 test
+> node --experimental-strip-types --test src/lib/*.test.mjs
+
+TAP version 13
+# (node:37620) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:37620) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kaebi/lab/hanaro/frontend-district/apps/console/src/lib/api-mode.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\kaebi\\lab\\hanaro\\frontend-district\\apps\\console\\package.json.
+# Subtest: test mode is explicit and never a response-error fallback
+ok 1 - test mode is explicit and never a response-error fallback
+  ---
+  duration_ms: 1.8936
+  type: 'test'
+  ...
+# Subtest: toggle retains institution and view but returns to original mock rather than latest fixture
+ok 2 - toggle retains institution and view but returns to original mock rather than latest fixture
+  ---
+  duration_ms: 0.7032
+  type: 'test'
+  ...
+# Subtest: runtime transport mode follows URL even in a Real build
+ok 3 - runtime transport mode follows URL even in a Real build
+  ---
+  duration_ms: 1.149
+  type: 'test'
+  ...
+# (node:39312) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:39312) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kaebi/lab/hanaro/frontend-district/apps/console/src/lib/contract-results.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\kaebi\\lab\\hanaro\\frontend-district\\apps\\console\\package.json.
+# Subtest: saved evidence is explicitly local and records independent passing suites
+ok 4 - saved evidence is explicitly local and records independent passing suites
+  ---
+  duration_ms: 2.8716
+  type: 'test'
+  ...
+# Subtest: verified fund movements reconcile to the recorded final building balances
+ok 5 - verified fund movements reconcile to the recorded final building balances
+  ---
+  duration_ms: 0.5373
+  type: 'test'
+  ...
+# Subtest: reverted transaction is not mistaken for paid or a unit-test failure
+ok 6 - reverted transaction is not mistaken for paid or a unit-test failure
+  ---
+  duration_ms: 0.368
+  type: 'test'
+  ...
+# Subtest: frontend evidence excludes raw private fields, addresses and Anvil transaction links
+ok 7 - frontend evidence excludes raw private fields, addresses and Anvil transaction links
+  ---
+  duration_ms: 0.4913
+  type: 'test'
+  ...
+# (node:12220) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:12220) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kaebi/lab/hanaro/frontend-district/apps/console/src/lib/read-adapters.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\kaebi\\lab\\hanaro\\frontend-district\\apps\\console\\package.json.
+# Subtest: wire object funds preserve per-fund amounts and single payment total
+ok 8 - wire object funds preserve per-fund amounts and single payment total
+  ---
+  duration_ms: 3.4133
+  type: 'test'
+  ...
+# Subtest: wire payment source and approval count adapt without confusing approval array
+ok 9 - wire payment source and approval count adapt without confusing approval array
+  ---
+  duration_ms: 0.4175
+  type: 'test'
+  ...
+# Subtest: representative report never generates individual votes, opposition or non-voters
+ok 10 - representative report never generates individual votes, opposition or non-voters
+  ---
+  duration_ms: 0.6498
+  type: 'test'
+  ...
+# Subtest: support maps real fields and keeps global unallocated budget separate from vault balance
+ok 11 - support maps real fields and keeps global unallocated budget separate from vault balance
+  ---
+  duration_ms: 0.4086
+  type: 'test'
+  ...
+# (node:36320) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:36320) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/kaebi/lab/hanaro/frontend-district/apps/console/src/lib/readonly.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to C:\\Users\\kaebi\\lab\\hanaro\\frontend-district\\apps\\console\\package.json.
+# Subtest: transport guard forbids operational writes, receipt-refresh reads and settlement schema access
+ok 12 - transport guard forbids operational writes, receipt-refresh reads and settlement schema access
+  ---
+  duration_ms: 1.711
+  type: 'test'
+  ...
+# Subtest: public ledger projects zero balances and public fields, rejects unsafe data
+ok 13 - public ledger projects zero balances and public fields, rejects unsafe data
+  ---
+  duration_ms: 4.7186
+  type: 'test'
+  ...
+# Subtest: all seven job states remain distinct; confirmed receipt is not business Paid
+ok 14 - all seven job states remain distinct; confirmed receipt is not business Paid
+  ---
+  duration_ms: 0.798
+  type: 'test'
+  ...
+# Subtest: lost dispatch response resumes saved Job ID and original key
+ok 15 - lost dispatch response resumes saved Job ID and original key
+  ---
+  duration_ms: 0.7868
+  type: 'test'
+  ...
+# Subtest: unknown submission does not dispatch, poll to success or generate another job
+ok 16 - unknown submission does not dispatch, poll to success or generate another job
+  ---
+  duration_ms: 0.4045
+  type: 'test'
+  ...
+# Subtest: latest scenario uses H/B cleaning, A/C painting and A/D lighting
+ok 17 - latest scenario uses H/B cleaning, A/C painting and A/D lighting
+  ---
+  duration_ms: 0.3213
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 294.4517

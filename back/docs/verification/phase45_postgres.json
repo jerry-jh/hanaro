@@ -1,0 +1,21 @@
+{
+  "postgres_tests": 24,
+  "passed": 24,
+  "failed": 0,
+  "duration_seconds": 1644.3,
+  "public_revision": "0002_chain_submission",
+  "public_counts": {
+    "chain_jobs": 0,
+    "audit_records": 0,
+    "settlements": 0,
+    "signer_nonce_states": 0
+  },
+  "public_schema_indexes_constraints_unchanged": true,
+  "isolated_schemas_remaining": 0,
+  "public_migration_executed": false,
+  "additional_ledger_tests_passed": 1,
+  "additional_ledger_duration_seconds": 57.57,
+  "total_distinct_tests_passed": 25,
+  "execution_note": "24-test full invocation before implementation; separate new read-only ledger test after implementation",
+  "final_public_comparison_unchanged": true
+}

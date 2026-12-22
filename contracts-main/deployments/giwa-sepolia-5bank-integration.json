@@ -1,0 +1,432 @@
+{
+  "network": "giwa-sepolia-5bank-integration",
+  "chainId": 91342,
+  "explorer": "https://sepolia-explorer.giwa.io",
+  "deployedAt": "2026-11-20",
+  "contracts": {
+    "DemoClock": "0xae4463b0d783543a07145dd17355ea490c8b2577",
+    "MockWholesaleCBDC": "0xe491ae846d25e741e8f48c2b80dd6772aebf07cc",
+    "MockDepositToken (은행 H)": "0x129d16ef1425831794d48ba3fd56c189eac3dc76",
+    "MockDepositToken (은행 A)": "0xc14e24a1c03939d6dd53978e659ffbcd39cb167f",
+    "MockDepositToken (은행 B)": "0x5ef08e6a0c1421a05f5f1cb2dc89c00769d06efb",
+    "MockDepositToken (은행 C)": "0xe68d870e6926422dacf3e6d0445182edc76b3c84",
+    "MockDepositToken (은행 D)": "0x94f0b9235d1761b50a00939e60c6373fe0755bba",
+    "InterbankSettlement": "0x6f86557d1b1d74396579ef9235a3abbaed0116ba",
+    "BuildingGovernance": "0xc0538b2d682fc632c29d0e1ebf3a7122c921e725",
+    "SettlementVault": "0x86ad979d4f6c822671f15aed034177bd3c4701ed",
+    "VoucherIssuer": "0x78c96516aa5677427331e4dba30e7100193c7fd3"
+  },
+  "roles": {
+    "deployer": "0x0BBFc48763536CdF5013260Bb4Ed5c618c2E7810",
+    "centralBank": "0x81D5605BF32F5827F6575a54B9A16E19A2d8ED55",
+    "bankA": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+    "platform": "0x730CC5192aeDF1884387A95A1CdC03208D03d9a8",
+    "representative": "0x7d0AaFa318746Bf29F5D7344B98CFEda3B2cFD0c",
+    "operator": "0x4CaAE23Dd595544f85b0d12d6848b34cb2D01363",
+    "vendor": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+    "district": "0x8c3d12A08B4C9128cd730d01a13E097eF6018b84",
+    "paintingVendor": "0xfF043ffd586B79BF93dC1cd54641b022e4654747",
+    "rentalVendor": "0x2DC8173f97906F63ea2F41f78967C485C86263C9",
+    "building2": "0x38666f81515ab94407DbE9609613FB2775ba0a37",
+    "building3": "0x04516A19489CD96343A17370f40AE6F6C2024361",
+    "owner1": "0x27Fe8448518D17A2a264564f90CE9D86AFF770b8",
+    "owner2": "0x6f4C374f5b7B8633C237Ed019AcC84230a32B211",
+    "owner3": "0xccA5699e00246370a369326e4090f0c6aebF8a16",
+    "owner4": "0xa2684ac9200D4b6418603B87995e603171A193f6",
+    "owner5": "0x8C66c07670fabaFEC69D94b2B7Aa090c757dab91",
+    "owner6": "0x434eFc180c0c7ee94c7372BeDd0e3Ee6fa8aD443",
+    "owner7": "0xFe94cFAc022B63055a435Af3919c30f974D72E81",
+    "owner8": "0xCa110F95b0E6e9815f58b421Eee349d279E80bB6",
+    "bankC": "0x6ecF9e653112c06db57555BB146C0D83D17ff245",
+    "bankH": "0xDa4D2D536acAAAa5dE59664FCa10C356C0De8650",
+    "bankD": "0x2c8Dc7645881C0e7a8Ad2f0989dfe4d6439BaEbC",
+    "bankB": "0xBd6564682a796921268Bd925d40f37b2c67CDa90",
+    "lightingVendor": "0x666D9686dee0574c8DB691Cb1d514b82c314aA2e"
+  },
+  "deployTransactions": [
+    {
+      "n": 1,
+      "role": "deployer",
+      "contract": "DemoClock",
+      "function": "constructor",
+      "hash": "0x618b625d8c3c484b2d2518c6f8773e0ece9f86a8f936fb9cc49089c7ff94d05b",
+      "block": 41812460
+    },
+    {
+      "n": 2,
+      "role": "deployer",
+      "contract": "MockWholesaleCBDC",
+      "function": "constructor",
+      "hash": "0x00423216e4f2a0a947b8d3dc9e8e3f1668ed64b5062fcd3a6be4d5d591fc2127",
+      "block": 41812462
+    },
+    {
+      "n": 3,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0x006aea15545e166d19c47a9ed218852f78ce79f24702286577fff62a0f59fb00",
+      "block": 41812464
+    },
+    {
+      "n": 4,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0x303a1af9f92c0d69284bbde84ad9c25afa2b6c752ff77fd73585abebf5355aeb",
+      "block": 41812467
+    },
+    {
+      "n": 5,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0xf5682ed4f5e1389bf96ee0c349a479cc30ccc23c3911e23ace4b8a4019508b70",
+      "block": 41812470
+    },
+    {
+      "n": 6,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0x6ef921b4ab49ac307f2efa9001174cbeb402555602b10d40d0a04e940bb0cfcc",
+      "block": 41812472
+    },
+    {
+      "n": 7,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0x3d7435d8bfe98788af7fd95282ff15afe5c61220c9cf18c4c80f0df56ad6282b",
+      "block": 41812474
+    },
+    {
+      "n": 8,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "issueWholesale",
+      "hash": "0x9d42ebec1be9a1922d5e48f8487c05ebc2f4ecf74585079cf2fcf7989e1a1b11",
+      "block": 41812476
+    },
+    {
+      "n": 9,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "issueWholesale",
+      "hash": "0x458b9d342c195258e09dbad39c8e566eeb7d90220fa2a86a4115ab16e775631e",
+      "block": 41812478
+    },
+    {
+      "n": 10,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 H)",
+      "function": "constructor",
+      "hash": "0x5cf374c502c1423e884ba35b9e66156297ca279c36b85b7b2629a0d91d6d2cbc",
+      "block": 41812480
+    },
+    {
+      "n": 11,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "constructor",
+      "hash": "0xd0c7afd26bdb148151b13776bf4bf0e62468e19520337c267b0858fd70b7594c",
+      "block": 41812482
+    },
+    {
+      "n": 12,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "constructor",
+      "hash": "0x886cdf9c04b55713ca290d4d4e1d3b886dc579e8d80fbf242f05ff271f18260d",
+      "block": 41812485
+    },
+    {
+      "n": 13,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 C)",
+      "function": "constructor",
+      "hash": "0xf8a2e8bda5ab6d89e40820821382b506016838227e9bd2ba223783c03df651b4",
+      "block": 41812488
+    },
+    {
+      "n": 14,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 D)",
+      "function": "constructor",
+      "hash": "0x973987cec4d377a463d130fb5fb86f572eb4b4b2f380c221b031d790381cc6d7",
+      "block": 41812491
+    },
+    {
+      "n": 15,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "constructor",
+      "hash": "0xebbc3c0329e60625245a73eb78cffaa82c5376afe9eb0c914e63a8f345a4905b",
+      "block": 41812494
+    },
+    {
+      "n": 16,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0xa3f12c57d76f149963c82b16cbbc50efa0832e19bbfb3b0f1d11c579746db8f8",
+      "block": 41812496
+    },
+    {
+      "n": 17,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0x78d23babea79a49f0b949356019e266ac64736925edf69eb83b6eef942406400",
+      "block": 41812498
+    },
+    {
+      "n": 18,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0x8569939aa92b1303ea61856d614ccf7fb1ee079fcf392937f24b5bc0c05da1b5",
+      "block": 41812500
+    },
+    {
+      "n": 19,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0xbb579923c2b985a571141360be3b9f211559e76ee26ea5d30faf074d6aa60d08",
+      "block": 41812502
+    },
+    {
+      "n": 20,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0x5dcae2c61752785e13ae0adcf67abb670b2444996fd5a28a3586fbf5e8f2718d",
+      "block": 41812504
+    },
+    {
+      "n": 21,
+      "role": "deployer",
+      "contract": "MockWholesaleCBDC",
+      "function": "wireSettlement",
+      "hash": "0xc4c5f92ed9002844b973a0a977cb434f0855b31c6e51df4e15045cd6af98cd94",
+      "block": 41812506
+    },
+    {
+      "n": 22,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 H)",
+      "function": "wireSettlement",
+      "hash": "0xb057bc961a0546e926fec500719112a31494314a17788243ddafd853f8bf2a27",
+      "block": 41812508
+    },
+    {
+      "n": 23,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "wireSettlement",
+      "hash": "0x62d1438769800ea55f1432c06ac2355ff7210fbd2c2edd8f123d71c14b788867",
+      "block": 41812511
+    },
+    {
+      "n": 24,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "wireSettlement",
+      "hash": "0x985eb8cbb203717c7e2d06a35eb87b99c2297ca288c5f71540690f2f01b096d1",
+      "block": 41812514
+    },
+    {
+      "n": 25,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 C)",
+      "function": "wireSettlement",
+      "hash": "0x378a766f0e20683a0868a2721b81bec3f5f678adc8ad553a61f58a0a290c4075",
+      "block": 41812517
+    },
+    {
+      "n": 26,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 D)",
+      "function": "wireSettlement",
+      "hash": "0x44b68ad4527f7dc09c8971e7e91df62fbad66aa39a91b45fb223acf213d0a6a2",
+      "block": 41812520
+    },
+    {
+      "n": 27,
+      "role": "deployer",
+      "contract": "BuildingGovernance",
+      "function": "constructor",
+      "hash": "0x82640b17d7a57d937342814ea173599ef6a850c636cb0512d97b24e5d7ca06bc",
+      "block": 41812522
+    },
+    {
+      "n": 28,
+      "role": "deployer",
+      "contract": "SettlementVault",
+      "function": "constructor",
+      "hash": "0x7f01fe3aae2fd000652c4c19b19b37da3fb11714449560c0a13b690e139f0960",
+      "block": 41812524
+    },
+    {
+      "n": 29,
+      "role": "deployer",
+      "contract": "BuildingGovernance",
+      "function": "bindVault",
+      "hash": "0xd7f4b1a1eaab3e6a63f64f0dd2750e764eae4a1ef8fcb8341161ac6e7b622b42",
+      "block": 41812526
+    },
+    {
+      "n": 30,
+      "role": "bankH",
+      "contract": "MockDepositToken (은행 H)",
+      "function": "registerCustomer",
+      "hash": "0x55828f85d003cea0c08f4a3237e7a3c59a667550034885f8cb9882231f3414f5",
+      "block": 41812528
+    },
+    {
+      "n": 31,
+      "role": "vendor",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "applyToBank",
+      "hash": "0x7fb5ab65729727630936e30c6091a3c3b98a4cd5f07b4b4712e67e94fd7147ec",
+      "block": 41812530
+    },
+    {
+      "n": 32,
+      "role": "bankB",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "registerCustomer",
+      "hash": "0x4f37351ba491ebd049439e81e5d400011726e2e8a7e97d775b640ac98dfde055",
+      "block": 41812532
+    },
+    {
+      "n": 33,
+      "role": "deployer",
+      "contract": "VoucherIssuer",
+      "function": "constructor",
+      "hash": "0x3c44c741a246166d9b7249188568edb9073c9dc016316f9cf3359cfe2f70374b",
+      "block": 41812534
+    },
+    {
+      "n": 34,
+      "role": "deployer",
+      "contract": "VoucherIssuer",
+      "function": "wireVault",
+      "hash": "0x1ced87f191981dc91215fa65a3e4071c11eb2b433fb46e08d34266df45dbe980",
+      "block": 41812537
+    },
+    {
+      "n": 35,
+      "role": "deployer",
+      "contract": "SettlementVault",
+      "function": "wireVoucherIssuerWithParkingScope",
+      "hash": "0x21f6bd0783f1b2ef2f7ea1ba7e7de77bd19fc1b6e6032c53b15fc3acb5d2c88e",
+      "block": 41812540
+    },
+    {
+      "n": 36,
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "registerCustomer",
+      "hash": "0x6b5172288f5b51e2171a7cf5156a9a491c5a561f86cbec1d2a390b84f39cf0b3",
+      "block": 41812542
+    },
+    {
+      "n": 37,
+      "role": "district",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "applyToBank",
+      "hash": "0xd9efe8886990803578206b402220c7df2a2663bc8e0f9a391f6998e8cd0c1e4a",
+      "block": 41812543
+    },
+    {
+      "n": 38,
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "registerCustomer",
+      "hash": "0x1ed658e52ff210a071ebaea7aebb6934f53f7118521d8e1cce08783da7579b5d",
+      "block": 41812545
+    },
+    {
+      "n": 39,
+      "role": "building2",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "applyToBank",
+      "hash": "0x01b95ec044c44a6355c9712d1fe618c4e88b70bb151ab6e087288ee9a94809d6",
+      "block": 41812545
+    },
+    {
+      "n": 40,
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "registerCustomer",
+      "hash": "0x3c4bf6ec2f6e94e833e0e0294915174c143d3d3caabde8e91c4af0edc32eec38",
+      "block": 41812547
+    },
+    {
+      "n": 41,
+      "role": "building3",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "applyToBank",
+      "hash": "0x92722ee375b70eeecd00baf39849f8cbfba3c3e3f61f88d1a996fb522659ec7d",
+      "block": 41812547
+    },
+    {
+      "n": 42,
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "registerCustomer",
+      "hash": "0x378cafb80705bc7c61898d353c6c40249f251c9c7a8e6dba9c1c68770d10c757",
+      "block": 41812549
+    },
+    {
+      "n": 43,
+      "role": "paintingVendor",
+      "contract": "MockDepositToken (은행 C)",
+      "function": "applyToBank",
+      "hash": "0x2e99826782e08bfbeef344a40b54aa0451aaa1f0620312492d928302a675c199",
+      "block": 41812551
+    },
+    {
+      "n": 44,
+      "role": "bankC",
+      "contract": "MockDepositToken (은행 C)",
+      "function": "registerCustomer",
+      "hash": "0xb1d5ea33a9ad798178a36dd8f5f1a2255081ee2d576c521193ec5c70c9a198bd",
+      "block": 41812553
+    },
+    {
+      "n": 45,
+      "role": "lightingVendor",
+      "contract": "MockDepositToken (은행 D)",
+      "function": "applyToBank",
+      "hash": "0x751de0d071af3e91ac09b6be8c90eb73dd5fb73c7d07bea5f25a0ecefef0dde0",
+      "block": 41812555
+    },
+    {
+      "n": 46,
+      "role": "bankD",
+      "contract": "MockDepositToken (은행 D)",
+      "function": "registerCustomer",
+      "hash": "0x2b3bc683cba392fe9b8556ff49588938152c7d17cf53dbf38fa82ec4b192d517",
+      "block": 41812557
+    },
+    {
+      "n": 47,
+      "role": "rentalVendor",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "applyToBank",
+      "hash": "0xa7d7457c22e987602ebb7686970fe655ce34f916bd2b009f78bc38c1d4f1b503",
+      "block": 41812559
+    },
+    {
+      "n": 48,
+      "role": "bankB",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "registerCustomer",
+      "hash": "0xf61bb3538aa6a3babc2e40e69b061e1a7df9a04c9eb0d61a4db744af386651bc",
+      "block": 41812560
+    }
+  ]
+}
