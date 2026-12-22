@@ -1,0 +1,12 @@
+out/
+cache/
+broadcast/
+.env
+.env.*
+.omc/
+.worktrees/
+.omx/
+.local-kit/
+*.local.json
+deployments/*-evidence.local/
+__pycache__/

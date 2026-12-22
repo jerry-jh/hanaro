@@ -1,0 +1,431 @@
+{
+  "network": "giwa-sepolia-grant",
+  "chainId": 91342,
+  "local": false,
+  "deployment": "0xb45f1a48e04875340079804233b5484f7e348335",
+  "complete": true,
+  "payments": {
+    "cleaning": {
+      "hash": "0x1a5aed685b28a04435688ddf55cf0ce42cd26fcc40e36b7fe1f86a425849383b",
+      "signerRole": "bankH",
+      "contract": "SettlementVault",
+      "address": "0xb45f1a48e04875340079804233b5484f7e348335",
+      "function": "executePayment(uint256)",
+      "route": "H→B",
+      "recipientRole": "vendor",
+      "amount": 80000,
+      "requestId": 1,
+      "expectedReason": null,
+      "status": 1,
+      "block": 41986112,
+      "precheckExecution": {
+        "block": 41986111,
+        "selector": "0x00000000"
+      },
+      "before": {
+        "block": 41986111,
+        "depositTokens": {
+          "payer": 93120,
+          "recipient": 0
+        },
+        "wholesale": {
+          "H": 500000,
+          "A": 500000,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "buildingGrants": [
+          0,
+          0
+        ],
+        "requestStatus": 1
+      },
+      "after": {
+        "block": 41986112,
+        "depositTokens": {
+          "payer": 13120,
+          "recipient": 80000
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 500000,
+          "B": 80000,
+          "C": 0,
+          "D": 0
+        },
+        "buildingGrants": [
+          0,
+          0
+        ],
+        "requestStatus": 2
+      },
+      "receiptLegs": {
+        "settlementBurn": 0,
+        "wholesaleTransfer": 1,
+        "settlementMint": 2
+      }
+    },
+    "unregisteredRecipient": {
+      "hash": "0xa8f5731b9ac9494dae888826fd89dc07484169141263974157a7fc1ef43f01e7",
+      "signerRole": "representative",
+      "contract": "SettlementVault",
+      "address": "0xb45f1a48e04875340079804233b5484f7e348335",
+      "function": "requestPayment(uint256,address,bytes32,uint8)",
+      "route": "H→unregistered",
+      "recipientRole": "operator",
+      "amount": 80000,
+      "requestId": null,
+      "expectedReason": "UnregisteredRecipient",
+      "status": 0,
+      "block": 41986191,
+      "precheckRequest": {
+        "block": 41986190,
+        "selector": "0x7ab37d7f"
+      },
+      "before": {
+        "block": 41986190,
+        "depositTokens": {
+          "payer": 13120,
+          "recipientByBank": {
+            "H": 0,
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          }
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 400000,
+          "B": 80000,
+          "C": 100000,
+          "D": 0
+        },
+        "buildingGrants": [
+          0,
+          40000
+        ],
+        "nextRequestId": 7
+      },
+      "after": {
+        "block": 41986191,
+        "depositTokens": {
+          "payer": 13120,
+          "recipientByBank": {
+            "H": 0,
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          }
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 400000,
+          "B": 80000,
+          "C": 100000,
+          "D": 0
+        },
+        "buildingGrants": [
+          0,
+          40000
+        ],
+        "nextRequestId": 7
+      }
+    },
+    "scopeNotAllowed": {
+      "hash": "0xd230135633ec0cd4eba2c0270b05cea6882597efd6f1c1a01fa3030b369c46ac",
+      "signerRole": "bankA",
+      "contract": "SettlementVault",
+      "address": "0xb45f1a48e04875340079804233b5484f7e348335",
+      "function": "executePayment(uint256)",
+      "route": "A→B",
+      "recipientRole": "rentalVendor",
+      "amount": 20000,
+      "requestId": 5,
+      "expectedReason": "ScopeNotAllowed",
+      "status": 0,
+      "block": 41986193,
+      "precheckExecution": {
+        "block": 41986192,
+        "selector": "0x0c61d685"
+      },
+      "before": {
+        "block": 41986192,
+        "depositTokens": {
+          "payer": 400000,
+          "recipient": 0
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 400000,
+          "B": 80000,
+          "C": 100000,
+          "D": 0
+        },
+        "buildingGrants": [
+          0,
+          40000
+        ],
+        "requestStatus": 1
+      },
+      "after": {
+        "block": 41986193,
+        "depositTokens": {
+          "payer": 400000,
+          "recipient": 0
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 400000,
+          "B": 80000,
+          "C": 100000,
+          "D": 0
+        },
+        "buildingGrants": [
+          0,
+          40000
+        ],
+        "requestStatus": 1
+      }
+    },
+    "lighting": {
+      "hash": "0x7b1550374cf5188b833dd76cb708e90acd84be505fdcd10241774ec323e41896",
+      "signerRole": "bankA",
+      "contract": "SettlementVault",
+      "address": "0xb45f1a48e04875340079804233b5484f7e348335",
+      "function": "executePayment(uint256)",
+      "route": "A→D",
+      "recipientRole": "lightingVendor",
+      "amount": 10000,
+      "requestId": 3,
+      "expectedReason": null,
+      "status": 1,
+      "block": 41986196,
+      "precheckExecution": {
+        "block": 41986195,
+        "selector": "0x00000000"
+      },
+      "before": {
+        "block": 41986195,
+        "depositTokens": {
+          "payer": 400000,
+          "recipient": 0
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 400000,
+          "B": 80000,
+          "C": 100000,
+          "D": 0
+        },
+        "buildingGrants": [
+          0,
+          40000
+        ],
+        "requestStatus": 1
+      },
+      "after": {
+        "block": 41986196,
+        "depositTokens": {
+          "payer": 390000,
+          "recipient": 10000
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 390000,
+          "B": 80000,
+          "C": 100000,
+          "D": 10000
+        },
+        "buildingGrants": [
+          0,
+          30000
+        ],
+        "requestStatus": 2
+      },
+      "receiptLegs": {
+        "settlementBurn": 0,
+        "wholesaleTransfer": 1,
+        "settlementMint": 2
+      }
+    },
+    "issuanceHeld": {
+      "hash": "0x683e66b3ec588fb806112d11c66d4e1a89d9eca5efc53df4450cdc9d9dfe52ab",
+      "signerRole": "bankA",
+      "contract": "SettlementVault",
+      "address": "0xb45f1a48e04875340079804233b5484f7e348335",
+      "function": "executePayment(uint256)",
+      "route": "A→D",
+      "recipientRole": "lightingVendor",
+      "amount": 10000,
+      "requestId": 4,
+      "expectedReason": "IssuanceHeld",
+      "status": 0,
+      "block": 41986202,
+      "precheckExecution": {
+        "block": 41986201,
+        "selector": "0x00000000"
+      },
+      "before": {
+        "block": 41986201,
+        "depositTokens": {
+          "payer": 390000,
+          "recipient": 10000
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 390000,
+          "B": 80000,
+          "C": 100000,
+          "D": 10000
+        },
+        "buildingGrants": [
+          0,
+          30000
+        ],
+        "requestStatus": 1
+      },
+      "after": {
+        "block": 41986202,
+        "depositTokens": {
+          "payer": 390000,
+          "recipient": 10000
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 390000,
+          "B": 80000,
+          "C": 100000,
+          "D": 10000
+        },
+        "buildingGrants": [
+          0,
+          30000
+        ],
+        "requestStatus": 1
+      },
+      "trace": {
+        "available": true,
+        "source": "debug_traceTransaction callTracer (GIWA RPC); cast run failed to parse the block",
+        "calls": [
+          "executePayment -> spend -> pay",
+          "settlementBurn ok",
+          "settle ok",
+          "settlementMint reverted IssuanceHeld()",
+          "whole transaction reverted IssuanceHeld()"
+        ]
+      }
+    },
+    "lightingRetry": {
+      "hash": "0xbb72c0872b53ba0bb9c04086f476d259a8163ee61075bae023173f505a7d7ce9",
+      "signerRole": "bankA",
+      "contract": "SettlementVault",
+      "address": "0xb45f1a48e04875340079804233b5484f7e348335",
+      "function": "executePayment(uint256)",
+      "route": "A→D",
+      "recipientRole": "lightingVendor",
+      "amount": 10000,
+      "requestId": 4,
+      "expectedReason": null,
+      "status": 1,
+      "block": 41986206,
+      "precheckExecution": {
+        "block": 41986205,
+        "selector": "0x00000000"
+      },
+      "before": {
+        "block": 41986205,
+        "depositTokens": {
+          "payer": 390000,
+          "recipient": 10000
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 390000,
+          "B": 80000,
+          "C": 100000,
+          "D": 10000
+        },
+        "buildingGrants": [
+          0,
+          30000
+        ],
+        "requestStatus": 1
+      },
+      "after": {
+        "block": 41986206,
+        "depositTokens": {
+          "payer": 380000,
+          "recipient": 20000
+        },
+        "wholesale": {
+          "H": 420000,
+          "A": 380000,
+          "B": 80000,
+          "C": 100000,
+          "D": 20000
+        },
+        "buildingGrants": [
+          0,
+          20000
+        ],
+        "requestStatus": 2
+      },
+      "receiptLegs": {
+        "settlementBurn": 0,
+        "wholesaleTransfer": 1,
+        "settlementMint": 2
+      }
+    },
+    "grantExpired": {
+      "hash": "0x30f41d1163b58ac17351cedf474f18add47f1537e84413dfa4c12925ba29089c",
+      "status": 0,
+      "block": 41986273,
+      "requestId": 6,
+      "expectedReason": "GrantExpired",
+      "signerRole": "bankA",
+      "note": "precheckExecution at latest returned GrantExpired (0x0ebfed9e) before sending; sent by the session with the kit signer after the tool stopped on a stale RPC read"
+    }
+  },
+  "controls": {
+    "hold": {
+      "hash": "0x3d4aedd54cd96e95195f786c71a07836488ec4f194ba2e00aceb3bf36eb95013",
+      "signerRole": "bankD",
+      "contract": "MockDepositToken (은행 D)",
+      "address": "0x9748842b874056cc78aedfc598d0257681a352e5",
+      "function": "setIssuanceHold(bool)",
+      "status": 1,
+      "block": 41986201
+    },
+    "release": {
+      "hash": "0x48451365d1c6e055afa0b54931e615994349925175a801fd947303f9708a1e31",
+      "signerRole": "bankD",
+      "contract": "MockDepositToken (은행 D)",
+      "address": "0x9748842b874056cc78aedfc598d0257681a352e5",
+      "function": "setIssuanceHold(bool)",
+      "status": 1,
+      "block": 41986204
+    },
+    "advance": {
+      "hash": "0xbffdf1f1315d6fec2d5dc3c9c8f24e9888b4dab0a63374e1cfd3607a69983389",
+      "signerRole": "operator",
+      "contract": "DemoClock",
+      "address": "0x73e29ed92625711a0490eca0e2390ca46e7fb28c",
+      "function": "advance(uint256)",
+      "status": 1,
+      "block": 41986211
+    },
+    "returnExpired": {
+      "hash": "0xd2ea74a7912c8c8bb6d5a2939a97d2252f830fef3f2bae6d707337fa1e45bcea",
+      "signerRole": "district",
+      "contract": "GrantIssuer",
+      "function": "returnExpired(address,uint8)",
+      "status": 1,
+      "block": 41986275
+    }
+  },
+  "finalState": "18 checks passed (local_kit verify, GIWA RPC, after returnExpired)",
+  "completionNote": "evidence command stopped after the clock advance (RPC returned block not found, then a stale precheck for request 6); remaining two transactions sent by the session on 2026-11-22 with the same kit signer"
+}

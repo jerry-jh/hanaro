@@ -1,0 +1,37 @@
+{
+  "network": "giwa-sepolia-integration-1117",
+  "chainId": 91342,
+  "contracts": {
+    "DemoClock": "0xbc3428162755250ce5b581746585a272c30c811f",
+    "MockWholesaleCBDC": "0x0a9e72253d82ec118f912f6be3b536eaecba3f77",
+    "MockDepositToken (은행 A)": "0xfe6c351a22dfcdae4009aac7cf348aaf6ec3f0a9",
+    "MockDepositToken (은행 B)": "0xdbb9cc191fd933d9ba30d4557bcfe6f6e151d2d3",
+    "InterbankSettlement": "0x7fb15c50625e507793fe326808312105da88c75b",
+    "BuildingGovernance": "0x5b90de275d01c84f245da762f286eb8e1bc3c15d",
+    "SettlementVault": "0x31bb719740f9e114362c6905aceb63cfdf0bb663",
+    "VoucherIssuer": "0x3ad9e46b072b3f8c0458381571b7edda86f3781a"
+  },
+  "roles": {
+    "deployer": "0x0BBFc48763536CdF5013260Bb4Ed5c618c2E7810",
+    "centralBank": "0x81D5605BF32F5827F6575a54B9A16E19A2d8ED55",
+    "bankA": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+    "bankB": "0x6ecF9e653112c06db57555BB146C0D83D17ff245",
+    "platform": "0x730CC5192aeDF1884387A95A1CdC03208D03d9a8",
+    "representative": "0x7d0AaFa318746Bf29F5D7344B98CFEda3B2cFD0c",
+    "operator": "0x4CaAE23Dd595544f85b0d12d6848b34cb2D01363",
+    "vendor": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+    "district": "0x8c3d12A08B4C9128cd730d01a13E097eF6018b84",
+    "paintingVendor": "0xfF043ffd586B79BF93dC1cd54641b022e4654747",
+    "rentalVendor": "0x2DC8173f97906F63ea2F41f78967C485C86263C9",
+    "building2": "0x38666f81515ab94407DbE9609613FB2775ba0a37",
+    "building3": "0x04516A19489CD96343A17370f40AE6F6C2024361",
+    "owner1": "0x27Fe8448518D17A2a264564f90CE9D86AFF770b8",
+    "owner2": "0x6f4C374f5b7B8633C237Ed019AcC84230a32B211",
+    "owner3": "0xccA5699e00246370a369326e4090f0c6aebF8a16",
+    "owner4": "0xa2684ac9200D4b6418603B87995e603171A193f6",
+    "owner5": "0x8C66c07670fabaFEC69D94b2B7Aa090c757dab91",
+    "owner6": "0x434eFc180c0c7ee94c7372BeDd0e3Ee6fa8aD443",
+    "owner7": "0xFe94cFAc022B63055a435Af3919c30f974D72E81",
+    "owner8": "0xCa110F95b0E6e9815f58b421Eee349d279E80bB6"
+  }
+}

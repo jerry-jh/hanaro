@@ -1,0 +1,14 @@
+{
+  "chain_id": 91342,
+  "tx_hash": "0x7b1550374cf5188b833dd76cb708e90acd84be505fdcd10241774ec323e41896",
+  "block_number": 41986196,
+  "status": 1,
+  "gas_used": 355567,
+  "from": "0xb4972cedaa99d59c1b1cde6abe16836b82a63716",
+  "to": "0xb45f1a48e04875340079804233b5484f7e348335",
+  "settlement_legs": {
+    "settlementBurn": 0,
+    "wholesaleTransfer": 1,
+    "settlementMint": 2
+  }
+}

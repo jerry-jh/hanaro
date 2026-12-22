@@ -1,0 +1,957 @@
+{
+  "network": "giwa-sepolia-5bank",
+  "chainId": 91342,
+  "explorer": "https://sepolia-explorer.giwa.io",
+  "deployedAt": "2026-11-20",
+  "contracts": {
+    "DemoClock": "0x58944e19825b4e3fdf529fa20f369d57f62031b7",
+    "MockWholesaleCBDC": "0x24c301321f581c93941989cc686d1c65f6b4c870",
+    "MockDepositToken (은행 H)": "0x38ea31db528ef5ab786d8782668394de3a37f69d",
+    "MockDepositToken (은행 A)": "0xc3474a9ac8fc617ea297339f16af79dae0b36522",
+    "MockDepositToken (은행 B)": "0xc8cf3806235b8e7e285b81afc07389e10cdc4967",
+    "MockDepositToken (은행 C)": "0xe174545f822a5bd58cf3f19a16bca1e9271b61ea",
+    "MockDepositToken (은행 D)": "0x04141ce900f2c879c6a29c5093057416d2ed2307",
+    "InterbankSettlement": "0x6ab313c30f396211fcb99a830da13ffe74685ddb",
+    "BuildingGovernance": "0x4266d13690e64a1978c6387e0f98e5aade3b3a65",
+    "SettlementVault": "0x9aeb8fc8a2a650c39fab2ea56201cfe5185cafc9",
+    "VoucherIssuer": "0x9421d8fbdb181af8c8cfebf3ce75326834143d9b"
+  },
+  "roles": {
+    "deployer": "0x0BBFc48763536CdF5013260Bb4Ed5c618c2E7810",
+    "centralBank": "0x81D5605BF32F5827F6575a54B9A16E19A2d8ED55",
+    "bankA": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+    "platform": "0x730CC5192aeDF1884387A95A1CdC03208D03d9a8",
+    "representative": "0x7d0AaFa318746Bf29F5D7344B98CFEda3B2cFD0c",
+    "operator": "0x4CaAE23Dd595544f85b0d12d6848b34cb2D01363",
+    "vendor": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+    "district": "0x8c3d12A08B4C9128cd730d01a13E097eF6018b84",
+    "paintingVendor": "0xfF043ffd586B79BF93dC1cd54641b022e4654747",
+    "rentalVendor": "0x2DC8173f97906F63ea2F41f78967C485C86263C9",
+    "building2": "0x38666f81515ab94407DbE9609613FB2775ba0a37",
+    "building3": "0x04516A19489CD96343A17370f40AE6F6C2024361",
+    "owner1": "0x27Fe8448518D17A2a264564f90CE9D86AFF770b8",
+    "owner2": "0x6f4C374f5b7B8633C237Ed019AcC84230a32B211",
+    "owner3": "0xccA5699e00246370a369326e4090f0c6aebF8a16",
+    "owner4": "0xa2684ac9200D4b6418603B87995e603171A193f6",
+    "owner5": "0x8C66c07670fabaFEC69D94b2B7Aa090c757dab91",
+    "owner6": "0x434eFc180c0c7ee94c7372BeDd0e3Ee6fa8aD443",
+    "owner7": "0xFe94cFAc022B63055a435Af3919c30f974D72E81",
+    "owner8": "0xCa110F95b0E6e9815f58b421Eee349d279E80bB6",
+    "bankC": "0x6ecF9e653112c06db57555BB146C0D83D17ff245",
+    "bankH": "0xDa4D2D536acAAAa5dE59664FCa10C356C0De8650",
+    "bankD": "0x2c8Dc7645881C0e7a8Ad2f0989dfe4d6439BaEbC",
+    "bankB": "0xBd6564682a796921268Bd925d40f37b2c67CDa90",
+    "lightingVendor": "0x666D9686dee0574c8DB691Cb1d514b82c314aA2e"
+  },
+  "deployTransactions": [
+    {
+      "n": 1,
+      "role": "deployer",
+      "contract": "DemoClock",
+      "function": "constructor",
+      "hash": "0x2f5069ba3f626106d38ae4163e20d68793ff6c3d9425a450c91d8f831d24b141",
+      "block": 41811208
+    },
+    {
+      "n": 2,
+      "role": "deployer",
+      "contract": "MockWholesaleCBDC",
+      "function": "constructor",
+      "hash": "0x3a46b376cae41d681d419f05d06b8e6aa37e3f4779788d1e19d84d34c1255217",
+      "block": 41811210
+    },
+    {
+      "n": 3,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0x0ccc39b55eb78446a728019a101f58ac854f46b7046968aefb2ad4a9d7de55ac",
+      "block": 41811212
+    },
+    {
+      "n": 4,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0x64e06574844abecb14dc69e689a006e4826844d2a72cb512487bf675238dd1cd",
+      "block": 41811214
+    },
+    {
+      "n": 5,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0x5e62f6b54477af50929a8eeaab8726b3f844125f3f309cf6ebccd4791e8558f1",
+      "block": 41811216
+    },
+    {
+      "n": 6,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0x687ff0c0cff4e3c2a3deeaf24cf40554d8d495db27190ebad72a1a609e27b34c",
+      "block": 41811219
+    },
+    {
+      "n": 7,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "registerBank",
+      "hash": "0xfe9a0efe37fe08d290fe94c9c6bc41feae9e0ba14d1778aee6bec5652a6a7d00",
+      "block": 41811221
+    },
+    {
+      "n": 8,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "issueWholesale",
+      "hash": "0xb066cc481faec0117735be0716462c7db926d29bd48f7430baf95526fe7771dd",
+      "block": 41811223
+    },
+    {
+      "n": 9,
+      "role": "centralBank",
+      "contract": "MockWholesaleCBDC",
+      "function": "issueWholesale",
+      "hash": "0x7f1aea6341b6fe884b250847f16f2b91201c5414ddbf8c420fc0f7e5b29e09f4",
+      "block": 41811225
+    },
+    {
+      "n": 10,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 H)",
+      "function": "constructor",
+      "hash": "0xf01124d1dbe22cab5caebac42549847fbc717a67eab847281f1d709c24169196",
+      "block": 41811227
+    },
+    {
+      "n": 11,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "constructor",
+      "hash": "0xd220fc571af31c1cbd440a8eac3e65cd3adf1323089970acfdfc89aefa5dc04d",
+      "block": 41811229
+    },
+    {
+      "n": 12,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "constructor",
+      "hash": "0x31316194dc6fef96c75209978902dea8976622a8b1dd04aec78002cf5388fc7c",
+      "block": 41811231
+    },
+    {
+      "n": 13,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 C)",
+      "function": "constructor",
+      "hash": "0x7a1b9835018a724befb888b8f536ab254a71d60c534bc3dca2eb9e7107e46b55",
+      "block": 41811233
+    },
+    {
+      "n": 14,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 D)",
+      "function": "constructor",
+      "hash": "0x5f34e75993991bfe577be38c3fedc0bc8f07655b9ac722502f605ae4e63cdf19",
+      "block": 41811235
+    },
+    {
+      "n": 15,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "constructor",
+      "hash": "0xf2536ac081c3cf2ceab3a09ccfaeb458f1b707942e8c81fb3aecb91973a4d1fc",
+      "block": 41811238
+    },
+    {
+      "n": 16,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0xad514a7a68470794ceb78d8b9721e086e2ddcf9296266b8873249eea0a777584",
+      "block": 41811241
+    },
+    {
+      "n": 17,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0x69b97690b786cbe1ac05c423014cae0bad111bc1987673e9294c4575c34b24ff",
+      "block": 41811243
+    },
+    {
+      "n": 18,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0xad285cca6a0d1c6c5a32570acfb68d5de0a7b0e18f2e9b9a2b1b00b53c26bebe",
+      "block": 41811245
+    },
+    {
+      "n": 19,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0x867cdb68910ff0f20aa427b6f53aa7a61236c68d4731c7c8e0748591ca12bdc8",
+      "block": 41811248
+    },
+    {
+      "n": 20,
+      "role": "deployer",
+      "contract": "InterbankSettlement",
+      "function": "registerToken",
+      "hash": "0x078e2c40110fdbf4abb2d635dcff9e4eb5da63cac3ad7803407a3c25c96bb86e",
+      "block": 41811251
+    },
+    {
+      "n": 21,
+      "role": "deployer",
+      "contract": "MockWholesaleCBDC",
+      "function": "wireSettlement",
+      "hash": "0x5663761954028be9a5d21fd01594169bd8fb5def317f9f58c2ba1a2b5c80cb09",
+      "block": 41811253
+    },
+    {
+      "n": 22,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 H)",
+      "function": "wireSettlement",
+      "hash": "0x0d2b3b6d94cb1d53091adb4ce1156609acb7581af2a6f5839d0565b8cbdd2f56",
+      "block": 41811256
+    },
+    {
+      "n": 23,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "wireSettlement",
+      "hash": "0x99844cb4b3d4405135e41c9ac71032e29aa89443a2ebbcf037e301ccfd26975a",
+      "block": 41811259
+    },
+    {
+      "n": 24,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "wireSettlement",
+      "hash": "0x421f52404f522a64fc183bac9aa8897ee60539cf88c8341ecf3e65e633e08167",
+      "block": 41811261
+    },
+    {
+      "n": 25,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 C)",
+      "function": "wireSettlement",
+      "hash": "0xb5b24e501a1b45401af5e30cb3e223b50de0b470b8e8986cb8286e8bf6f05462",
+      "block": 41811263
+    },
+    {
+      "n": 26,
+      "role": "deployer",
+      "contract": "MockDepositToken (은행 D)",
+      "function": "wireSettlement",
+      "hash": "0x238a6965f6d52f0e1bc3f02b756618754d23a067605a8d23c6f8f73e395704af",
+      "block": 41811265
+    },
+    {
+      "n": 27,
+      "role": "deployer",
+      "contract": "BuildingGovernance",
+      "function": "constructor",
+      "hash": "0x1a261ecec337d597796a2e00f57c84977ca999754cedb06900dfbb8a196ee4b5",
+      "block": 41811267
+    },
+    {
+      "n": 28,
+      "role": "deployer",
+      "contract": "SettlementVault",
+      "function": "constructor",
+      "hash": "0x1929a16f8f51dcfa882dd388116bb518c6a2847a2902d7f49ec876597a4f9ae5",
+      "block": 41811269
+    },
+    {
+      "n": 29,
+      "role": "deployer",
+      "contract": "BuildingGovernance",
+      "function": "bindVault",
+      "hash": "0x606b544767763bfa9a54e539578b6b5f9559f4606b405a34ec88a63324fe2125",
+      "block": 41811272
+    },
+    {
+      "n": 30,
+      "role": "bankH",
+      "contract": "MockDepositToken (은행 H)",
+      "function": "registerCustomer",
+      "hash": "0x475c9cd3a7fc447521d9e397176cb68a31c25f216c48a0fa8ff5333b3db54e75",
+      "block": 41811273
+    },
+    {
+      "n": 31,
+      "role": "vendor",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "applyToBank",
+      "hash": "0x840f0f2cbccbb6a203c6871f45932dfa2d4cd84d6fe871fdd9e1815f82b464cf",
+      "block": 41811275
+    },
+    {
+      "n": 32,
+      "role": "bankB",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "registerCustomer",
+      "hash": "0x588965cf1b9d2668fe8d525b35dbd9c22fea7c76e371fc4385dfae0b204258a0",
+      "block": 41811275
+    },
+    {
+      "n": 33,
+      "role": "deployer",
+      "contract": "VoucherIssuer",
+      "function": "constructor",
+      "hash": "0x3e115bd047a231fa38c265eee59f9f1a0183d7c5767127a757eef89eb98bf7a3",
+      "block": 41811277
+    },
+    {
+      "n": 34,
+      "role": "deployer",
+      "contract": "VoucherIssuer",
+      "function": "wireVault",
+      "hash": "0x45d6964d5f13522a5078f0a1e100c8c156c8ca0cf66c909defa4518c27ac69b8",
+      "block": 41811279
+    },
+    {
+      "n": 35,
+      "role": "deployer",
+      "contract": "SettlementVault",
+      "function": "wireVoucherIssuerWithParkingScope",
+      "hash": "0xefe9561e678a58a9445fd07f18c0dcb930b7cf12da4d84a78b80d5cb109fbfe4",
+      "block": 41811281
+    },
+    {
+      "n": 36,
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "registerCustomer",
+      "hash": "0xa591c94149210c16a93bfb7f3cd9c29e6ba761a08ea8470e88782992de40c7d5",
+      "block": 41811283
+    },
+    {
+      "n": 37,
+      "role": "district",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "applyToBank",
+      "hash": "0xcfb07fd3e0376a4b7dfa97c76c9e390855ae97f47e3690ce3c9deee954a2bc4c",
+      "block": 41811285
+    },
+    {
+      "n": 38,
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "registerCustomer",
+      "hash": "0x385ff382bd49093b728ac4c9b0d516e21ac46b4b6fb0e77d02957b69e4a16c85",
+      "block": 41811287
+    },
+    {
+      "n": 39,
+      "role": "building2",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "applyToBank",
+      "hash": "0xd61b23e2cd358d20900b32541e595f10d72521d960fde12b5a689996696744aa",
+      "block": 41811289
+    },
+    {
+      "n": 40,
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "registerCustomer",
+      "hash": "0xbf2f85415c7dc14f503364c5de218732c3b75e27e504ec4d57a3e15b4e340332",
+      "block": 41811291
+    },
+    {
+      "n": 41,
+      "role": "building3",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "applyToBank",
+      "hash": "0xeb84216a42113354bf7838f3fd7c2e7f4378a50d24dcff782183dda1fabf3cc3",
+      "block": 41811292
+    },
+    {
+      "n": 42,
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "registerCustomer",
+      "hash": "0xb402367ef783736ffbbad058e4ad8cf497d674a78a424c41092c23623e53933f",
+      "block": 41811294
+    },
+    {
+      "n": 43,
+      "role": "paintingVendor",
+      "contract": "MockDepositToken (은행 C)",
+      "function": "applyToBank",
+      "hash": "0x9c28e1e25a3a61a2abcb52fff055fefddc31fd69e7b0f18067ed1f9bd6d99f7a",
+      "block": 41811296
+    },
+    {
+      "n": 44,
+      "role": "bankC",
+      "contract": "MockDepositToken (은행 C)",
+      "function": "registerCustomer",
+      "hash": "0xd0e76aeb8b54d5c4add641ef884013009aae64090f8199b62661f376ebf915c9",
+      "block": 41811298
+    },
+    {
+      "n": 45,
+      "role": "lightingVendor",
+      "contract": "MockDepositToken (은행 D)",
+      "function": "applyToBank",
+      "hash": "0xff770e148071bfadc09783915b71cb143bee7f333f2826ca869eb790e6770134",
+      "block": 41811300
+    },
+    {
+      "n": 46,
+      "role": "bankD",
+      "contract": "MockDepositToken (은행 D)",
+      "function": "registerCustomer",
+      "hash": "0xa5f3195081a21827e121e7da6d006f359554e6521489174d225d37f530601288",
+      "block": 41811302
+    },
+    {
+      "n": 47,
+      "role": "rentalVendor",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "applyToBank",
+      "hash": "0x0ab4599beb5120f4ccdb66c7b7bbfe10664abae5e2b29c2c4dd0aa13ec1ebcc9",
+      "block": 41811303
+    },
+    {
+      "n": 48,
+      "role": "bankB",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "registerCustomer",
+      "hash": "0x847bb30586d2c74a805acc2d00a7e074c491829771a13e9fd09dbc70c7843c19",
+      "block": 41811305
+    }
+  ],
+  "scenario": [
+    {
+      "n": 1,
+      "scene": "1 합의 결과 등록",
+      "role": "representative",
+      "contract": "BuildingGovernance",
+      "function": "propose",
+      "hash": "0x6f6f1952b6e299c025f455aa18dd9fd3ed80efdbafba06fa58b6c326b436e943",
+      "block": 41811368
+    },
+    {
+      "n": 2,
+      "scene": "1 합의 결과 등록",
+      "role": "representative",
+      "contract": "BuildingGovernance",
+      "function": "recordAgreement",
+      "hash": "0x936afbc0814dca10d19f3bfbf1fb6ff9479f7ba75625fa52165fa9fd10270c55",
+      "block": 41811370
+    },
+    {
+      "n": 3,
+      "scene": "1 합의 결과 등록",
+      "role": "operator",
+      "contract": "DemoClock",
+      "function": "advance",
+      "hash": "0x98bd830fb8b3f2bd9319614ed3096a1bd85a440803e818667eaff5498a57ad91",
+      "block": 41811372
+    },
+    {
+      "n": 4,
+      "scene": "2 주차 수익",
+      "role": "platform",
+      "contract": "SettlementVault",
+      "function": "submitSettlement",
+      "hash": "0x95ca2ed06ae379917045f6f10edcfffedb5596a7f1fc75444f8635ba94c270f3",
+      "block": 41811374
+    },
+    {
+      "n": 5,
+      "scene": "2 주차 수익",
+      "role": "bankH",
+      "contract": "MockDepositToken (은행 H)",
+      "function": "convertSettlement",
+      "hash": "0x7250eb0b9e6053cc7aa10fe9b27e7d40d3dc3945aa90fe274d2459067302271b",
+      "block": 41811376
+    },
+    {
+      "n": 6,
+      "scene": "2 주차 수익",
+      "role": "representative",
+      "contract": "SettlementVault",
+      "function": "requestPayment",
+      "hash": "0xdf931eb577071b493c8e41a002eaf197b7c7e893e452b1ef9db43ed2be9a1f51",
+      "block": 41811378
+    },
+    {
+      "n": 7,
+      "scene": "2 주차 수익",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "confirmService",
+      "hash": "0x36cd33e7c37271feb9deff55ec30fe9748c9e69e4197bbd94860024de6f10fcf",
+      "block": 41811380
+    },
+    {
+      "n": 8,
+      "scene": "2 주차 수익",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0xcffde3b0f9ff9ced23b76c24cc1e4ebf24ac7dfd0f8d15b4d36011d29ad2398f",
+      "block": 41811383
+    },
+    {
+      "n": 9,
+      "scene": "2 주차 수익",
+      "role": "owner2",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0x01ee25245c059acb2b939074811c1cc5f9cb3a7ad7fc26bee253e7b1ffe57bfb",
+      "block": 41811385
+    },
+    {
+      "n": 10,
+      "scene": "2 주차 수익",
+      "role": "bankH",
+      "contract": "SettlementVault",
+      "function": "executePayment",
+      "hash": "0x922bc81f1ae1eb0ccc61c92902e6711a63d618910d756f27c95de03967221f63",
+      "block": 41811387
+    },
+    {
+      "n": 11,
+      "scene": "2 주차 수익",
+      "role": "vendor",
+      "contract": "MockDepositToken (은행 B)",
+      "function": "redeem",
+      "hash": "0xca72db21f5215a7325b4985d1bfe9a945914313c7a18ee6e8491337aa7927496",
+      "block": 41811388
+    },
+    {
+      "n": 12,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "recordDeposit",
+      "hash": "0x16806f8b8fefe7394b4d72571967b887dbe1f1055fedf698811f93b3a22b1f25",
+      "block": 41811390
+    },
+    {
+      "n": 13,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "bankA",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "issue",
+      "hash": "0xb3744cded8a015b77cb6a761e7e538eb51ea353f8da667fb4fb4537320c9696d",
+      "block": 41811392
+    },
+    {
+      "n": 14,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "district",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "approve",
+      "hash": "0x19d36b12c0a7d75632763b6db5dc6197249385059509ded57983c7c29d8a198c",
+      "block": 41811394
+    },
+    {
+      "n": 15,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "fundBudget",
+      "hash": "0x393f3191b5557f7ff3b04d3d0439de924cb72087aa6ac6ff8a2b9fdb58be15a7",
+      "block": 41811396
+    },
+    {
+      "n": 16,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "district",
+      "contract": "MockDepositToken (은행 A)",
+      "function": "approve",
+      "hash": "0x8841e8f28367ad02b1a2b8104defa18e305abacb67343c7b07f5d0493aaa4108",
+      "block": 41811398
+    },
+    {
+      "n": 17,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "fundBudget",
+      "hash": "0xd059edfddfbfd8a4b164816eaa0ae6a9868305439a8f9132032106c196a7d396",
+      "block": 41811401
+    },
+    {
+      "n": 18,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "representative",
+      "contract": "SettlementVault",
+      "function": "applyForSupport",
+      "hash": "0x4439effbc0c6daad8614ce866600f16e99425def920d35af4e4eef39768b2ba7",
+      "block": 41811403
+    },
+    {
+      "n": 19,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "building2",
+      "contract": "VoucherIssuer",
+      "function": "applySupport",
+      "hash": "0x86e7a0bb75d92eba6db589f8e1c3ebc919e266871d28ab8aa3e98c276b589190",
+      "block": 41811405
+    },
+    {
+      "n": 20,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "building3",
+      "contract": "VoucherIssuer",
+      "function": "applySupport",
+      "hash": "0x7a9c6f9b8f0e2a1e49b60ac90ef410f7dd70e7a9340e16c271aaeef515ad3ec8",
+      "block": 41811406
+    },
+    {
+      "n": 21,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "enroll",
+      "hash": "0x9e6efb5bf8a01776cfafea7bbb21ff21a0bab488f247d48660f0a8bebb865ed8",
+      "block": 41811408
+    },
+    {
+      "n": 22,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "enroll",
+      "hash": "0xbdc87023ab29a0df254a774df49ff3c014cdb0a3e4cba5579847b8e9319ee6ee",
+      "block": 41811410
+    },
+    {
+      "n": 23,
+      "scene": "준비 · 구청 예산과 가입",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "enroll",
+      "hash": "0xa1991d486667413595d20539c8207025522ddc487a81e0e124284c8ed9e20920",
+      "block": 41811412
+    },
+    {
+      "n": 24,
+      "scene": "3 운영보전금과 도색",
+      "role": "platform",
+      "contract": "VoucherIssuer",
+      "function": "submitRecord",
+      "hash": "0x9b695e72902d4a0e0ff07600e38ab5f2eab5a31556becc80bfe2d81da89c2d95",
+      "block": 41811414
+    },
+    {
+      "n": 25,
+      "scene": "3 운영보전금과 도색",
+      "role": "platform",
+      "contract": "VoucherIssuer",
+      "function": "submitRecord",
+      "hash": "0xe3ad40036ae9623ac1da108ebda17ed244c93d680a513a6636f1eb7e809aa84d",
+      "block": 41811416
+    },
+    {
+      "n": 26,
+      "scene": "3 운영보전금과 도색",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "approveClaim",
+      "hash": "0x6a1051430c16f457f8a6cd9105b8ea21515638fcee59079b1c48228a13d1f93e",
+      "block": 41811418
+    },
+    {
+      "n": 27,
+      "scene": "3 운영보전금과 도색",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "holdClaim",
+      "hash": "0x0f69d2cd0ba67b2e99890f25322ce6c5e211fde9458a2b02d286e899ca3d963c",
+      "block": 41811421
+    },
+    {
+      "n": 28,
+      "scene": "3 운영보전금과 도색",
+      "role": "bankA",
+      "contract": "VoucherIssuer",
+      "function": "issueClaim",
+      "hash": "0xe1eda68d2b545eaeffdb9883c7d1146d0717fdbf8497d2032cdb681b52e977f6",
+      "block": 41811423
+    },
+    {
+      "n": 29,
+      "scene": "3 운영보전금과 도색",
+      "role": "representative",
+      "contract": "SettlementVault",
+      "function": "requestPayment",
+      "hash": "0xee7832b7b7ad0c1e50c722de14f92da4f7cdb50335e99c5a7413cc7681c78bba",
+      "block": 41811425
+    },
+    {
+      "n": 30,
+      "scene": "3 운영보전금과 도색",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "confirmService",
+      "hash": "0x727ece94df29f6a41b4234fe805a482452317f7ef1b1c085807a879eba9f7396",
+      "block": 41811426
+    },
+    {
+      "n": 31,
+      "scene": "3 운영보전금과 도색",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0x163c568da1c74ff29d1490837dd5f8687d09f91480e3ec34bda42927b94d4851",
+      "block": 41811428
+    },
+    {
+      "n": 32,
+      "scene": "3 운영보전금과 도색",
+      "role": "owner2",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0xfc46afeb8fd987bae8627ddd485047497394781ea90dba74d47466f2176d1ae9",
+      "block": 41811430
+    },
+    {
+      "n": 33,
+      "scene": "3 운영보전금과 도색",
+      "role": "bankA",
+      "contract": "SettlementVault",
+      "function": "executePayment",
+      "hash": "0x2314c4f716bd0f5d054207327255a5f08f6836371f786aa774b0b1e616fe3e69",
+      "block": 41811432
+    },
+    {
+      "n": 34,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "platform",
+      "contract": "VoucherIssuer",
+      "function": "submitRecord",
+      "hash": "0x361beff6290657c4f2c47751f653367aff88be28a1ff9f8fc4571a02796547ea",
+      "block": 41811434
+    },
+    {
+      "n": 35,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "platform",
+      "contract": "VoucherIssuer",
+      "function": "submitRecord",
+      "hash": "0x4bcf4df30bb5e4a36299359e805d5dd55213560fef4439546c5b7712c8c5df7f",
+      "block": 41811436
+    },
+    {
+      "n": 36,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "approveClaim",
+      "hash": "0x8d46d0e0740995bb7d1cfc2a8ecaa87f08d563e2def190344771de20783a7428",
+      "block": 41811438
+    },
+    {
+      "n": 37,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "rejectClaim",
+      "hash": "0x8b3c89333c28aa7fb423e1702f33f0f8a3c19e3591d6fb453506960c5946e3b0",
+      "block": 41811441
+    },
+    {
+      "n": 38,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "bankA",
+      "contract": "VoucherIssuer",
+      "function": "issueClaim",
+      "hash": "0xf097f1c3dbadc189d123a0b0f206a7aea65564943df9d0f30805e1753411279b",
+      "block": 41811443
+    },
+    {
+      "n": 39,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "representative",
+      "contract": "SettlementVault",
+      "function": "requestPayment",
+      "hash": "0x2786724782936051de324a4fc08fa09c55cb9ed76733a8d3b63e4fdd9278c15a",
+      "block": 41811445
+    },
+    {
+      "n": 40,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "confirmService",
+      "hash": "0xe28730f7a7df3a7d2e9b3b51111fd49db3fedb70337df581a1f985464fefea3e",
+      "block": 41811446
+    },
+    {
+      "n": 41,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0x9de5e2a5fe68aafe6f145c7376d7978561fdf59dc0241e7bc74a476aee39dbdf",
+      "block": 41811448
+    },
+    {
+      "n": 42,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "owner2",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0x3e55c53f984c05d9105c23713c2cfefdd8b47cfebe1ce51433b36088d90484eb",
+      "block": 41811450
+    },
+    {
+      "n": 43,
+      "scene": "4 과태료 인센티브와 조명",
+      "role": "bankA",
+      "contract": "SettlementVault",
+      "function": "executePayment",
+      "hash": "0xa688dff0655c462e356113a5799c6288c7b6d50604040fa15e67b99bfe784b98",
+      "block": 41811452
+    },
+    {
+      "n": 44,
+      "scene": "5 지급 거절과 반납",
+      "role": "representative",
+      "contract": "SettlementVault",
+      "function": "requestPayment",
+      "hash": "0x8ddbfb3f9dccfc82bc889a6b4a7b53bd64c19154ee1de7b16811eb94306cfcc0",
+      "block": 41811454
+    },
+    {
+      "n": 45,
+      "scene": "5 지급 거절과 반납",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "confirmService",
+      "hash": "0xeee2f5ceed1a607afaa242f6751760b087f4e98928b62ba2c8ae0b5f760f7e6b",
+      "block": 41811456
+    },
+    {
+      "n": 46,
+      "scene": "5 지급 거절과 반납",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0xbf989677685a8cb635f32fff75412f04b335a2edfaf4ae536a8dbb4ff142dfc8",
+      "block": 41811458
+    },
+    {
+      "n": 47,
+      "scene": "5 지급 거절과 반납",
+      "role": "owner2",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0x607fdbe0a9e8ee3aaf49789cf1c7f3b577c84429bda1b8f377ca39d0a5884b5b",
+      "block": 41811460
+    },
+    {
+      "n": 48,
+      "scene": "5 지급 거절과 반납",
+      "role": "representative",
+      "contract": "SettlementVault",
+      "function": "requestPayment",
+      "hash": "0xac62c54bc202be344a4bfcd7e8e34773ee5c39a6192201b392674263c4da5c81",
+      "block": 41811462
+    },
+    {
+      "n": 49,
+      "scene": "5 지급 거절과 반납",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "confirmService",
+      "hash": "0xf78c26661bcbdb22f8a72f6687c3c3373df25e403b21d1675f368a75dd818196",
+      "block": 41811464
+    },
+    {
+      "n": 50,
+      "scene": "5 지급 거절과 반납",
+      "role": "owner1",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0xf8b41d7d9549419b37e5ab6fd95fac0db70e6a09cfe4113252795e4aab19033a",
+      "block": 41811466
+    },
+    {
+      "n": 51,
+      "scene": "5 지급 거절과 반납",
+      "role": "owner2",
+      "contract": "SettlementVault",
+      "function": "approvePayment",
+      "hash": "0x53de5d7e4ccec9f419659477917c78818c24dfe42f7ddb6ea59f8ed257ef9a67",
+      "block": 41811466
+    },
+    {
+      "n": 52,
+      "scene": "5 지급 거절과 반납",
+      "role": "operator",
+      "contract": "DemoClock",
+      "function": "advance",
+      "hash": "0xe494af828d2fdda8c0351ce2b6d63baf8aa395699d19c5aff8a438693359b735",
+      "block": 41811466
+    },
+    {
+      "n": 53,
+      "scene": "5 지급 거절과 반납",
+      "role": "district",
+      "contract": "VoucherIssuer",
+      "function": "returnExpired",
+      "hash": "0x5fc93fae982cbb1ad12304e8ce76f225892c4b85a9656267c14e7747c2c8cd91",
+      "block": 41811467
+    }
+  ],
+  "failureEvidence": [
+    {
+      "label": "구청 조건 위반(주민 승인된 렌탈, 구청 허용 용도 밖)",
+      "caller": "bankA",
+      "hash": "0x1dac464dd2ed928cc20c7b8a5aff383d15571732f7434e93517073a044c172ce",
+      "status": "0x0",
+      "block": 41812609,
+      "before": {
+        "지원금 보관(A은행 토큰)": "360000",
+        "렌탈 업체(B은행 토큰)": "0",
+        "기관용 디지털화폐 A": "380000",
+        "기관용 디지털화폐 B": "80000",
+        "요청4 상태": "1"
+      },
+      "after": {
+        "지원금 보관(A은행 토큰)": "360000",
+        "렌탈 업체(B은행 토큰)": "0",
+        "기관용 디지털화폐 A": "380000",
+        "기관용 디지털화폐 B": "80000",
+        "요청4 상태": "1"
+      },
+      "expectedReason": "ScopeNotAllowed"
+    },
+    {
+      "label": "권한 없는 은행(B)의 실행",
+      "caller": "bankB",
+      "hash": "0x31ac63a5981d22bbd9b516ed5d0302fa116cd0f304459fb5b4fc78cd199f7d6f",
+      "status": "0x0",
+      "block": 41812618,
+      "before": {
+        "지원금 보관(A은행 토큰)": "360000",
+        "렌탈 업체(B은행 토큰)": "0",
+        "기관용 디지털화폐 A": "380000",
+        "기관용 디지털화폐 B": "80000",
+        "요청4 상태": "1"
+      },
+      "after": {
+        "지원금 보관(A은행 토큰)": "360000",
+        "렌탈 업체(B은행 토큰)": "0",
+        "기관용 디지털화폐 A": "380000",
+        "기관용 디지털화폐 B": "80000",
+        "요청4 상태": "1"
+      },
+      "expectedReason": "ForbiddenRole"
+    }
+  ]
+}

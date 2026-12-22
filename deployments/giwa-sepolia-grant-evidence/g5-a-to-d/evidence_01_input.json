@@ -1,0 +1,34 @@
+{
+  "scenario_id": "g5-a-to-d",
+  "request_id": 3,
+  "settlement_id": null,
+  "invoice_id": null,
+  "policy_contract": "0xeed340875ff358b129996f0e2437357ff50d9f7c",
+  "policy_version": 1,
+  "precheck": {
+    "block": 41986195,
+    "selector": "0x00000000"
+  },
+  "expected_reason": null,
+  "amount": 10000,
+  "recipient": "0x666D9686dee0574c8DB691Cb1d514b82c314aA2e",
+  "purpose": "0x6c69676874696e67000000000000000000000000000000000000000000000000",
+  "payment_source": 1,
+  "approval_ref": [
+    {
+      "action": "confirm_service",
+      "signer": "0x27fe8448518d17a2a264564f90ce9d86aff770b8",
+      "tx_hash": "0xe5c51e754ea56238a5fbe95dea0ab550fe442714cbc8e1f549dbc168e89fb963"
+    },
+    {
+      "action": "approve_payment",
+      "signer": "0x27fe8448518d17a2a264564f90ce9d86aff770b8",
+      "tx_hash": "0xe30fdfd7b3604284be28af4807133a11a6b9949d6d710b3bc553fb72ff67df1a"
+    },
+    {
+      "action": "approve_payment",
+      "signer": "0x6f4c374f5b7b8633c237ed019acc84230a32b211",
+      "tx_hash": "0xd788944942436a037dd95c20d8cb4a2677db9eb2df7e6c6594634b05e29310cf"
+    }
+  ]
+}
