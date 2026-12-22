@@ -1,0 +1,9 @@
+{
+  "files.eol": "\n",
+  "files.exclude": { "**/.next": true, "**/*.tsbuildinfo": true },
+  "search.exclude": { "**/node_modules": true, "**/.next": true, "work": true },
+  "typescript.tsdk": "apps/frontend-v2/node_modules/typescript/lib",
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "editor.tabSize": 2,
+  "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" }
+}
