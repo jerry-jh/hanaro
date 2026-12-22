@@ -1,0 +1,21 @@
+{
+  "chain_id": 91342,
+  "tx_hash": "0x683e66b3ec588fb806112d11c66d4e1a89d9eca5efc53df4450cdc9d9dfe52ab",
+  "block_number": 41986202,
+  "status": 0,
+  "gas_used": 223107,
+  "from": "0xb4972cedaa99d59c1b1cde6abe16836b82a63716",
+  "to": "0xb45f1a48e04875340079804233b5484f7e348335",
+  "trace": {
+    "available": true,
+    "source": "debug_traceTransaction callTracer (GIWA RPC); cast run failed to parse the block",
+    "calls": [
+      "executePayment -> spend -> pay",
+      "settlementBurn ok",
+      "settle ok",
+      "settlementMint reverted IssuanceHeld()",
+      "whole transaction reverted IssuanceHeld()"
+    ],
+    "file": "evidence_06_trace.json"
+  }
+}

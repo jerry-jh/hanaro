@@ -1,0 +1,57 @@
+{
+  "node": "v22.17.0",
+  "results": [
+    {
+      "project": "mobile",
+      "results": [
+        {
+          "script": "typecheck",
+          "exit_code": 0,
+          "log": "mobile-typecheck.log"
+        },
+        {
+          "script": "lint",
+          "exit_code": 0,
+          "log": "mobile-lint.log"
+        },
+        {
+          "script": "test",
+          "exit_code": 0,
+          "log": "mobile-test.log"
+        },
+        {
+          "script": "build",
+          "exit_code": 0,
+          "log": "mobile-build.log"
+        }
+      ],
+      "build_mode": "unchanged mobile default / explicit browser mode"
+    },
+    {
+      "project": "pc",
+      "results": [
+        {
+          "script": "typecheck",
+          "exit_code": 0,
+          "log": "pc-typecheck.log"
+        },
+        {
+          "script": "lint",
+          "exit_code": 0,
+          "log": "pc-lint.log"
+        },
+        {
+          "script": "test",
+          "exit_code": 0,
+          "log": "pc-test.log"
+        },
+        {
+          "script": "build",
+          "exit_code": 0,
+          "log": "pc-build.log"
+        }
+      ],
+      "build_mode": "real"
+    }
+  ]
+}

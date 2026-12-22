@@ -1,0 +1,277 @@
+[
+  {
+    "type": "error",
+    "name": "AlreadyConverted",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AlreadyEnrolled",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AlreadyIssued",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AlreadyPaid",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AlreadyRegistered",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "AlreadyWired",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ApplicationMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ApprovalsMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BudgetExceeded",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ClaimFinalized",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ClaimMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ClaimNotApproved",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "CommitmentMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "DepositMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "DuplicateApproval",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "DuplicateDeposit",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "DuplicateRecord",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "DuplicateServiceConfirmation",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "DuplicateSettlement",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "DuplicateVote",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "EmptyBudget",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "EmptyGrantBalance",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "EnrollmentMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ExactAllowanceRequired",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ForbiddenRole",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "FuturePeriod",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "GrantExpired",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InsufficientBalance",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InsufficientGrantBalance",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InsufficientWholesale",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidAmount",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidConfiguration",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidPeriod",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidProgram",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidTime",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "IssuanceHeld",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "MinimumOpenSpacesNotMet",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "MonthlyLimit",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotExpired",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotRegisteredCustomer",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotWired",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PolicyMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ProposalClosed",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ProposalMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "RequestMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ScopeNotAllowed",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ServiceIncomplete",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SettlementAmountMismatch",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SettlementMissing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SupportModeMismatch",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UnregisteredRecipient",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "UsageBelowThreshold",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "VotesAlreadyCast",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "VotingClosed",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "VotingOpen",
+    "inputs": []
+  }
+]

@@ -1,0 +1,650 @@
+{
+  "rpc": "https://sepolia-rpc.giwa.io",
+  "manifest": "giwa-sepolia-deck8.json",
+  "evidence": "giwa-sepolia-deck8-evidence.json",
+  "chain_id": 91342,
+  "deployment_block": 42124480,
+  "scenario_last_block": 42124710,
+  "database": "temporary SQLite migrated through Alembic",
+  "chain_writes_enabled": false,
+  "requests": [
+    {
+      "path": "/ready",
+      "status": 200
+    },
+    {
+      "path": "/v1/deployment",
+      "status": 200
+    },
+    {
+      "path": "/v1/actions",
+      "status": 200
+    },
+    {
+      "path": "/v1/ledger/building-2?view=public&limit=100",
+      "status": 200,
+      "block": 42125275
+    },
+    {
+      "path": "/v1/banks/accounts",
+      "status": 200,
+      "block": 42125295,
+      "items": 8
+    },
+    {
+      "path": "/v1/banks/bankA/transactions",
+      "status": 200,
+      "block": 42125304,
+      "items": 4
+    },
+    {
+      "path": "/v1/banks/bankB/transactions",
+      "status": 200,
+      "block": 42125316,
+      "items": 0
+    },
+    {
+      "path": "/v1/banks/bankC/transactions",
+      "status": 200,
+      "block": 42125325,
+      "items": 0
+    },
+    {
+      "path": "/v1/banks/bankD/transactions",
+      "status": 200,
+      "block": 42125345,
+      "items": 3
+    },
+    {
+      "path": "/v1/banks/bankE/transactions",
+      "status": 200,
+      "block": 42125354,
+      "items": 0
+    },
+    {
+      "path": "/v1/banks/bankF/transactions",
+      "status": 200,
+      "block": 42125366,
+      "items": 1
+    },
+    {
+      "path": "/v1/banks/bankG/transactions",
+      "status": 200,
+      "block": 42125375,
+      "items": 1
+    },
+    {
+      "path": "/v1/banks/bankH/transactions",
+      "status": 200,
+      "block": 42125395,
+      "items": 1
+    },
+    {
+      "path": "/v1/banks/bankD/customers",
+      "status": 200,
+      "block": 42125407,
+      "items": 1
+    },
+    {
+      "path": "/v1/interbank",
+      "status": 200,
+      "block": 42125416,
+      "items": 3
+    },
+    {
+      "path": "/v1/vendors",
+      "status": 200,
+      "block": 42125425,
+      "items": 3
+    },
+    {
+      "path": "/v1/support/outcomes?period=202611",
+      "status": 200,
+      "block": 42125445,
+      "items": 6
+    },
+    {
+      "path": "/v1/buildings/building-2/requests",
+      "status": 200,
+      "block": 42125455,
+      "items": 2
+    }
+  ],
+  "mismatches": [],
+  "complete": true,
+  "ledger": {
+    "building_id": "building-2",
+    "balances": {
+      "parking_revenue": 13120,
+      "operating_voucher": 100000,
+      "incentive_voucher": 0
+    },
+    "events": {
+      "convert_settlement": [
+        {
+          "tx_hash": "0xe8f8d2e71c2a068113fa4dc00a0c41a55a841ae4aa87cd3cc62df6082cc9a1fe",
+          "block_number": 42124613,
+          "amount": 93120,
+          "proof_status": "confirmed"
+        }
+      ],
+      "execute_payment": [
+        {
+          "tx_hash": "0x27eb36562fe9ae3f6b3ff6fab49653de18189e596233ee3b38a6709e978025f0",
+          "block_number": 42124620,
+          "amount": 80000,
+          "proof_status": "confirmed"
+        }
+      ],
+      "return_expired": [
+        {
+          "tx_hash": "0x662f8490aa36784c98f77fb302ebc89fa5ba84a09aa251a74098c48c511fb837",
+          "block_number": 42124710,
+          "amount": 40000,
+          "proof_status": "confirmed"
+        }
+      ]
+    }
+  },
+  "accounts": [
+    {
+      "source": "chain",
+      "tx_hash": "0x1fad4a29ad350409c56786c5bfaac1a0198727113c637513dca0209b09dfaef9",
+      "block": 42124483,
+      "block_timestamp": null,
+      "bank_role": "bankA",
+      "bank_address": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+      "token_address": "0x50C94cE2b97665d197cdacdB0c7C3824a02Bb0cd",
+      "bank_name": "A은행",
+      "bank_letter": "A",
+      "bank_purpose": "미추홀구 구금고",
+      "balance": 360000,
+      "issued": 500000,
+      "redeemed": 0,
+      "incoming": 0,
+      "outgoing": 140000
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x9c42878a70d45b3e6500b30dcdec9b49053a25624070cb62b55676b7f626b0ef",
+      "block": 42124484,
+      "block_timestamp": null,
+      "bank_role": "bankB",
+      "bank_address": "0xBd6564682a796921268Bd925d40f37b2c67CDa90",
+      "token_address": "0x90543CdbFbCC2C465759fEca7106ba4925790924",
+      "bank_name": "B은행",
+      "bank_letter": "B",
+      "bank_purpose": "미유올 정산은행",
+      "balance": 0,
+      "issued": 0,
+      "redeemed": 0,
+      "incoming": 0,
+      "outgoing": 0
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x076195e9df738e33472da0882d55bf2aa1c4249c244d88bbbb09a691903cb6dd",
+      "block": 42124485,
+      "block_timestamp": null,
+      "bank_role": "bankC",
+      "bank_address": "0x6ecF9e653112c06db57555BB146C0D83D17ff245",
+      "token_address": "0x4431bf1c865a9a0d684B6c9e3740c0794D5d3E87",
+      "bank_name": "C은행",
+      "bank_letter": "C",
+      "bank_purpose": "건물 1 관리단",
+      "balance": 0,
+      "issued": 0,
+      "redeemed": 0,
+      "incoming": 0,
+      "outgoing": 0
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x7ec121c2a7e3ff81a893870d04a589e2ca278d5523023637811846fe7f40c409",
+      "block": 42124487,
+      "block_timestamp": null,
+      "bank_role": "bankD",
+      "bank_address": "0x2c8Dc7645881C0e7a8Ad2f0989dfe4d6439BaEbC",
+      "token_address": "0x23c3649183565ee68a929f6f06F1B616A7f21b06",
+      "bank_name": "D은행",
+      "bank_letter": "D",
+      "bank_purpose": "건물 2 관리단",
+      "balance": 420000,
+      "issued": 500000,
+      "redeemed": 0,
+      "incoming": 0,
+      "outgoing": 80000
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x8be89a957e59563af12d07a14d6d93783b3eed6962de9a25c507521cd8d832fb",
+      "block": 42124488,
+      "block_timestamp": null,
+      "bank_role": "bankE",
+      "bank_address": "0x36DCC65F9DbD143B0858d8935f3DAAB8E63FDBbA",
+      "token_address": "0x3a71071655e50Cb4751cA19E430B790f3bb7Ea23",
+      "bank_name": "E은행",
+      "bank_letter": "E",
+      "bank_purpose": "건물 3 관리단",
+      "balance": 0,
+      "issued": 0,
+      "redeemed": 0,
+      "incoming": 0,
+      "outgoing": 0
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x739e8160c269ec1bbc0b9f5a0d780f5f429bfcbf3c9441ca5ee6082a275b2869",
+      "block": 42124489,
+      "block_timestamp": null,
+      "bank_role": "bankF",
+      "bank_address": "0x782ba27A6aEEFd22811BD55b1EF872381B0Bc962",
+      "token_address": "0x0A8943B9296dF36c806b172A49bc7E8a73eb5b05",
+      "bank_name": "F은행",
+      "bank_letter": "F",
+      "bank_purpose": "청소업체",
+      "balance": 80000,
+      "issued": 0,
+      "redeemed": 0,
+      "incoming": 80000,
+      "outgoing": 0
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0xa9a1c07bba8e3d1a4c21ffb4866662f057f9b224baaab3dd2cbd40b0d335c68d",
+      "block": 42124490,
+      "block_timestamp": null,
+      "bank_role": "bankG",
+      "bank_address": "0xc98A4ca98FBfCC482E2d8bbbffC118f8f1043cf0",
+      "token_address": "0xfDC64BEb65C9d53FADb8510D342dd8279Ef71e53",
+      "bank_name": "G은행",
+      "bank_letter": "G",
+      "bank_purpose": "수선·도색업체",
+      "balance": 100000,
+      "issued": 0,
+      "redeemed": 0,
+      "incoming": 100000,
+      "outgoing": 0
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0xb7a8c19f5a5e9e962f4dfb2c0bd20041dbfabe17d7ad769b271eb39a593d03f9",
+      "block": 42124491,
+      "block_timestamp": null,
+      "bank_role": "bankH",
+      "bank_address": "0xDa4D2D536acAAAa5dE59664FCa10C356C0De8650",
+      "token_address": "0xFEfe0a36048CF9d25dAC7f29912e52c036D58651",
+      "bank_name": "H은행",
+      "bank_letter": "H",
+      "bank_purpose": "조명업체",
+      "balance": 40000,
+      "issued": 0,
+      "redeemed": 0,
+      "incoming": 40000,
+      "outgoing": 0
+    }
+  ],
+  "bank_transactions": {
+    "bankA": [
+      {
+        "source": "chain",
+        "tx_hash": "0x10c0541d6f45e37237ac8179e7b5698fd0eb99fbdc24a3a6b5827f99503f303d",
+        "block": 42124686,
+        "block_timestamp": 1795469802,
+        "event": "InterbankSent",
+        "account": "0x41dA6eebf65D6d5B6B6eB564c464CF92911f2545",
+        "amount": 40000,
+        "timestamp": 1795489200,
+        "log_index": 72,
+        "counterparty": "bankH"
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x4c5305e53bdb88d3bdb5dea83deb2c84e8be8d5cde1979d44dd4fd9f9ccb9199",
+        "block": 42124651,
+        "block_timestamp": 1795469767,
+        "event": "InterbankSent",
+        "account": "0x41dA6eebf65D6d5B6B6eB564c464CF92911f2545",
+        "amount": 100000,
+        "timestamp": 1795489200,
+        "log_index": 69,
+        "counterparty": "bankG"
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x59c57bc0dc19bec07ae1f6d24dc5eea35e69ce0d961bf10615a27a8d07e3de93",
+        "block": 42124622,
+        "block_timestamp": 1795469738,
+        "event": "DepositIssued",
+        "account": "0x8c3d12A08B4C9128cd730d01a13E097eF6018b84",
+        "amount": 1000000,
+        "timestamp": 1795489200,
+        "log_index": 100,
+        "counterparty": null
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x2093569bb24f089782624a118d732c00924f86a1a21e577ece702178b6300f2e",
+        "block": 42124493,
+        "block_timestamp": 1795469609,
+        "event": "WholesaleIssued",
+        "account": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+        "amount": 500000,
+        "timestamp": 1795489200,
+        "log_index": 1,
+        "counterparty": null
+      }
+    ],
+    "bankB": [],
+    "bankC": [],
+    "bankD": [
+      {
+        "source": "chain",
+        "tx_hash": "0x27eb36562fe9ae3f6b3ff6fab49653de18189e596233ee3b38a6709e978025f0",
+        "block": 42124620,
+        "block_timestamp": 1795469736,
+        "event": "InterbankSent",
+        "account": "0xe77a7c9B79EBcB2032EAE26f75268E9493bA3c57",
+        "amount": 80000,
+        "timestamp": 1795489200,
+        "log_index": 5,
+        "counterparty": "bankF"
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xe8f8d2e71c2a068113fa4dc00a0c41a55a841ae4aa87cd3cc62df6082cc9a1fe",
+        "block": 42124613,
+        "block_timestamp": 1795469729,
+        "event": "DepositIssued",
+        "account": "0xe77a7c9B79EBcB2032EAE26f75268E9493bA3c57",
+        "amount": 93120,
+        "timestamp": 1795489200,
+        "log_index": 3,
+        "counterparty": null
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xf8bfea885f1bb783c1bb3d12af2adda43a3e59848eed5f90e415b49b64a5ba1e",
+        "block": 42124494,
+        "block_timestamp": 1795469610,
+        "event": "WholesaleIssued",
+        "account": "0x2c8Dc7645881C0e7a8Ad2f0989dfe4d6439BaEbC",
+        "amount": 500000,
+        "timestamp": 1795489200,
+        "log_index": 18,
+        "counterparty": null
+      }
+    ],
+    "bankE": [],
+    "bankF": [
+      {
+        "source": "chain",
+        "tx_hash": "0x27eb36562fe9ae3f6b3ff6fab49653de18189e596233ee3b38a6709e978025f0",
+        "block": 42124620,
+        "block_timestamp": 1795469736,
+        "event": "InterbankReceived",
+        "account": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+        "amount": 80000,
+        "timestamp": 1795489200,
+        "log_index": 5,
+        "counterparty": "bankD"
+      }
+    ],
+    "bankG": [
+      {
+        "source": "chain",
+        "tx_hash": "0x4c5305e53bdb88d3bdb5dea83deb2c84e8be8d5cde1979d44dd4fd9f9ccb9199",
+        "block": 42124651,
+        "block_timestamp": 1795469767,
+        "event": "InterbankReceived",
+        "account": "0xfF043ffd586B79BF93dC1cd54641b022e4654747",
+        "amount": 100000,
+        "timestamp": 1795489200,
+        "log_index": 69,
+        "counterparty": "bankA"
+      }
+    ],
+    "bankH": [
+      {
+        "source": "chain",
+        "tx_hash": "0x10c0541d6f45e37237ac8179e7b5698fd0eb99fbdc24a3a6b5827f99503f303d",
+        "block": 42124686,
+        "block_timestamp": 1795469802,
+        "event": "InterbankReceived",
+        "account": "0x666D9686dee0574c8DB691Cb1d514b82c314aA2e",
+        "amount": 40000,
+        "timestamp": 1795489200,
+        "log_index": 72,
+        "counterparty": "bankA"
+      }
+    ]
+  },
+  "building_wallet": [
+    {
+      "source": "chain",
+      "tx_hash": "0x336e71944e18aab773cc2745dd58277cd787c163ae914046a2e6d8bff579499a",
+      "block": 42124559,
+      "block_timestamp": null,
+      "address": "0xe77a7c9B79EBcB2032EAE26f75268E9493bA3c57",
+      "bank_role": "bankD",
+      "token_address": "0x23c3649183565ee68a929f6f06F1B616A7f21b06",
+      "building_id": "building-2",
+      "customer_role": "building2",
+      "balance": 13120
+    }
+  ],
+  "interbank": [
+    {
+      "source": "chain",
+      "tx_hash": "0x10c0541d6f45e37237ac8179e7b5698fd0eb99fbdc24a3a6b5827f99503f303d",
+      "block": 42124686,
+      "block_timestamp": 1795469802,
+      "log_index": 72,
+      "timestamp": 1795489200,
+      "same_bank": false,
+      "from_bank": "bankA",
+      "to_bank": "bankH",
+      "from_bank_address": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+      "to_bank_address": "0xDa4D2D536acAAAa5dE59664FCa10C356C0De8650",
+      "payer": "0x41dA6eebf65D6d5B6B6eB564c464CF92911f2545",
+      "payee": "0x666D9686dee0574c8DB691Cb1d514b82c314aA2e",
+      "amount": 40000
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x4c5305e53bdb88d3bdb5dea83deb2c84e8be8d5cde1979d44dd4fd9f9ccb9199",
+      "block": 42124651,
+      "block_timestamp": 1795469767,
+      "log_index": 69,
+      "timestamp": 1795489200,
+      "same_bank": false,
+      "from_bank": "bankA",
+      "to_bank": "bankG",
+      "from_bank_address": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+      "to_bank_address": "0xc98A4ca98FBfCC482E2d8bbbffC118f8f1043cf0",
+      "payer": "0x41dA6eebf65D6d5B6B6eB564c464CF92911f2545",
+      "payee": "0xfF043ffd586B79BF93dC1cd54641b022e4654747",
+      "amount": 100000
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x27eb36562fe9ae3f6b3ff6fab49653de18189e596233ee3b38a6709e978025f0",
+      "block": 42124620,
+      "block_timestamp": 1795469736,
+      "log_index": 5,
+      "timestamp": 1795489200,
+      "same_bank": false,
+      "from_bank": "bankD",
+      "to_bank": "bankF",
+      "from_bank_address": "0x2c8Dc7645881C0e7a8Ad2f0989dfe4d6439BaEbC",
+      "to_bank_address": "0x782ba27A6aEEFd22811BD55b1EF872381B0Bc962",
+      "payer": "0xe77a7c9B79EBcB2032EAE26f75268E9493bA3c57",
+      "payee": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+      "amount": 80000
+    }
+  ],
+  "vendors": [
+    {
+      "source": "chain",
+      "tx_hash": "0x37d394ed6b4f7e29dc43e2d7549609515e72b3af5b9aebae519c7caddce5a4ff",
+      "block": 42124558,
+      "block_timestamp": null,
+      "vendor_role": "vendor",
+      "address": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+      "bank_role": "bankF",
+      "balance": 80000
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x65c3cdf0e422bafc6f4b9f8e30eae30a8c966e355ba00af808d240b4cb656b1f",
+      "block": 42124561,
+      "block_timestamp": null,
+      "vendor_role": "paintingVendor",
+      "address": "0xfF043ffd586B79BF93dC1cd54641b022e4654747",
+      "bank_role": "bankG",
+      "balance": 100000
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x365fa0e1bd0f5e7096f01cf0171438aea19c70ad5cc0208b748c5b80feeb7b2a",
+      "block": 42124565,
+      "block_timestamp": null,
+      "vendor_role": "lightingVendor",
+      "address": "0x666D9686dee0574c8DB691Cb1d514b82c314aA2e",
+      "bank_role": "bankH",
+      "balance": 40000
+    }
+  ],
+  "support_outcomes": [
+    {
+      "source": "chain",
+      "tx_hash": "0xccb4e3583852c140fa625e24171afce634a614f0403687be52d440940bbddbd6",
+      "block": 42124637,
+      "block_timestamp": null,
+      "building_id": "building-1",
+      "program": 0,
+      "period": 202611,
+      "status": "unallocated",
+      "allocated_amount": 0,
+      "paid_amount": 0,
+      "first": 5,
+      "second": 0,
+      "recipient": null,
+      "recipient_bank": null,
+      "reason": "opening-unverified"
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0xe327fbf4d4ff128714b58bf77ac7da59f082f701d0fad45cc0188f741d37fc05",
+      "block": 42124654,
+      "block_timestamp": null,
+      "building_id": "building-1",
+      "program": 1,
+      "period": 202611,
+      "status": "unallocated",
+      "allocated_amount": 0,
+      "paid_amount": 0,
+      "first": 3,
+      "second": 5,
+      "recipient": null,
+      "recipient_bank": null,
+      "reason": "usage-threshold"
+    },
+    {
+      "source": "chain",
+      "tx_hash": null,
+      "block": 42124641,
+      "block_timestamp": null,
+      "building_id": "building-2",
+      "program": 0,
+      "period": 202611,
+      "status": "rejected",
+      "allocated_amount": 100000,
+      "paid_amount": 0,
+      "first": 5,
+      "second": 5,
+      "recipient": "0x000000000000000000000000000000000000dEaD",
+      "recipient_bank": null,
+      "reason": "UNREGISTERED_RECIPIENT"
+    },
+    {
+      "source": "chain",
+      "tx_hash": null,
+      "block": 42124658,
+      "block_timestamp": null,
+      "building_id": "building-2",
+      "program": 1,
+      "period": 202611,
+      "status": "rejected",
+      "allocated_amount": 40000,
+      "paid_amount": 0,
+      "first": 4,
+      "second": 5,
+      "recipient": "0x000000000000000000000000000000000000dEaD",
+      "recipient_bank": null,
+      "reason": "UNREGISTERED_RECIPIENT"
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x4c5305e53bdb88d3bdb5dea83deb2c84e8be8d5cde1979d44dd4fd9f9ccb9199",
+      "block": 42124651,
+      "block_timestamp": null,
+      "building_id": "building-3",
+      "program": 0,
+      "period": 202611,
+      "status": "paid",
+      "allocated_amount": 100000,
+      "paid_amount": 100000,
+      "first": 5,
+      "second": 5,
+      "recipient": "0xfF043ffd586B79BF93dC1cd54641b022e4654747",
+      "recipient_bank": "bankG",
+      "reason": null
+    },
+    {
+      "source": "chain",
+      "tx_hash": "0x10c0541d6f45e37237ac8179e7b5698fd0eb99fbdc24a3a6b5827f99503f303d",
+      "block": 42124686,
+      "block_timestamp": null,
+      "building_id": "building-3",
+      "program": 1,
+      "period": 202611,
+      "status": "paid",
+      "allocated_amount": 40000,
+      "paid_amount": 40000,
+      "first": 4,
+      "second": 5,
+      "recipient": "0x666D9686dee0574c8DB691Cb1d514b82c314aA2e",
+      "recipient_bank": "bankH",
+      "reason": null
+    }
+  ],
+  "rejected_recipient": {
+    "address": "0x000000000000000000000000000000000000dead",
+    "request_transactions": [],
+    "interbank_transactions": [],
+    "prechecks": {
+      "parking": {
+        "block": 42124613,
+        "amount": 80000,
+        "selector": "0x7ab37d7f",
+        "next_request_id": 1,
+        "evidence_tx_hash": null
+      },
+      "operating": {
+        "block": 42124641,
+        "amount": 100000,
+        "selector": "0x7ab37d7f",
+        "next_request_id": 2,
+        "evidence_tx_hash": null
+      },
+      "incentive": {
+        "block": 42124658,
+        "amount": 40000,
+        "selector": "0x7ab37d7f",
+        "next_request_id": 2,
+        "evidence_tx_hash": null
+      }
+    }
+  }
+}

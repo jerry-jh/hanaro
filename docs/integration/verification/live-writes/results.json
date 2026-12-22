@@ -1,0 +1,209 @@
+{
+  "chain": "local-unforked-anvil",
+  "chainId": 91342,
+  "disabledInBothApps": true,
+  "wrongRoleDenied": true,
+  "vault": "0xa1740b8bfbe2ddcac2f640905866e9f05daa7fa9",
+  "pc": {
+    "url": "/operator",
+    "settlementId": "LW-29e7777cc41f4ff486d9f4441489",
+    "screenshots": [
+      "pc-1-agreement.png",
+      "pc-2-settlement.png",
+      "pc-3-conversion.png",
+      "pc-refusal.png",
+      "pc-4-request.png",
+      "pc-5-approvals.png",
+      "pc-6-approvals.png",
+      "pc-7-execute.png",
+      "pc-balances.png"
+    ],
+    "balances": {
+      "vault": 13120,
+      "recipient": 80000
+    },
+    "jobs": [
+      {
+        "action": "propose_policy",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xd433916cb410b5f24013fb621cab985e540bdbf126f6464a7fdc08ff3e13b052",
+        "error_code": null
+      },
+      {
+        "action": "record_agreement",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x91bf205ed18e4e17fb20b0522a2c9d55a7b9c047d688bb08f02b3eab22cf0c65",
+        "error_code": null
+      },
+      {
+        "action": "submit_settlement",
+        "actor_role": "platform",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x9adb7c8d0ce5315873e0b3e7229ed9c1be1555d1eb6141109e15f7881729a966",
+        "error_code": null
+      },
+      {
+        "action": "convert_settlement",
+        "actor_role": "bankH",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x52f6994151a25a1fa82be5da34d0155ec17209cce17c8a7c0f179f6d81b9f9cf",
+        "error_code": null
+      },
+      {
+        "action": "request_payment",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xa2fa53eef66c81ceaf0300eba031b7a957d5d33b854ac539cd4a8d40f442d227",
+        "error_code": null
+      },
+      {
+        "action": "confirm_service",
+        "actor_role": "owner1",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xd519a3c295fbebe9a5e062b5a07cd85b0bd9041ea0e648b4d3f787cd4dbc64ed",
+        "error_code": null
+      },
+      {
+        "action": "approve_payment",
+        "actor_role": "owner1",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x4fd0d41c84145800355677a7d086eecd9e00a792deb1a30c58db795888fc7361",
+        "error_code": null
+      },
+      {
+        "action": "approve_payment",
+        "actor_role": "owner2",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xf877aa2c699005bd47f16bdab1efc7813e50662c64515690eed798af2b6cf3f6",
+        "error_code": null
+      },
+      {
+        "action": "execute_payment",
+        "actor_role": "bankH",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xc6702340cec67d0ae7b342ff02897a8d933bbd97f4d5dcfac276eafcd5f61b22",
+        "error_code": null
+      },
+      {
+        "action": "request_payment",
+        "actor_role": "representative",
+        "status": "PRECHECK_FAILED",
+        "receipt_status": null,
+        "tx_hash": null,
+        "error_code": "UNREGISTERED_RECIPIENT"
+      }
+    ]
+  },
+  "mobile": {
+    "url": "/live-demo",
+    "settlementId": "LW-256ba2dbb9ac43b0b5671e7a7b6d",
+    "screenshots": [
+      "mobile-1-agreement.png",
+      "mobile-next-month.png",
+      "mobile-2-settlement.png",
+      "mobile-3-conversion.png",
+      "mobile-4-request.png",
+      "mobile-5-approvals.png",
+      "mobile-6-approvals.png",
+      "mobile-7-execute.png",
+      "mobile-balances.png"
+    ],
+    "balances": {
+      "vault": 26240,
+      "recipient": 160000
+    },
+    "jobs": [
+      {
+        "action": "propose_policy",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x430f2aa4a593198acc0ee7bd51df3af1db5cb99277ea80376e5d9dc8dce64273",
+        "error_code": null
+      },
+      {
+        "action": "record_agreement",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x3299a3f3c134f2b1eaf018d64369b79839a4d16aacd5ea83c3cbf67e2234ef26",
+        "error_code": null
+      },
+      {
+        "action": "advance_clock",
+        "actor_role": "operator",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xeb41bba5f564c4c6160f9ab30a95183d3014b929b9ce5818a53fc8119aa0cac2",
+        "error_code": null
+      },
+      {
+        "action": "submit_settlement",
+        "actor_role": "platform",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x1228428c49ed3c56b1252e56bf6358ebeae65de0e57828ae83248305f0eebfb5",
+        "error_code": null
+      },
+      {
+        "action": "convert_settlement",
+        "actor_role": "bankH",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xb9d6e2a9823ed151f008c7dd6c927e55c365bed7e1219ca897de767099f7061c",
+        "error_code": null
+      },
+      {
+        "action": "request_payment",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x880bb21d3fc9438e62ce151a32a206ed29bcdfcfc0cadd8bfa5a340b770ca359",
+        "error_code": null
+      },
+      {
+        "action": "confirm_service",
+        "actor_role": "owner1",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x59eda7547b69d1360c29032eacd1b7c3a89b8c25a5ef3a5799d7ec42554aee48",
+        "error_code": null
+      },
+      {
+        "action": "approve_payment",
+        "actor_role": "owner1",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xd97d9e1c027983844e5d527dd65ba3c10665ad3e07866f6216d5490007cb5f9c",
+        "error_code": null
+      },
+      {
+        "action": "approve_payment",
+        "actor_role": "owner2",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x5d6bf72f8e083e4ff76043464909667d01d137fa1aae9bfc3065e112acb12a9e",
+        "error_code": null
+      },
+      {
+        "action": "execute_payment",
+        "actor_role": "bankH",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xc40c509e047e364652ad04a68b934aea43ff79c0bb2aacf536dfa2e1d28df18c",
+        "error_code": null
+      }
+    ]
+  }
+}

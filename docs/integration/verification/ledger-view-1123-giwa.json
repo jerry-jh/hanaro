@@ -1,0 +1,68 @@
+{
+  "rpc": "https://sepolia-rpc.giwa.io",
+  "manifest": "contracts/deployments/giwa-sepolia-grant-integration.json",
+  "request": "/v1/ledger/building-1?view=public",
+  "method": "Fresh uvicorn process for each cold request. Immediate repeat on the same process for warm. Local migrated SQLite, writes disabled, unpinned snapshot. 12 seconds between samples.",
+  "eth_getLogs": {
+    "max_block_difference": 10000,
+    "max_inclusive_blocks": 10001,
+    "10001_blocks_status": 200,
+    "10002_blocks_status": 400
+  },
+  "verified_transactions": {
+    "0xb146cebf617c739f8caa0636bc37fd3e2cad954dda7a1c5dbd3f0ea74f3467ee": 42094466,
+    "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0": 42095026
+  },
+  "samples": [
+    {
+      "observed_at": "2026-11-23T14:21:16+00:00",
+      "cold_seconds": 7.399,
+      "warm_seconds": 0.0023,
+      "confirmed_transactions": 19,
+      "event_window": {
+        "from_block": 41987508,
+        "to_block": 42098562,
+        "full_history": false
+      }
+    },
+    {
+      "observed_at": "2026-11-23T14:21:37+00:00",
+      "cold_seconds": 7.4539,
+      "warm_seconds": 0.0019,
+      "confirmed_transactions": 19,
+      "event_window": {
+        "from_block": 41987508,
+        "to_block": 42098582,
+        "full_history": false
+      }
+    },
+    {
+      "observed_at": "2026-11-23T14:21:58+00:00",
+      "cold_seconds": 2.3037,
+      "warm_seconds": 0.0011,
+      "confirmed_transactions": 19,
+      "event_window": {
+        "from_block": 41987508,
+        "to_block": 42098602,
+        "full_history": false
+      }
+    }
+  ],
+  "deployment_start_evidence": {
+    "contract": "DemoClock",
+    "block": 41987508,
+    "creation_tx": "0x214de78b69d6b9a551a04044848cb0acf5e684fb51b135311a5cb22c3087861e"
+  },
+  "timing_targets_seconds": {
+    "cold": 10,
+    "warm": 1
+  },
+  "browser": {
+    "runner": "Playwright 1.58.2 Chromium",
+    "pc": "ledger-view-1123-pc.png",
+    "mobile": "ledger-view-1123-mobile.png",
+    "example_links_verified": true,
+    "database_only_rows_hidden": true,
+    "database_fixture_rows": 1
+  }
+}

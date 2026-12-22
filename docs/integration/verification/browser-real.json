@@ -1,0 +1,82 @@
+{
+  "fixtureOnly": true,
+  "results": [
+    {
+      "test": "mobile 102 preview",
+      "passed": true
+    },
+    {
+      "test": "mobile 103 preview",
+      "passed": true
+    },
+    {
+      "test": "mobile 104 preview",
+      "passed": true
+    },
+    {
+      "test": "mobile latest local scenario with split painting/lighting",
+      "passed": true
+    },
+    {
+      "test": "mobile real empty public ledger and source/block",
+      "passed": true
+    },
+    {
+      "test": "mobile real 401 without mock fallback",
+      "passed": true
+    },
+    {
+      "test": "mobile real 403 without mock fallback",
+      "passed": true
+    },
+    {
+      "test": "mobile real 503 without mock fallback",
+      "passed": true
+    },
+    {
+      "test": "PC district real public layout",
+      "passed": true
+    },
+    {
+      "test": "PC bank-a real public layout",
+      "passed": true
+    },
+    {
+      "test": "PC bank-h real public layout",
+      "passed": true
+    },
+    {
+      "test": "PC bank-b real public layout",
+      "passed": true
+    },
+    {
+      "test": "PC bok real public layout",
+      "passed": true
+    },
+    {
+      "test": "PC miyuol real public layout",
+      "passed": true
+    },
+    {
+      "test": "PC vendor real public layout",
+      "passed": true
+    },
+    {
+      "test": "PC operator real public layout",
+      "passed": true
+    },
+    {
+      "test": "PC real 401 without mock fallback",
+      "passed": true
+    },
+    {
+      "test": "PC real 403 without mock fallback",
+      "passed": true
+    },
+    {
+      "test": "PC real 503 without mock fallback",
+      "passed": true
+    }
+  ],
+  "pageErrors": []
+}

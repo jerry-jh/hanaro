@@ -1,0 +1,3696 @@
+{
+  "date_kst": "2026-11-20",
+  "scope": "Phase5-A: real FastAPI->fresh nonfork five-bank Anvil; local PostgreSQL, not Railway/GIWA",
+  "python": {
+    "passed": 187,
+    "skipped": 2,
+    "failed": 0,
+    "seconds": 233.54,
+    "excluded": "tests/integration/test_postgres.py executed separately",
+    "skip_reasons": [
+      "GIWA read-only RPC/deployment not configured",
+      "GIWA write opt-in disabled"
+    ]
+  },
+  "postgres": {
+    "passed": 26,
+    "failed": 0,
+    "seconds": 60.22,
+    "exit": 0,
+    "dialect": "postgresql",
+    "select_1": 1,
+    "before": {
+      "public_rows": {
+        "audit_records": 44,
+        "chain_jobs": 12,
+        "settlements": 1,
+        "signer_nonce_states": 5
+      },
+      "temporary_schemas": []
+    },
+    "after": {
+      "public_rows": {
+        "audit_records": 44,
+        "chain_jobs": 12,
+        "settlements": 1,
+        "signer_nonce_states": 5
+      },
+      "temporary_schemas": []
+    },
+    "public_preserved": true,
+    "scope": "fresh local PostgreSQL, not Railway"
+  },
+  "foundry": {
+    "passed": 200,
+    "failed": 0,
+    "skipped": 0,
+    "suites": 20
+  },
+  "contract_python_kit": {
+    "passed": 23,
+    "failed": 0,
+    "mode": "UTF8"
+  },
+  "bad_link": {
+    "bad_bankC_link_rejected_before_signing": true,
+    "error_type": "ChainMisconfigured",
+    "write_request_sent": false
+  },
+  "anvil": {
+    "rpc": "http://127.0.0.1:18545",
+    "client": "anvil/v1.7.1",
+    "chain_id": 91342,
+    "deployment": {
+      "network": "phase5-1120-final",
+      "chainId": 91342,
+      "contracts": {
+        "DemoClock": "0x664bffec672cd8094fe69198fbc10660b9029cc8",
+        "MockWholesaleCBDC": "0x615cdc88e73fe9214cf79346e3341cdd3d736e90",
+        "MockDepositToken (은행 H)": "0xf757945f369b6e64238e0342126c53a7aac24cac",
+        "MockDepositToken (은행 A)": "0xaddb4ece533bbcc36d2cdd4e7ed1673d2f60300f",
+        "MockDepositToken (은행 B)": "0x75dd829210fb8b51b6291f711ddb13fab88bfe45",
+        "MockDepositToken (은행 C)": "0x35ece0f47f8deb7d82dc2cb7f273edb5126fff49",
+        "MockDepositToken (은행 D)": "0xa96c1cf2f5f8dd56b6574da70d56bddcc0855d99",
+        "InterbankSettlement": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+        "BuildingGovernance": "0x97ffb87b1d0a7b5b13675cdecc080ab92fc6de0c",
+        "SettlementVault": "0x7ee33ae707f5fbc98385815a6856c32577122c30",
+        "VoucherIssuer": "0x63cd99be365a8f0ad57fd252de96fb38ec6bf479"
+      },
+      "roles": {
+        "deployer": "0x3383BAa4857D69743Dadd715e2d18CA9c960998b",
+        "centralBank": "0x4BB6f22BF6b09D940750a8356ec75D5De3cEAC55",
+        "bankH": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+        "bankA": "0x07715d5aA3F7E5281CDfb1E9Bbc840168de922d3",
+        "bankB": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+        "bankC": "0x65659FaeEA78e954b3C4c718b7f9Fa21B983df27",
+        "bankD": "0x974C074A815AB11b6E3F3813c2EFCFDA5ad9a972",
+        "platform": "0x229c079C312F21feB2A017F6739a42d3a9dE88a8",
+        "representative": "0x2dc25ebb4273D508B48669F0af03b32895fa508a",
+        "operator": "0x076aF8924a5D01af2b4A8c6106D2A22B401A8664",
+        "vendor": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+        "district": "0x7a008B5aF8f1530dEb33bC3B5d90AFe73b065478",
+        "paintingVendor": "0xEa8E90Fef5860bC48D4F8C31b59e89263f61eF57",
+        "lightingVendor": "0xf45eACF70a0106aAD049a045B68709f9ad16F459",
+        "rentalVendor": "0x18c3e0d1265892Bf392746F99Fe18405E404Bebd",
+        "building2": "0x2F0160496581207490ec68DED3149ddA7fDF0a5c",
+        "building3": "0x1041999D980F45009579b821690e94C1Ee4D98D8",
+        "owner1": "0x3D9d936fcB4A00C61e9135760EeCC358D1e40f46",
+        "owner2": "0x8659b6d40cCd9C2367767b7450e4d09352098106",
+        "owner3": "0x073b8B4628717920c26BdC22C103A3397fd33003",
+        "owner4": "0xDE4Be3cc73d53ABe13102987A0cD01e8503c2f75",
+        "owner5": "0x74Cb4Be72b21939117648FD919D0A2cd71A4F566",
+        "owner6": "0xe792D23AeC89603a8F5367ca9EAC566593fF1A85",
+        "owner7": "0xD102a3447030b23b75ECF969c3372b3F1034851E",
+        "owner8": "0xc5a2357FcC0fb56D5Bd76063523927CCd13a6F7a"
+      },
+      "writeEnabled": true
+    },
+    "jobs": [
+      {
+        "id": "1cc0b4c5-e4a9-4fca-acd6-8aae124ea483",
+        "building_id": "building-1",
+        "action": "propose_policy",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "representative",
+        "chain_id": 91342,
+        "contract": "BuildingGovernance",
+        "function": "propose",
+        "contract_address": "0x97Ffb87B1D0A7b5B13675CdeCc080ab92fC6De0C",
+        "signer_role": "representative",
+        "signer_address": "0x2dc25ebb4273D508B48669F0af03b32895fa508a",
+        "nonce": 0,
+        "tx_hash": "0xb682bb27ed5c4a919624cdbb23e067b60d613a2a663c7e268d4db0c9796683f3",
+        "request_id": null,
+        "proposal_id": "1",
+        "target_proposal_id": null,
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/1cc0b4c5-e4a9-4fca-acd6-8aae124ea483/audit",
+        "precheck_selector": null,
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 110,
+        "block_hash": "0x45417cc0ea96a1a894a4baa92a1dcb9655ec055f50ae46363490c3ad14496c4f",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0xb682bb27ed5c4a919624cdbb23e067b60d613a2a663c7e268d4db0c9796683f3",
+          "transaction_index": 0,
+          "block_number": 110,
+          "block_hash": "0x45417cc0ea96a1a894a4baa92a1dcb9655ec055f50ae46363490c3ad14496c4f",
+          "status": 1,
+          "gas_used": 397384,
+          "cumulative_gas_used": 397384
+        },
+        "events": [
+          {
+            "contract": "BuildingGovernance",
+            "event": "ProposalRegistered",
+            "args": {
+              "proposalId": 1,
+              "deadline": 1791417600,
+              "supportMode": 1,
+              "openingTerms": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "log_index": 0
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RuleRegistered",
+            "args": {
+              "proposalId": 1,
+              "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+              "scope": "0x6275696c64696e67000000000000000000000000000000000000000000000000",
+              "limit": 80000,
+              "approvalsRequired": 2
+            },
+            "log_index": 1
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RecipientRegistered",
+            "args": {
+              "proposalId": 1,
+              "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+              "recipient": "0x195a038e7d6746020573f51B1b024c05E80a9770"
+            },
+            "log_index": 2
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RuleRegistered",
+            "args": {
+              "proposalId": 1,
+              "purpose": "0x7061696e74696e67000000000000000000000000000000000000000000000000",
+              "scope": "0x7061726b696e672d6d61696e74656e616e636500000000000000000000000000",
+              "limit": 150000,
+              "approvalsRequired": 2
+            },
+            "log_index": 3
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RecipientRegistered",
+            "args": {
+              "proposalId": 1,
+              "purpose": "0x7061696e74696e67000000000000000000000000000000000000000000000000",
+              "recipient": "0xEa8E90Fef5860bC48D4F8C31b59e89263f61eF57"
+            },
+            "log_index": 4
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RuleRegistered",
+            "args": {
+              "proposalId": 1,
+              "purpose": "0x6c69676874696e67000000000000000000000000000000000000000000000000",
+              "scope": "0x7061726b696e672d6c69676874696e6700000000000000000000000000000000",
+              "limit": 40000,
+              "approvalsRequired": 2
+            },
+            "log_index": 5
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RecipientRegistered",
+            "args": {
+              "proposalId": 1,
+              "purpose": "0x6c69676874696e67000000000000000000000000000000000000000000000000",
+              "recipient": "0xf45eACF70a0106aAD049a045B68709f9ad16F459"
+            },
+            "log_index": 6
+          }
+        ],
+        "created_at": "2026-11-20T21:35:11.037078+09:00",
+        "signed_at": "2026-11-20T21:35:11.434205+09:00",
+        "submitted_at": "2026-11-20T21:35:11.461763+09:00",
+        "confirmed_at": "2026-11-20T21:35:11.532133+09:00"
+      },
+      {
+        "id": "56a93d73-9f60-428e-bece-2a9f4261273a",
+        "building_id": "building-1",
+        "action": "record_agreement",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "representative",
+        "chain_id": 91342,
+        "contract": "BuildingGovernance",
+        "function": "recordAgreement",
+        "contract_address": "0x97Ffb87B1D0A7b5B13675CdeCc080ab92fC6De0C",
+        "signer_role": "representative",
+        "signer_address": "0x2dc25ebb4273D508B48669F0af03b32895fa508a",
+        "nonce": 1,
+        "tx_hash": "0x515d1a960dadbfc62be0bbf51ed7f3e9d7f561017b57360ba8359905f1d3a9cd",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": "1",
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/56a93d73-9f60-428e-bece-2a9f4261273a/audit",
+        "precheck_selector": null,
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 111,
+        "block_hash": "0xf5667c1a0af5cbff350620fd027ec7e104deea56583d0e794e5597bce854b5e0",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x515d1a960dadbfc62be0bbf51ed7f3e9d7f561017b57360ba8359905f1d3a9cd",
+          "transaction_index": 0,
+          "block_number": 111,
+          "block_hash": "0xf5667c1a0af5cbff350620fd027ec7e104deea56583d0e794e5597bce854b5e0",
+          "status": 1,
+          "gas_used": 121946,
+          "cumulative_gas_used": 121946
+        },
+        "events": [
+          {
+            "contract": "BuildingGovernance",
+            "event": "ProposalClosedEvent",
+            "args": {
+              "proposalId": 1,
+              "passed": true,
+              "yesCount": 6,
+              "yesWeight": 6
+            },
+            "log_index": 0
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "PolicyActivated",
+            "args": {
+              "proposalId": 1,
+              "previousPolicy": 0
+            },
+            "log_index": 1
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "AgreementRecorded",
+            "args": {
+              "id": 1,
+              "yesCount": 6,
+              "yesWeight": 6,
+              "evidence": "0x6c6f63616c2d61677265656d656e740000000000000000000000000000000000"
+            },
+            "log_index": 2
+          }
+        ],
+        "created_at": "2026-11-20T21:35:11.828775+09:00",
+        "signed_at": "2026-11-20T21:35:12.159404+09:00",
+        "submitted_at": "2026-11-20T21:35:12.178598+09:00",
+        "confirmed_at": "2026-11-20T21:35:12.239476+09:00"
+      },
+      {
+        "id": "552e002b-ffef-4c95-8ea6-8821c4b6a501",
+        "building_id": "building-1",
+        "action": "submit_settlement",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "platform",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "submitSettlement",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "platform",
+        "signer_address": "0x229c079C312F21feB2A017F6739a42d3a9dE88a8",
+        "nonce": 0,
+        "tx_hash": "0xc53e9941e4a1597a1961f84afcd31c44df2361495a9ca7b52d8b3cfeeeaf6133",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/552e002b-ffef-4c95-8ea6-8821c4b6a501/audit",
+        "precheck_selector": null,
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 112,
+        "block_hash": "0xf24de8fbefc8c37499e1c0021c21670d04337bdb7fad540eaffd4d56f4b935c2",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0xc53e9941e4a1597a1961f84afcd31c44df2361495a9ca7b52d8b3cfeeeaf6133",
+          "transaction_index": 0,
+          "block_number": 112,
+          "block_hash": "0xf24de8fbefc8c37499e1c0021c21670d04337bdb7fad540eaffd4d56f4b935c2",
+          "status": 1,
+          "gas_used": 67999,
+          "cumulative_gas_used": 67999
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "SettlementSubmitted",
+            "args": {
+              "settlementId": "0x45564d2d3230323631302d303031000000000000000000000000000000000000",
+              "buildingShare": 93120
+            },
+            "log_index": 0
+          }
+        ],
+        "created_at": "2026-11-20T21:35:12.564795+09:00",
+        "signed_at": "2026-11-20T21:35:12.977837+09:00",
+        "submitted_at": "2026-11-20T21:35:12.998806+09:00",
+        "confirmed_at": "2026-11-20T21:35:13.082226+09:00"
+      },
+      {
+        "id": "568e717e-ef41-4508-90c7-bedce9102dd8",
+        "building_id": "building-1",
+        "action": "convert_settlement",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "bankH",
+        "chain_id": 91342,
+        "contract": "MockDepositTokenH",
+        "function": "convertSettlement",
+        "contract_address": "0xF757945f369b6E64238E0342126C53A7aAc24cac",
+        "signer_role": "bankH",
+        "signer_address": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+        "nonce": 1,
+        "tx_hash": "0x4b5908116f8e7b1fbd2ca3f085d102c12d6a04655f84ec59d2dd7f84f508aa65",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/568e717e-ef41-4508-90c7-bedce9102dd8/audit",
+        "precheck_selector": null,
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 113,
+        "block_hash": "0x8336d932d3a3926fd30d07d40a354b090eac0fdaad1a45d539fd24a909f2afe7",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x4b5908116f8e7b1fbd2ca3f085d102c12d6a04655f84ec59d2dd7f84f508aa65",
+          "transaction_index": 0,
+          "block_number": 113,
+          "block_hash": "0x8336d932d3a3926fd30d07d40a354b090eac0fdaad1a45d539fd24a909f2afe7",
+          "status": 1,
+          "gas_used": 147122,
+          "cumulative_gas_used": 147122
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "SettlementConverted",
+            "args": {
+              "settlementId": "0x45564d2d3230323631302d303031000000000000000000000000000000000000",
+              "bank": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "vault": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "amount": 93120
+            },
+            "log_index": 0
+          },
+          {
+            "contract": "MockDepositTokenH",
+            "event": "DepositRecorded",
+            "args": {
+              "customer": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "referenceId": "0x45564d2d3230323631302d303031000000000000000000000000000000000000",
+              "amount": 93120
+            },
+            "log_index": 1
+          },
+          {
+            "contract": "MockDepositTokenH",
+            "event": "Transfer",
+            "args": {
+              "from": "0x0000000000000000000000000000000000000000",
+              "to": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "value": 93120
+            },
+            "log_index": 2
+          },
+          {
+            "contract": "MockDepositTokenH",
+            "event": "DepositIssued",
+            "args": {
+              "bank": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "customer": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "amount": 93120
+            },
+            "log_index": 3
+          }
+        ],
+        "created_at": "2026-11-20T21:35:13.443612+09:00",
+        "signed_at": "2026-11-20T21:35:13.891658+09:00",
+        "submitted_at": "2026-11-20T21:35:14.017459+09:00",
+        "confirmed_at": "2026-11-20T21:35:14.097060+09:00"
+      },
+      {
+        "id": "485f0ae0-a81e-43fb-85de-fa76708cc45a",
+        "building_id": "building-1",
+        "action": "request_payment",
+        "status": "PRECHECK_FAILED",
+        "execution": "dispatch",
+        "actor_role": "representative",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "requestPayment",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "representative",
+        "signer_address": null,
+        "nonce": null,
+        "tx_hash": null,
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/485f0ae0-a81e-43fb-85de-fa76708cc45a/audit",
+        "precheck_selector": "0x0c61d685",
+        "error_selector": "0x0c61d685",
+        "error_name": "ScopeNotAllowed",
+        "error_code": "SCOPE_NOT_ALLOWED",
+        "receipt_status": null,
+        "block_number": null,
+        "block_hash": null,
+        "confirmations": 0,
+        "receipt": null,
+        "events": [],
+        "created_at": "2026-11-20T21:35:16.353522+09:00",
+        "signed_at": null,
+        "submitted_at": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "7bd67d96-8151-4c29-a397-d2539582ff7f",
+        "building_id": "building-1",
+        "action": "request_payment",
+        "status": "PRECHECK_FAILED",
+        "execution": "dispatch",
+        "actor_role": "representative",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "requestPayment",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "representative",
+        "signer_address": null,
+        "nonce": null,
+        "tx_hash": null,
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/7bd67d96-8151-4c29-a397-d2539582ff7f/audit",
+        "precheck_selector": "0x7ab37d7f",
+        "error_selector": "0x7ab37d7f",
+        "error_name": "UnregisteredRecipient",
+        "error_code": "UNREGISTERED_RECIPIENT",
+        "receipt_status": null,
+        "block_number": null,
+        "block_hash": null,
+        "confirmations": 0,
+        "receipt": null,
+        "events": [],
+        "created_at": "2026-11-20T21:35:18.643881+09:00",
+        "signed_at": null,
+        "submitted_at": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "2d5b504c-88ad-4564-9b8b-cf6ecb3456f5",
+        "building_id": "building-1",
+        "action": "request_payment",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "representative",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "requestPayment",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "representative",
+        "signer_address": "0x2dc25ebb4273D508B48669F0af03b32895fa508a",
+        "nonce": 2,
+        "tx_hash": "0x06997cf9042dab09eb821e4f1a94a17b2392b9315d854affc19bf8aecc109f10",
+        "request_id": "1",
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/2d5b504c-88ad-4564-9b8b-cf6ecb3456f5/audit",
+        "precheck_selector": "0x00000000",
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 114,
+        "block_hash": "0x08df25d464bc0feaa5ab54ec25e22e5b14e0ac818fec649389299f2519f92d93",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x06997cf9042dab09eb821e4f1a94a17b2392b9315d854affc19bf8aecc109f10",
+          "transaction_index": 0,
+          "block_number": 114,
+          "block_hash": "0x08df25d464bc0feaa5ab54ec25e22e5b14e0ac818fec649389299f2519f92d93",
+          "status": 1,
+          "gas_used": 176294,
+          "cumulative_gas_used": 176294
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentRequested",
+            "args": {
+              "requestId": 1,
+              "representative": "0x2dc25ebb4273D508B48669F0af03b32895fa508a",
+              "recipient": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000,
+              "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+              "source": 0,
+              "period": 202610
+            },
+            "log_index": 0
+          }
+        ],
+        "created_at": "2026-11-20T21:35:21.042930+09:00",
+        "signed_at": "2026-11-20T21:35:21.474451+09:00",
+        "submitted_at": "2026-11-20T21:35:21.502415+09:00",
+        "confirmed_at": "2026-11-20T21:35:21.543407+09:00"
+      },
+      {
+        "id": "5ecfcba2-ffb9-42dd-abe4-aa972da66770",
+        "building_id": "building-1",
+        "action": "confirm_service",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "owner1",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "confirmService",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "owner1",
+        "signer_address": "0x3D9d936fcB4A00C61e9135760EeCC358D1e40f46",
+        "nonce": 0,
+        "tx_hash": "0xc56c82d9ec0319277d4bdaf5931bfe6905c67b484dad5cfc26d5301ba185a16c",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": "1",
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/5ecfcba2-ffb9-42dd-abe4-aa972da66770/audit",
+        "precheck_selector": null,
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 115,
+        "block_hash": "0x27d3351b685cf613a5789cdf6ddd034660b008f7d81ce7fc655d39f765285647",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0xc56c82d9ec0319277d4bdaf5931bfe6905c67b484dad5cfc26d5301ba185a16c",
+          "transaction_index": 0,
+          "block_number": 115,
+          "block_hash": "0x27d3351b685cf613a5789cdf6ddd034660b008f7d81ce7fc655d39f765285647",
+          "status": 1,
+          "gas_used": 53206,
+          "cumulative_gas_used": 53206
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "ServiceConfirmed",
+            "args": {
+              "requestId": 1,
+              "resident": "0x3D9d936fcB4A00C61e9135760EeCC358D1e40f46"
+            },
+            "log_index": 0
+          }
+        ],
+        "created_at": "2026-11-20T21:35:21.978064+09:00",
+        "signed_at": "2026-11-20T21:35:22.403751+09:00",
+        "submitted_at": "2026-11-20T21:35:22.426813+09:00",
+        "confirmed_at": "2026-11-20T21:35:22.476834+09:00"
+      },
+      {
+        "id": "f5c6963f-5aa0-46a9-b7a7-7755465ab537",
+        "building_id": "building-1",
+        "action": "execute_payment",
+        "status": "PRECHECK_FAILED",
+        "execution": "dispatch",
+        "actor_role": "bankH",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "executePayment",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "bankH",
+        "signer_address": null,
+        "nonce": null,
+        "tx_hash": null,
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": "1",
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/f5c6963f-5aa0-46a9-b7a7-7755465ab537/audit",
+        "precheck_selector": "0xda01d4f0",
+        "error_selector": "0xda01d4f0",
+        "error_name": "ApprovalsMissing",
+        "error_code": "APPROVALS_MISSING",
+        "receipt_status": null,
+        "block_number": null,
+        "block_hash": null,
+        "confirmations": 0,
+        "receipt": null,
+        "events": [],
+        "created_at": "2026-11-20T21:35:23.117349+09:00",
+        "signed_at": null,
+        "submitted_at": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "b68ea01b-089e-474d-8de9-6410bee144f2",
+        "building_id": "building-1",
+        "action": "approve_payment",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "owner1",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "approvePayment",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "owner1",
+        "signer_address": "0x3D9d936fcB4A00C61e9135760EeCC358D1e40f46",
+        "nonce": 1,
+        "tx_hash": "0x721982ea195f8cb32621718877959d9c863d3f9cea1330a4db7bf14ef600df72",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": "1",
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/b68ea01b-089e-474d-8de9-6410bee144f2/audit",
+        "precheck_selector": null,
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 116,
+        "block_hash": "0xa4a090532ce262cdbe69eb3dbca42dd94ecc7b890d3d4d7ed2c1a2010af4805e",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x721982ea195f8cb32621718877959d9c863d3f9cea1330a4db7bf14ef600df72",
+          "transaction_index": 0,
+          "block_number": 116,
+          "block_hash": "0xa4a090532ce262cdbe69eb3dbca42dd94ecc7b890d3d4d7ed2c1a2010af4805e",
+          "status": 1,
+          "gas_used": 78156,
+          "cumulative_gas_used": 78156
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "args": {
+              "requestId": 1,
+              "resident": "0x3D9d936fcB4A00C61e9135760EeCC358D1e40f46",
+              "approvalCount": 1
+            },
+            "log_index": 0
+          }
+        ],
+        "created_at": "2026-11-20T21:35:25.514637+09:00",
+        "signed_at": "2026-11-20T21:35:25.878505+09:00",
+        "submitted_at": "2026-11-20T21:35:25.902494+09:00",
+        "confirmed_at": "2026-11-20T21:35:25.951650+09:00"
+      },
+      {
+        "id": "45382805-c4e2-4460-9fb2-2c138843a7fb",
+        "building_id": "building-1",
+        "action": "approve_payment",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "owner2",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "approvePayment",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "owner2",
+        "signer_address": "0x8659b6d40cCd9C2367767b7450e4d09352098106",
+        "nonce": 0,
+        "tx_hash": "0x49d8aba701125dcb83b85114993e29274261209df44b3f4ec787fecea2c3628a",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": "1",
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/45382805-c4e2-4460-9fb2-2c138843a7fb/audit",
+        "precheck_selector": null,
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 117,
+        "block_hash": "0x10826e6916c8b6fdfedbc268fde8c8df95af3a469591b005543e914d4fb48e47",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x49d8aba701125dcb83b85114993e29274261209df44b3f4ec787fecea2c3628a",
+          "transaction_index": 0,
+          "block_number": 117,
+          "block_hash": "0x10826e6916c8b6fdfedbc268fde8c8df95af3a469591b005543e914d4fb48e47",
+          "status": 1,
+          "gas_used": 61056,
+          "cumulative_gas_used": 61056
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "args": {
+              "requestId": 1,
+              "resident": "0x8659b6d40cCd9C2367767b7450e4d09352098106",
+              "approvalCount": 2
+            },
+            "log_index": 0
+          }
+        ],
+        "created_at": "2026-11-20T21:35:26.379119+09:00",
+        "signed_at": "2026-11-20T21:35:26.771411+09:00",
+        "submitted_at": "2026-11-20T21:35:26.797409+09:00",
+        "confirmed_at": "2026-11-20T21:35:26.844682+09:00"
+      },
+      {
+        "id": "6f86c1d3-1bf1-4071-92dc-2db0a5c1c8ad",
+        "building_id": "building-1",
+        "action": "execute_payment",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "bankH",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "executePayment",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "bankH",
+        "signer_address": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+        "nonce": 2,
+        "tx_hash": "0x96b950de89f0d3880c474a84478c57285a7d94f36ffef5aead2d3f957bb15c62",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": "1",
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/6f86c1d3-1bf1-4071-92dc-2db0a5c1c8ad/audit",
+        "precheck_selector": "0x00000000",
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 118,
+        "block_hash": "0xadc02105088cfea36e6b43b8f7af3e60dc8281af74625d63f97259c8bad8a304",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x96b950de89f0d3880c474a84478c57285a7d94f36ffef5aead2d3f957bb15c62",
+          "transaction_index": 0,
+          "block_number": 118,
+          "block_hash": "0xadc02105088cfea36e6b43b8f7af3e60dc8281af74625d63f97259c8bad8a304",
+          "status": 1,
+          "gas_used": 295572,
+          "cumulative_gas_used": 295572
+        },
+        "events": [
+          {
+            "contract": "MockDepositTokenH",
+            "event": "Transfer",
+            "args": {
+              "from": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "to": "0x0000000000000000000000000000000000000000",
+              "value": 80000
+            },
+            "log_index": 0
+          },
+          {
+            "contract": "MockDepositTokenH",
+            "event": "InterbankSent",
+            "args": {
+              "customer": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "amount": 80000
+            },
+            "log_index": 1
+          },
+          {
+            "contract": "MockWholesaleCBDC",
+            "event": "Transfer",
+            "args": {
+              "from": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "to": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+              "value": 80000
+            },
+            "log_index": 2
+          },
+          {
+            "contract": "MockDepositTokenB",
+            "event": "Transfer",
+            "args": {
+              "from": "0x0000000000000000000000000000000000000000",
+              "to": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "value": 80000
+            },
+            "log_index": 3
+          },
+          {
+            "contract": "MockDepositTokenB",
+            "event": "InterbankReceived",
+            "args": {
+              "customer": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000
+            },
+            "log_index": 4
+          },
+          {
+            "contract": "InterbankSettlement",
+            "event": "InterbankSettled",
+            "args": {
+              "payerBank": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "payeeBank": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+              "payer": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "payee": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000
+            },
+            "log_index": 5
+          },
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentExecuted",
+            "args": {
+              "requestId": 1,
+              "recipient": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000,
+              "payerBank": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "payeeBank": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+              "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+              "period": 202610,
+              "policyId": 1
+            },
+            "log_index": 6
+          }
+        ],
+        "created_at": "2026-11-20T21:35:29.184942+09:00",
+        "signed_at": "2026-11-20T21:35:29.626325+09:00",
+        "submitted_at": "2026-11-20T21:35:29.647573+09:00",
+        "confirmed_at": "2026-11-20T21:35:29.807674+09:00"
+      },
+      {
+        "id": "6f86c1d3-1bf1-4071-92dc-2db0a5c1c8ad",
+        "building_id": "building-1",
+        "action": "execute_payment",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "bankH",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "executePayment",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "bankH",
+        "signer_address": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+        "nonce": 2,
+        "tx_hash": "0x96b950de89f0d3880c474a84478c57285a7d94f36ffef5aead2d3f957bb15c62",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": "1",
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/6f86c1d3-1bf1-4071-92dc-2db0a5c1c8ad/audit",
+        "precheck_selector": "0x00000000",
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 118,
+        "block_hash": "0xadc02105088cfea36e6b43b8f7af3e60dc8281af74625d63f97259c8bad8a304",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x96b950de89f0d3880c474a84478c57285a7d94f36ffef5aead2d3f957bb15c62",
+          "transaction_index": 0,
+          "block_number": 118,
+          "block_hash": "0xadc02105088cfea36e6b43b8f7af3e60dc8281af74625d63f97259c8bad8a304",
+          "status": 1,
+          "gas_used": 295572,
+          "cumulative_gas_used": 295572
+        },
+        "events": [
+          {
+            "contract": "MockDepositTokenH",
+            "event": "Transfer",
+            "args": {
+              "from": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "to": "0x0000000000000000000000000000000000000000",
+              "value": 80000
+            },
+            "log_index": 0
+          },
+          {
+            "contract": "MockDepositTokenH",
+            "event": "InterbankSent",
+            "args": {
+              "customer": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "amount": 80000
+            },
+            "log_index": 1
+          },
+          {
+            "contract": "MockWholesaleCBDC",
+            "event": "Transfer",
+            "args": {
+              "from": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "to": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+              "value": 80000
+            },
+            "log_index": 2
+          },
+          {
+            "contract": "MockDepositTokenB",
+            "event": "Transfer",
+            "args": {
+              "from": "0x0000000000000000000000000000000000000000",
+              "to": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "value": 80000
+            },
+            "log_index": 3
+          },
+          {
+            "contract": "MockDepositTokenB",
+            "event": "InterbankReceived",
+            "args": {
+              "customer": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000
+            },
+            "log_index": 4
+          },
+          {
+            "contract": "InterbankSettlement",
+            "event": "InterbankSettled",
+            "args": {
+              "payerBank": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "payeeBank": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+              "payer": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "payee": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000
+            },
+            "log_index": 5
+          },
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentExecuted",
+            "args": {
+              "requestId": 1,
+              "recipient": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000,
+              "payerBank": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "payeeBank": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+              "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+              "period": 202610,
+              "policyId": 1
+            },
+            "log_index": 6
+          }
+        ],
+        "created_at": "2026-11-20T21:35:29.184942+09:00",
+        "signed_at": "2026-11-20T21:35:29.626325+09:00",
+        "submitted_at": "2026-11-20T21:35:29.647573+09:00",
+        "confirmed_at": "2026-11-20T21:35:29.807674+09:00"
+      },
+      {
+        "id": "e4de5f06-e0c7-4b71-8f97-b5ccd3f10744",
+        "building_id": "building-1",
+        "action": "propose_policy",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "representative",
+        "chain_id": 91342,
+        "contract": "BuildingGovernance",
+        "function": "propose",
+        "contract_address": "0x97Ffb87B1D0A7b5B13675CdeCc080ab92fC6De0C",
+        "signer_role": "representative",
+        "signer_address": "0x2dc25ebb4273D508B48669F0af03b32895fa508a",
+        "nonce": 3,
+        "tx_hash": "0x9cc1ba7ffb6ed1c2e5c7d415e3277fedbe7777b9e163ebf8e4a07328c5f98b67",
+        "request_id": null,
+        "proposal_id": "2",
+        "target_proposal_id": null,
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/e4de5f06-e0c7-4b71-8f97-b5ccd3f10744/audit",
+        "precheck_selector": null,
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 119,
+        "block_hash": "0xf2dfdb0543443ca2db4a2f09eb73a16ef8df1c4232724dd58f9c3d4380fc03db",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x9cc1ba7ffb6ed1c2e5c7d415e3277fedbe7777b9e163ebf8e4a07328c5f98b67",
+          "transaction_index": 0,
+          "block_number": 119,
+          "block_hash": "0xf2dfdb0543443ca2db4a2f09eb73a16ef8df1c4232724dd58f9c3d4380fc03db",
+          "status": 1,
+          "gas_used": 397384,
+          "cumulative_gas_used": 397384
+        },
+        "events": [
+          {
+            "contract": "BuildingGovernance",
+            "event": "ProposalRegistered",
+            "args": {
+              "proposalId": 2,
+              "deadline": 1791417600,
+              "supportMode": 1,
+              "openingTerms": "0x0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "log_index": 0
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RuleRegistered",
+            "args": {
+              "proposalId": 2,
+              "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+              "scope": "0x6275696c64696e67000000000000000000000000000000000000000000000000",
+              "limit": 80000,
+              "approvalsRequired": 2
+            },
+            "log_index": 1
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RecipientRegistered",
+            "args": {
+              "proposalId": 2,
+              "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+              "recipient": "0x195a038e7d6746020573f51B1b024c05E80a9770"
+            },
+            "log_index": 2
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RuleRegistered",
+            "args": {
+              "proposalId": 2,
+              "purpose": "0x7061696e74696e67000000000000000000000000000000000000000000000000",
+              "scope": "0x7061726b696e672d6d61696e74656e616e636500000000000000000000000000",
+              "limit": 150000,
+              "approvalsRequired": 2
+            },
+            "log_index": 3
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RecipientRegistered",
+            "args": {
+              "proposalId": 2,
+              "purpose": "0x7061696e74696e67000000000000000000000000000000000000000000000000",
+              "recipient": "0xEa8E90Fef5860bC48D4F8C31b59e89263f61eF57"
+            },
+            "log_index": 4
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RuleRegistered",
+            "args": {
+              "proposalId": 2,
+              "purpose": "0x6c69676874696e67000000000000000000000000000000000000000000000000",
+              "scope": "0x7061726b696e672d6c69676874696e6700000000000000000000000000000000",
+              "limit": 40000,
+              "approvalsRequired": 2
+            },
+            "log_index": 5
+          },
+          {
+            "contract": "BuildingGovernance",
+            "event": "RecipientRegistered",
+            "args": {
+              "proposalId": 2,
+              "purpose": "0x6c69676874696e67000000000000000000000000000000000000000000000000",
+              "recipient": "0xf45eACF70a0106aAD049a045B68709f9ad16F459"
+            },
+            "log_index": 6
+          }
+        ],
+        "created_at": "2026-11-20T21:35:33.835012+09:00",
+        "signed_at": "2026-11-20T21:35:34.244659+09:00",
+        "submitted_at": "2026-11-20T21:35:34.272501+09:00",
+        "confirmed_at": "2026-11-20T21:35:34.346972+09:00"
+      },
+      {
+        "id": "fad03f54-4bd2-486a-9040-ee03d5812242",
+        "building_id": "building-1",
+        "action": "vote",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "owner1",
+        "chain_id": 91342,
+        "contract": "BuildingGovernance",
+        "function": "vote",
+        "contract_address": "0x97Ffb87B1D0A7b5B13675CdeCc080ab92fC6De0C",
+        "signer_role": "owner1",
+        "signer_address": "0x3D9d936fcB4A00C61e9135760EeCC358D1e40f46",
+        "nonce": 2,
+        "tx_hash": "0x99a6ad051d29e91ef0cfc023895072b014306269268aed16b47fe3c114bbfda5",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": "2",
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/fad03f54-4bd2-486a-9040-ee03d5812242/audit",
+        "precheck_selector": null,
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 120,
+        "block_hash": "0xc23e7ce146bf01d4171534e0a81134018886b52fae56078b6b8e37d207d7b0a2",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x99a6ad051d29e91ef0cfc023895072b014306269268aed16b47fe3c114bbfda5",
+          "transaction_index": 0,
+          "block_number": 120,
+          "block_hash": "0xc23e7ce146bf01d4171534e0a81134018886b52fae56078b6b8e37d207d7b0a2",
+          "status": 1,
+          "gas_used": 127167,
+          "cumulative_gas_used": 127167
+        },
+        "events": [
+          {
+            "contract": "BuildingGovernance",
+            "event": "VoteCast",
+            "args": {
+              "proposalId": 2,
+              "owner": "0x3D9d936fcB4A00C61e9135760EeCC358D1e40f46",
+              "support": true,
+              "weight": 1
+            },
+            "log_index": 0
+          }
+        ],
+        "created_at": "2026-11-20T21:35:34.749092+09:00",
+        "signed_at": "2026-11-20T21:35:35.121872+09:00",
+        "submitted_at": "2026-11-20T21:35:35.140259+09:00",
+        "confirmed_at": "2026-11-20T21:35:35.182555+09:00"
+      },
+      {
+        "id": "312659bd-8ebe-409e-94fe-a38f11742efd",
+        "building_id": "building-1",
+        "action": "record_agreement",
+        "status": "PRECHECK_FAILED",
+        "execution": "dispatch",
+        "actor_role": "representative",
+        "chain_id": 91342,
+        "contract": "BuildingGovernance",
+        "function": "recordAgreement",
+        "contract_address": "0x97Ffb87B1D0A7b5B13675CdeCc080ab92fC6De0C",
+        "signer_role": "representative",
+        "signer_address": null,
+        "nonce": null,
+        "tx_hash": null,
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": "2",
+        "target_request_id": null,
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/312659bd-8ebe-409e-94fe-a38f11742efd/audit",
+        "precheck_selector": "0x560aacab",
+        "error_selector": "0x560aacab",
+        "error_name": "VotesAlreadyCast",
+        "error_code": "VOTES_ALREADY_CAST",
+        "receipt_status": null,
+        "block_number": null,
+        "block_hash": null,
+        "confirmations": 0,
+        "receipt": null,
+        "events": [],
+        "created_at": "2026-11-20T21:35:35.516997+09:00",
+        "signed_at": null,
+        "submitted_at": null,
+        "confirmed_at": null
+      }
+    ],
+    "abi": {
+      "BuildingGovernance": "exact JSON equality",
+      "DemoClock": "exact JSON equality",
+      "InterbankSettlement": "exact JSON equality",
+      "MockDepositToken": "exact JSON equality",
+      "MockWholesaleCBDC": "exact JSON equality",
+      "SettlementVault": "exact JSON equality",
+      "VoucherIssuer": "exact JSON equality"
+    },
+    "schema": "evm_job_a4fd996c5b0749468c3d787c475a3650",
+    "actions": {
+      "record_agreement": "BuildingGovernance.recordAgreement",
+      "propose_policy": "BuildingGovernance.propose",
+      "vote": "BuildingGovernance.vote",
+      "close_proposal": "BuildingGovernance.close",
+      "submit_settlement": "SettlementVault.submitSettlement",
+      "convert_settlement": "MockDepositToken.convertSettlement",
+      "request_payment": "SettlementVault.requestPayment",
+      "confirm_service": "SettlementVault.confirmService",
+      "approve_payment": "SettlementVault.approvePayment",
+      "execute_payment": "SettlementVault.executePayment",
+      "fund_budget_approve": "MockDepositToken.approve",
+      "fund_budget": "VoucherIssuer.fundBudget",
+      "apply_for_support": "SettlementVault.applyForSupport",
+      "enroll": "VoucherIssuer.enroll",
+      "submit_record": "VoucherIssuer.submitRecord",
+      "approve_claim": "VoucherIssuer.approveClaim",
+      "hold_claim": "VoucherIssuer.holdClaim",
+      "reject_claim": "VoucherIssuer.rejectClaim",
+      "issue_claim": "VoucherIssuer.issueClaim",
+      "return_expired": "VoucherIssuer.returnExpired",
+      "return_budget_expired": "VoucherIssuer.returnBudgetExpired",
+      "advance_clock": "DemoClock.advance"
+    },
+    "policy": {
+      "source": "chain",
+      "chain_id": 91342,
+      "building_id": "building-1",
+      "block_number": 120,
+      "block_hash": "0xc23e7ce146bf01d4171534e0a81134018886b52fae56078b6b8e37d207d7b0a2",
+      "confirmations": 1,
+      "demo_timestamp": 1790812800,
+      "demo_period": 202610,
+      "unit": "KRW",
+      "unsupported": [],
+      "active_policy_id": "1",
+      "current_proposal_id": "2",
+      "owner_count": 8,
+      "total_weight": 8,
+      "caller_voting_eligible": false,
+      "event_window": {
+        "from_block": 0,
+        "to_block": 120,
+        "full_history": false
+      },
+      "current_proposal": {
+        "agreement_recorded": false,
+        "decision_method": "onchain_votes",
+        "proposal_id": "2",
+        "deadline": 1791417600,
+        "votes": 1,
+        "yes_count": 1,
+        "yes_weight": 1,
+        "support_mode": "OperatingSubsidy",
+        "opening_terms": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "closed": false,
+        "passed": false,
+        "deadline_passed": false,
+        "voting_open": true,
+        "can_close": false,
+        "voters": [
+          {
+            "address": "0x3D9d936fcB4A00C61e9135760EeCC358D1e40f46",
+            "eligible": true,
+            "weight": 1,
+            "voted": true,
+            "support": true
+          },
+          {
+            "address": "0x8659b6d40cCd9C2367767b7450e4d09352098106",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0x073b8B4628717920c26BdC22C103A3397fd33003",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0xDE4Be3cc73d53ABe13102987A0cD01e8503c2f75",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0x74Cb4Be72b21939117648FD919D0A2cd71A4F566",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0xe792D23AeC89603a8F5367ca9EAC566593fF1A85",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0xD102a3447030b23b75ECF969c3372b3F1034851E",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0xc5a2357FcC0fb56D5Bd76063523927CCd13a6F7a",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          }
+        ],
+        "rules": [
+          {
+            "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+            "scope": "0x6275696c64696e67000000000000000000000000000000000000000000000000",
+            "monthly_limit": 80000,
+            "approvals_required": 2,
+            "recipients": [
+              "0x195a038e7d6746020573f51B1b024c05E80a9770"
+            ]
+          },
+          {
+            "purpose": "0x7061696e74696e67000000000000000000000000000000000000000000000000",
+            "scope": "0x7061726b696e672d6d61696e74656e616e636500000000000000000000000000",
+            "monthly_limit": 150000,
+            "approvals_required": 2,
+            "recipients": [
+              "0xEa8E90Fef5860bC48D4F8C31b59e89263f61eF57"
+            ]
+          },
+          {
+            "purpose": "0x6c69676874696e67000000000000000000000000000000000000000000000000",
+            "scope": "0x7061726b696e672d6c69676874696e6700000000000000000000000000000000",
+            "monthly_limit": 40000,
+            "approvals_required": 2,
+            "recipients": [
+              "0xf45eACF70a0106aAD049a045B68709f9ad16F459"
+            ]
+          }
+        ],
+        "rules_complete": true
+      },
+      "active_policy": {
+        "agreement_recorded": true,
+        "decision_method": "representative_reported_agreement",
+        "proposal_id": "1",
+        "deadline": 1791417600,
+        "votes": 0,
+        "yes_count": 6,
+        "yes_weight": 6,
+        "support_mode": "OperatingSubsidy",
+        "opening_terms": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "closed": true,
+        "passed": true,
+        "deadline_passed": false,
+        "voting_open": false,
+        "can_close": false,
+        "voters": [
+          {
+            "address": "0x3D9d936fcB4A00C61e9135760EeCC358D1e40f46",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0x8659b6d40cCd9C2367767b7450e4d09352098106",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0x073b8B4628717920c26BdC22C103A3397fd33003",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0xDE4Be3cc73d53ABe13102987A0cD01e8503c2f75",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0x74Cb4Be72b21939117648FD919D0A2cd71A4F566",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0xe792D23AeC89603a8F5367ca9EAC566593fF1A85",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0xD102a3447030b23b75ECF969c3372b3F1034851E",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          },
+          {
+            "address": "0xc5a2357FcC0fb56D5Bd76063523927CCd13a6F7a",
+            "eligible": true,
+            "weight": 1,
+            "voted": false,
+            "support": null
+          }
+        ],
+        "rules": [
+          {
+            "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+            "scope": "0x6275696c64696e67000000000000000000000000000000000000000000000000",
+            "monthly_limit": 80000,
+            "approvals_required": 2,
+            "recipients": [
+              "0x195a038e7d6746020573f51B1b024c05E80a9770"
+            ]
+          },
+          {
+            "purpose": "0x7061696e74696e67000000000000000000000000000000000000000000000000",
+            "scope": "0x7061726b696e672d6d61696e74656e616e636500000000000000000000000000",
+            "monthly_limit": 150000,
+            "approvals_required": 2,
+            "recipients": [
+              "0xEa8E90Fef5860bC48D4F8C31b59e89263f61eF57"
+            ]
+          },
+          {
+            "purpose": "0x6c69676874696e67000000000000000000000000000000000000000000000000",
+            "scope": "0x7061726b696e672d6c69676874696e6700000000000000000000000000000000",
+            "monthly_limit": 40000,
+            "approvals_required": 2,
+            "recipients": [
+              "0xf45eACF70a0106aAD049a045B68709f9ad16F459"
+            ]
+          }
+        ],
+        "rules_complete": true
+      }
+    },
+    "support": {
+      "source": "chain",
+      "chain_id": 91342,
+      "building_id": "building-1",
+      "block_number": 120,
+      "block_hash": "0xc23e7ce146bf01d4171534e0a81134018886b52fae56078b6b8e37d207d7b0a2",
+      "confirmations": 1,
+      "demo_timestamp": 1790812800,
+      "demo_period": 202610,
+      "unit": "KRW",
+      "unsupported": [],
+      "building_wallet": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+      "active_support_mode": "OperatingSubsidy",
+      "application_mode": "None",
+      "registered_vault": true,
+      "enrollment": {
+        "mode": "None",
+        "spaces": 0,
+        "start": 0,
+        "end": 0,
+        "enrolled": false
+      },
+      "programs": [
+        {
+          "program": 0,
+          "fund": "operating_voucher",
+          "min_spaces": 5,
+          "rate": 20000,
+          "threshold_bps": 0,
+          "cap": 0,
+          "expiry": 1798729199,
+          "expired": false,
+          "voucher_balance": 0,
+          "unallocated_budget": 0,
+          "budget_scope": "program_global_unallocated",
+          "allowed_scopes": [
+            "0x7061726b696e672d6d61696e74656e616e636500000000000000000000000000"
+          ],
+          "scopes_complete": true
+        },
+        {
+          "program": 1,
+          "fund": "incentive_voucher",
+          "min_spaces": 0,
+          "rate": 10000,
+          "threshold_bps": 8000,
+          "cap": 100000,
+          "expiry": 1798729199,
+          "expired": false,
+          "voucher_balance": 0,
+          "unallocated_budget": 0,
+          "budget_scope": "program_global_unallocated",
+          "allowed_scopes": [
+            "0x7061726b696e672d6c69676874696e6700000000000000000000000000000000"
+          ],
+          "scopes_complete": true
+        }
+      ],
+      "balances": [
+        {
+          "fund": "parking_revenue",
+          "amount": 13120,
+          "unit": "KRW",
+          "custody": "MockDepositToken (bankH) / SettlementVault",
+          "source": "chain"
+        },
+        {
+          "fund": "operating_voucher",
+          "amount": 0,
+          "unit": "KRW",
+          "custody": "VoucherIssuer / program 0",
+          "source": "chain"
+        },
+        {
+          "fund": "incentive_voucher",
+          "amount": 0,
+          "unit": "KRW",
+          "custody": "VoucherIssuer / program 1",
+          "source": "chain"
+        }
+      ],
+      "event_window": {
+        "from_block": 0,
+        "to_block": 120,
+        "full_history": false
+      }
+    },
+    "ledger": {
+      "building_id": "building-1",
+      "chain_id": 91342,
+      "block_number": 120,
+      "balances": [
+        {
+          "fund": "parking_revenue",
+          "amount": 13120,
+          "unit": "KRW",
+          "custody": "MockDepositTokenH / SettlementVault",
+          "source": "chain"
+        },
+        {
+          "fund": "operating_voucher",
+          "amount": 0,
+          "unit": "KRW",
+          "custody": "VoucherIssuer / program 0",
+          "source": "chain"
+        },
+        {
+          "fund": "incentive_voucher",
+          "amount": 0,
+          "unit": "KRW",
+          "custody": "VoucherIssuer / program 1",
+          "source": "chain"
+        }
+      ],
+      "settlements": [
+        {
+          "settlement_id": "EVM-202610-001",
+          "period": 202610,
+          "building_share": 93120,
+          "state": "CONVERTED",
+          "source": "database",
+          "created_at": "2026-11-20T21:35:12.576789+09:00"
+        }
+      ],
+      "source": "chain+database",
+      "activity": {
+        "source": "chain+database",
+        "chain_id": 91342,
+        "building_id": "building-1",
+        "block_number": 120,
+        "block_hash": "0xc23e7ce146bf01d4171534e0a81134018886b52fae56078b6b8e37d207d7b0a2",
+        "confirmations": 1,
+        "demo_timestamp": 1790812800,
+        "demo_period": 202610,
+        "unit": "KRW",
+        "unsupported": [
+          "bounded_window_not_full_history",
+          "external_failed_transactions_without_logs_or_jobs_not_discoverable"
+        ],
+        "audience": "resident",
+        "entries": [
+          {
+            "entry_key": "e945f0f62d575809bdd27b08",
+            "action": "record_agreement",
+            "category": "record_agreement",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": "312659bd-8ebe-409e-94fe-a38f11742efd",
+            "business_kind": null,
+            "business_id": null,
+            "requested_role": "representative",
+            "signer_role": "representative",
+            "job_status": "PRECHECK_FAILED",
+            "chain_status": null,
+            "proof_status": "database_only",
+            "tx_hash": null,
+            "receipt": null,
+            "events": [],
+            "reason_code": "VOTES_ALREADY_CAST",
+            "stage": "precheck",
+            "demo_timestamp": null,
+            "demo_time_source": null,
+            "block_number": null,
+            "source": "database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "0d031d1c3c2d41c5d9a7897e",
+            "action": "execute_payment",
+            "category": "execute_payment",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": null,
+            "business_kind": null,
+            "business_id": null,
+            "requested_role": "bankH",
+            "signer_role": "bankH",
+            "job_status": "PRECHECK_FAILED",
+            "chain_status": null,
+            "proof_status": "database_only",
+            "tx_hash": null,
+            "receipt": null,
+            "events": [],
+            "reason_code": "APPROVALS_MISSING",
+            "stage": "precheck",
+            "demo_timestamp": null,
+            "demo_time_source": null,
+            "block_number": null,
+            "source": "database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "612994d44564aa67ab2db90f",
+            "action": "execute_payment",
+            "category": "rejected_attempt",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": null,
+            "business_kind": null,
+            "business_id": null,
+            "requested_role": "bankA",
+            "signer_role": null,
+            "job_status": null,
+            "chain_status": null,
+            "proof_status": "database_only",
+            "tx_hash": null,
+            "receipt": null,
+            "events": [],
+            "reason_code": "ROLE_FORBIDDEN",
+            "stage": "authorization",
+            "demo_timestamp": null,
+            "demo_time_source": null,
+            "block_number": null,
+            "source": "database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "b54472fa9fbd66d68a853a51",
+            "action": "request_payment",
+            "category": "request_payment",
+            "effect": "none",
+            "funds": [
+              {
+                "fund": "parking_revenue",
+                "amount": 100
+              }
+            ],
+            "amount": 100,
+            "amount_source": "database_request",
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": "7bd67d96-8151-4c29-a397-d2539582ff7f",
+            "business_kind": null,
+            "business_id": null,
+            "requested_role": "representative",
+            "signer_role": "representative",
+            "job_status": "PRECHECK_FAILED",
+            "chain_status": null,
+            "proof_status": "database_only",
+            "tx_hash": null,
+            "receipt": null,
+            "events": [],
+            "reason_code": "UNREGISTERED_RECIPIENT",
+            "stage": "precheck",
+            "demo_timestamp": null,
+            "demo_time_source": null,
+            "block_number": null,
+            "source": "database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "a652d582c21e39ef1cd74498",
+            "action": "request_payment",
+            "category": "request_payment",
+            "effect": "none",
+            "funds": [
+              {
+                "fund": "parking_revenue",
+                "amount": 20000
+              }
+            ],
+            "amount": 20000,
+            "amount_source": "database_request",
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": "485f0ae0-a81e-43fb-85de-fa76708cc45a",
+            "business_kind": null,
+            "business_id": null,
+            "requested_role": "representative",
+            "signer_role": "representative",
+            "job_status": "PRECHECK_FAILED",
+            "chain_status": null,
+            "proof_status": "database_only",
+            "tx_hash": null,
+            "receipt": null,
+            "events": [],
+            "reason_code": "SCOPE_NOT_ALLOWED",
+            "stage": "precheck",
+            "demo_timestamp": null,
+            "demo_time_source": null,
+            "block_number": null,
+            "source": "database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "6f2e34f34137033f1465b192",
+            "action": "confirm_settlement_deposit",
+            "category": "demo_deposit_confirmation",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": null,
+            "business_kind": null,
+            "business_id": null,
+            "requested_role": "bankH",
+            "signer_role": null,
+            "job_status": null,
+            "chain_status": null,
+            "proof_status": "database_only",
+            "tx_hash": null,
+            "receipt": null,
+            "events": [],
+            "reason_code": "DEMO_EVIDENCE_ONLY",
+            "stage": "validation",
+            "demo_timestamp": null,
+            "demo_time_source": null,
+            "block_number": null,
+            "source": "database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "8678a63d1a015909b1f1ebfa",
+            "action": "vote",
+            "category": "vote",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": null,
+            "business_kind": "proposal",
+            "business_id": "2",
+            "requested_role": "resident",
+            "signer_role": "resident",
+            "job_status": "CONFIRMED",
+            "chain_status": "Voting",
+            "proof_status": "confirmed",
+            "tx_hash": "0x99a6ad051d29e91ef0cfc023895072b014306269268aed16b47fe3c114bbfda5",
+            "receipt": {
+              "status": 1,
+              "block_number": 120,
+              "confirmations": 1,
+              "gas_used": 127167
+            },
+            "events": [
+              {
+                "contract": "BuildingGovernance",
+                "event": "VoteCast",
+                "log_index": 0,
+                "values": {
+                  "proposalId": 2,
+                  "support": true,
+                  "weight": 1
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 120,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "257ee2385b64615e508f4aa7",
+            "action": "propose_policy",
+            "category": "propose_policy",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": "e4de5f06-e0c7-4b71-8f97-b5ccd3f10744",
+            "business_kind": "proposal",
+            "business_id": "2",
+            "requested_role": "representative",
+            "signer_role": "representative",
+            "job_status": "CONFIRMED",
+            "chain_status": "Voting",
+            "proof_status": "confirmed",
+            "tx_hash": "0x9cc1ba7ffb6ed1c2e5c7d415e3277fedbe7777b9e163ebf8e4a07328c5f98b67",
+            "receipt": {
+              "status": 1,
+              "block_number": 119,
+              "confirmations": 2,
+              "gas_used": 397384
+            },
+            "events": [
+              {
+                "contract": "BuildingGovernance",
+                "event": "ProposalRegistered",
+                "log_index": 0,
+                "values": {
+                  "proposalId": 2,
+                  "deadline": 1791417600,
+                  "supportMode": 1
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RuleRegistered",
+                "log_index": 1,
+                "values": {
+                  "proposalId": 2,
+                  "limit": 80000,
+                  "approvalsRequired": 2
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RecipientRegistered",
+                "log_index": 2,
+                "values": {
+                  "proposalId": 2
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RuleRegistered",
+                "log_index": 3,
+                "values": {
+                  "proposalId": 2,
+                  "limit": 150000,
+                  "approvalsRequired": 2
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RecipientRegistered",
+                "log_index": 4,
+                "values": {
+                  "proposalId": 2
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RuleRegistered",
+                "log_index": 5,
+                "values": {
+                  "proposalId": 2,
+                  "limit": 40000,
+                  "approvalsRequired": 2
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RecipientRegistered",
+                "log_index": 6,
+                "values": {
+                  "proposalId": 2
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 119,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "ef22755ca2f4df5cc986b372",
+            "action": "execute_payment",
+            "category": "parking_payment",
+            "effect": "payment",
+            "funds": [
+              {
+                "fund": "parking_revenue",
+                "amount": 80000
+              }
+            ],
+            "amount": 80000,
+            "amount_source": "chain_event",
+            "purpose": "cleaning",
+            "program": null,
+            "period": 202610,
+            "job_id": null,
+            "business_kind": "payment",
+            "business_id": "1",
+            "requested_role": "bankH",
+            "signer_role": "bankH",
+            "job_status": "CONFIRMED",
+            "chain_status": "Paid",
+            "proof_status": "confirmed",
+            "tx_hash": "0x96b950de89f0d3880c474a84478c57285a7d94f36ffef5aead2d3f957bb15c62",
+            "receipt": {
+              "status": 1,
+              "block_number": 118,
+              "confirmations": 3,
+              "gas_used": 295572
+            },
+            "events": [
+              {
+                "contract": "MockDepositTokenH",
+                "event": "Transfer",
+                "log_index": 0,
+                "values": {
+                  "value": 80000
+                }
+              },
+              {
+                "contract": "MockDepositTokenH",
+                "event": "InterbankSent",
+                "log_index": 1,
+                "values": {
+                  "amount": 80000
+                }
+              },
+              {
+                "contract": "MockWholesaleCBDC",
+                "event": "Transfer",
+                "log_index": 2,
+                "values": {
+                  "value": 80000
+                }
+              },
+              {
+                "contract": "MockDepositTokenB",
+                "event": "Transfer",
+                "log_index": 3,
+                "values": {
+                  "value": 80000
+                }
+              },
+              {
+                "contract": "MockDepositTokenB",
+                "event": "InterbankReceived",
+                "log_index": 4,
+                "values": {
+                  "amount": 80000
+                }
+              },
+              {
+                "contract": "InterbankSettlement",
+                "event": "InterbankSettled",
+                "log_index": 5,
+                "values": {
+                  "amount": 80000
+                }
+              },
+              {
+                "contract": "SettlementVault",
+                "event": "PaymentExecuted",
+                "log_index": 6,
+                "values": {
+                  "requestId": 1,
+                  "amount": 80000,
+                  "period": 202610,
+                  "policyId": 1
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 118,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "34be867603b468ed9ab7c4de",
+            "action": "approve_payment",
+            "category": "approve_payment",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": null,
+            "business_kind": "payment",
+            "business_id": "1",
+            "requested_role": "resident",
+            "signer_role": "resident",
+            "job_status": "CONFIRMED",
+            "chain_status": "Paid",
+            "proof_status": "confirmed",
+            "tx_hash": "0x49d8aba701125dcb83b85114993e29274261209df44b3f4ec787fecea2c3628a",
+            "receipt": {
+              "status": 1,
+              "block_number": 117,
+              "confirmations": 4,
+              "gas_used": 61056
+            },
+            "events": [
+              {
+                "contract": "SettlementVault",
+                "event": "PaymentApproved",
+                "log_index": 0,
+                "values": {
+                  "requestId": 1,
+                  "approvalCount": 2
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 117,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "ef104e8aca379b2fc2f1a924",
+            "action": "approve_payment",
+            "category": "approve_payment",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": null,
+            "business_kind": "payment",
+            "business_id": "1",
+            "requested_role": "resident",
+            "signer_role": "resident",
+            "job_status": "CONFIRMED",
+            "chain_status": "Paid",
+            "proof_status": "confirmed",
+            "tx_hash": "0x721982ea195f8cb32621718877959d9c863d3f9cea1330a4db7bf14ef600df72",
+            "receipt": {
+              "status": 1,
+              "block_number": 116,
+              "confirmations": 5,
+              "gas_used": 78156
+            },
+            "events": [
+              {
+                "contract": "SettlementVault",
+                "event": "PaymentApproved",
+                "log_index": 0,
+                "values": {
+                  "requestId": 1,
+                  "approvalCount": 1
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 116,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "36e9af45d4f38e96820f86ce",
+            "action": "confirm_service",
+            "category": "confirm_service",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": null,
+            "business_kind": "payment",
+            "business_id": "1",
+            "requested_role": "resident",
+            "signer_role": "resident",
+            "job_status": "CONFIRMED",
+            "chain_status": "Paid",
+            "proof_status": "confirmed",
+            "tx_hash": "0xc56c82d9ec0319277d4bdaf5931bfe6905c67b484dad5cfc26d5301ba185a16c",
+            "receipt": {
+              "status": 1,
+              "block_number": 115,
+              "confirmations": 6,
+              "gas_used": 53206
+            },
+            "events": [
+              {
+                "contract": "SettlementVault",
+                "event": "ServiceConfirmed",
+                "log_index": 0,
+                "values": {
+                  "requestId": 1
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 115,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "9146b4204408851dbf088f60",
+            "action": "request_payment",
+            "category": "request_payment",
+            "effect": "none",
+            "funds": [
+              {
+                "fund": "parking_revenue",
+                "amount": 80000
+              }
+            ],
+            "amount": 80000,
+            "amount_source": "chain_event",
+            "purpose": "cleaning",
+            "program": null,
+            "period": 202610,
+            "job_id": "2d5b504c-88ad-4564-9b8b-cf6ecb3456f5",
+            "business_kind": "payment",
+            "business_id": "1",
+            "requested_role": "representative",
+            "signer_role": "representative",
+            "job_status": "CONFIRMED",
+            "chain_status": "Paid",
+            "proof_status": "confirmed",
+            "tx_hash": "0x06997cf9042dab09eb821e4f1a94a17b2392b9315d854affc19bf8aecc109f10",
+            "receipt": {
+              "status": 1,
+              "block_number": 114,
+              "confirmations": 7,
+              "gas_used": 176294
+            },
+            "events": [
+              {
+                "contract": "SettlementVault",
+                "event": "PaymentRequested",
+                "log_index": 0,
+                "values": {
+                  "requestId": 1,
+                  "amount": 80000,
+                  "source": 0,
+                  "period": 202610
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 114,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "be1b7320d40d357546c7e0c5",
+            "action": "convert_settlement",
+            "category": "parking_conversion",
+            "effect": "deposit",
+            "funds": [
+              {
+                "fund": "parking_revenue",
+                "amount": 93120
+              }
+            ],
+            "amount": 93120,
+            "amount_source": "chain_event",
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": null,
+            "business_kind": "settlement",
+            "business_id": null,
+            "requested_role": "bankH",
+            "signer_role": "bankH",
+            "job_status": "CONFIRMED",
+            "chain_status": "Converted",
+            "proof_status": "confirmed",
+            "tx_hash": "0x4b5908116f8e7b1fbd2ca3f085d102c12d6a04655f84ec59d2dd7f84f508aa65",
+            "receipt": {
+              "status": 1,
+              "block_number": 113,
+              "confirmations": 8,
+              "gas_used": 147122
+            },
+            "events": [
+              {
+                "contract": "SettlementVault",
+                "event": "SettlementConverted",
+                "log_index": 0,
+                "values": {
+                  "amount": 93120
+                }
+              },
+              {
+                "contract": "MockDepositTokenH",
+                "event": "DepositRecorded",
+                "log_index": 1,
+                "values": {
+                  "amount": 93120
+                }
+              },
+              {
+                "contract": "MockDepositTokenH",
+                "event": "Transfer",
+                "log_index": 2,
+                "values": {
+                  "value": 93120
+                }
+              },
+              {
+                "contract": "MockDepositTokenH",
+                "event": "DepositIssued",
+                "log_index": 3,
+                "values": {
+                  "amount": 93120
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 113,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "ea90dae512f2e2db7a3e90e3",
+            "action": "submit_settlement",
+            "category": "submit_settlement",
+            "effect": "none",
+            "funds": [],
+            "amount": 93120,
+            "amount_source": "chain_event",
+            "purpose": null,
+            "program": null,
+            "period": 202610,
+            "job_id": null,
+            "business_kind": "settlement",
+            "business_id": null,
+            "requested_role": "platform",
+            "signer_role": "platform",
+            "job_status": "CONFIRMED",
+            "chain_status": "Converted",
+            "proof_status": "confirmed",
+            "tx_hash": "0xc53e9941e4a1597a1961f84afcd31c44df2361495a9ca7b52d8b3cfeeeaf6133",
+            "receipt": {
+              "status": 1,
+              "block_number": 112,
+              "confirmations": 9,
+              "gas_used": 67999
+            },
+            "events": [
+              {
+                "contract": "SettlementVault",
+                "event": "SettlementSubmitted",
+                "log_index": 0,
+                "values": {
+                  "buildingShare": 93120
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 112,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "4713cd6b6c8d59468a2589e2",
+            "action": "record_agreement",
+            "category": "record_agreement",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": "56a93d73-9f60-428e-bece-2a9f4261273a",
+            "business_kind": "proposal",
+            "business_id": "1",
+            "requested_role": "representative",
+            "signer_role": "representative",
+            "job_status": "CONFIRMED",
+            "chain_status": "Passed",
+            "proof_status": "confirmed",
+            "tx_hash": "0x515d1a960dadbfc62be0bbf51ed7f3e9d7f561017b57360ba8359905f1d3a9cd",
+            "receipt": {
+              "status": 1,
+              "block_number": 111,
+              "confirmations": 10,
+              "gas_used": 121946
+            },
+            "events": [
+              {
+                "contract": "BuildingGovernance",
+                "event": "ProposalClosedEvent",
+                "log_index": 0,
+                "values": {
+                  "proposalId": 1,
+                  "passed": true,
+                  "yesCount": 6,
+                  "yesWeight": 6
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "PolicyActivated",
+                "log_index": 1,
+                "values": {
+                  "proposalId": 1,
+                  "previousPolicy": 0
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "AgreementRecorded",
+                "log_index": 2,
+                "values": {
+                  "id": 1,
+                  "yesCount": 6,
+                  "yesWeight": 6
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 111,
+            "source": "chain+database",
+            "unsupported": []
+          },
+          {
+            "entry_key": "31fdc36d76400e4a0cf3e54e",
+            "action": "propose_policy",
+            "category": "propose_policy",
+            "effect": "none",
+            "funds": [],
+            "amount": null,
+            "amount_source": null,
+            "purpose": null,
+            "program": null,
+            "period": null,
+            "job_id": "1cc0b4c5-e4a9-4fca-acd6-8aae124ea483",
+            "business_kind": "proposal",
+            "business_id": "1",
+            "requested_role": "representative",
+            "signer_role": "representative",
+            "job_status": "CONFIRMED",
+            "chain_status": "Passed",
+            "proof_status": "confirmed",
+            "tx_hash": "0xb682bb27ed5c4a919624cdbb23e067b60d613a2a663c7e268d4db0c9796683f3",
+            "receipt": {
+              "status": 1,
+              "block_number": 110,
+              "confirmations": 11,
+              "gas_used": 397384
+            },
+            "events": [
+              {
+                "contract": "BuildingGovernance",
+                "event": "ProposalRegistered",
+                "log_index": 0,
+                "values": {
+                  "proposalId": 1,
+                  "deadline": 1791417600,
+                  "supportMode": 1
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RuleRegistered",
+                "log_index": 1,
+                "values": {
+                  "proposalId": 1,
+                  "limit": 80000,
+                  "approvalsRequired": 2
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RecipientRegistered",
+                "log_index": 2,
+                "values": {
+                  "proposalId": 1
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RuleRegistered",
+                "log_index": 3,
+                "values": {
+                  "proposalId": 1,
+                  "limit": 150000,
+                  "approvalsRequired": 2
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RecipientRegistered",
+                "log_index": 4,
+                "values": {
+                  "proposalId": 1
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RuleRegistered",
+                "log_index": 5,
+                "values": {
+                  "proposalId": 1,
+                  "limit": 40000,
+                  "approvalsRequired": 2
+                }
+              },
+              {
+                "contract": "BuildingGovernance",
+                "event": "RecipientRegistered",
+                "log_index": 6,
+                "values": {
+                  "proposalId": 1
+                }
+              }
+            ],
+            "reason_code": null,
+            "stage": "receipt",
+            "demo_timestamp": 1790812800,
+            "demo_time_source": "receipt_block_end",
+            "block_number": 110,
+            "source": "chain+database",
+            "unsupported": []
+          }
+        ],
+        "event_window": {
+          "from_block": 0,
+          "to_block": 120,
+          "full_history": false
+        },
+        "limit": 100,
+        "offset": 0,
+        "has_more": false,
+        "database_scan_limit": 201,
+        "database_window": "latest_records_not_pinned_to_chain_block"
+      }
+    },
+    "payment": {
+      "before": {
+        "a_supply": 93120,
+        "a_bankA": 0,
+        "a_bankB": 0,
+        "a_bankH": 0,
+        "a_bankC": 0,
+        "a_bankD": 0,
+        "a_district": 0,
+        "a_vendor": 0,
+        "a_operator": 0,
+        "a_vault": 93120,
+        "issuer_a_supply": 0,
+        "issuer_a_bankA": 0,
+        "issuer_a_bankB": 0,
+        "issuer_a_bankH": 0,
+        "issuer_a_bankC": 0,
+        "issuer_a_bankD": 0,
+        "issuer_a_district": 0,
+        "issuer_a_vendor": 0,
+        "issuer_a_operator": 0,
+        "issuer_a_vault": 0,
+        "b_supply": 0,
+        "b_bankA": 0,
+        "b_bankB": 0,
+        "b_bankH": 0,
+        "b_bankC": 0,
+        "b_bankD": 0,
+        "b_district": 0,
+        "b_vendor": 0,
+        "b_operator": 0,
+        "b_vault": 0,
+        "c_supply": 0,
+        "c_bankA": 0,
+        "c_bankB": 0,
+        "c_bankH": 0,
+        "c_bankC": 0,
+        "c_bankD": 0,
+        "c_district": 0,
+        "c_vendor": 0,
+        "c_operator": 0,
+        "c_vault": 0,
+        "d_supply": 0,
+        "d_bankA": 0,
+        "d_bankB": 0,
+        "d_bankH": 0,
+        "d_bankC": 0,
+        "d_bankD": 0,
+        "d_district": 0,
+        "d_vendor": 0,
+        "d_operator": 0,
+        "d_vault": 0,
+        "wholesale_supply": 1000000,
+        "wholesale_bankA": 500000,
+        "wholesale_bankB": 0,
+        "wholesale_bankH": 500000,
+        "wholesale_bankC": 0,
+        "wholesale_bankD": 0,
+        "wholesale_district": 0,
+        "wholesale_vendor": 0,
+        "wholesale_operator": 0,
+        "wholesale_vault": 0,
+        "a_cumulativeConverted": 93120,
+        "a_cumulativeRedeemed": 0,
+        "a_cumulativeSent": 0,
+        "a_cumulativeReceived": 0,
+        "a_district_deposit": 0,
+        "issuer_a_cumulativeConverted": 0,
+        "issuer_a_cumulativeRedeemed": 0,
+        "issuer_a_cumulativeSent": 0,
+        "issuer_a_cumulativeReceived": 0,
+        "issuer_a_district_deposit": 0,
+        "b_cumulativeConverted": 0,
+        "b_cumulativeRedeemed": 0,
+        "b_cumulativeSent": 0,
+        "b_cumulativeReceived": 0,
+        "b_district_deposit": 0,
+        "voucher_0": 0,
+        "budget_0": 0,
+        "voucher_1": 0,
+        "budget_1": 0
+      },
+      "after": {
+        "a_supply": 13120,
+        "a_bankA": 0,
+        "a_bankB": 0,
+        "a_bankH": 0,
+        "a_bankC": 0,
+        "a_bankD": 0,
+        "a_district": 0,
+        "a_vendor": 0,
+        "a_operator": 0,
+        "a_vault": 13120,
+        "issuer_a_supply": 0,
+        "issuer_a_bankA": 0,
+        "issuer_a_bankB": 0,
+        "issuer_a_bankH": 0,
+        "issuer_a_bankC": 0,
+        "issuer_a_bankD": 0,
+        "issuer_a_district": 0,
+        "issuer_a_vendor": 0,
+        "issuer_a_operator": 0,
+        "issuer_a_vault": 0,
+        "b_supply": 80000,
+        "b_bankA": 0,
+        "b_bankB": 0,
+        "b_bankH": 0,
+        "b_bankC": 0,
+        "b_bankD": 0,
+        "b_district": 0,
+        "b_vendor": 80000,
+        "b_operator": 0,
+        "b_vault": 0,
+        "c_supply": 0,
+        "c_bankA": 0,
+        "c_bankB": 0,
+        "c_bankH": 0,
+        "c_bankC": 0,
+        "c_bankD": 0,
+        "c_district": 0,
+        "c_vendor": 0,
+        "c_operator": 0,
+        "c_vault": 0,
+        "d_supply": 0,
+        "d_bankA": 0,
+        "d_bankB": 0,
+        "d_bankH": 0,
+        "d_bankC": 0,
+        "d_bankD": 0,
+        "d_district": 0,
+        "d_vendor": 0,
+        "d_operator": 0,
+        "d_vault": 0,
+        "wholesale_supply": 1000000,
+        "wholesale_bankA": 500000,
+        "wholesale_bankB": 80000,
+        "wholesale_bankH": 420000,
+        "wholesale_bankC": 0,
+        "wholesale_bankD": 0,
+        "wholesale_district": 0,
+        "wholesale_vendor": 0,
+        "wholesale_operator": 0,
+        "wholesale_vault": 0,
+        "a_cumulativeConverted": 93120,
+        "a_cumulativeRedeemed": 0,
+        "a_cumulativeSent": 80000,
+        "a_cumulativeReceived": 0,
+        "a_district_deposit": 0,
+        "issuer_a_cumulativeConverted": 0,
+        "issuer_a_cumulativeRedeemed": 0,
+        "issuer_a_cumulativeSent": 0,
+        "issuer_a_cumulativeReceived": 0,
+        "issuer_a_district_deposit": 0,
+        "b_cumulativeConverted": 0,
+        "b_cumulativeRedeemed": 0,
+        "b_cumulativeSent": 0,
+        "b_cumulativeReceived": 80000,
+        "b_district_deposit": 0,
+        "voucher_0": 0,
+        "budget_0": 0,
+        "voucher_1": 0,
+        "budget_1": 0
+      },
+      "job": {
+        "id": "6f86c1d3-1bf1-4071-92dc-2db0a5c1c8ad",
+        "building_id": "building-1",
+        "action": "execute_payment",
+        "status": "CONFIRMED",
+        "execution": "dispatch",
+        "actor_role": "bankH",
+        "chain_id": 91342,
+        "contract": "SettlementVault",
+        "function": "executePayment",
+        "contract_address": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+        "signer_role": "bankH",
+        "signer_address": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+        "nonce": 2,
+        "tx_hash": "0x96b950de89f0d3880c474a84478c57285a7d94f36ffef5aead2d3f957bb15c62",
+        "request_id": null,
+        "proposal_id": null,
+        "target_proposal_id": null,
+        "target_request_id": "1",
+        "program": null,
+        "claim_period": null,
+        "claim_id": null,
+        "approval_job_id": null,
+        "audit_url": "/v1/jobs/6f86c1d3-1bf1-4071-92dc-2db0a5c1c8ad/audit",
+        "precheck_selector": "0x00000000",
+        "error_selector": null,
+        "error_name": null,
+        "error_code": null,
+        "receipt_status": 1,
+        "block_number": 118,
+        "block_hash": "0xadc02105088cfea36e6b43b8f7af3e60dc8281af74625d63f97259c8bad8a304",
+        "confirmations": 1,
+        "receipt": {
+          "transaction_hash": "0x96b950de89f0d3880c474a84478c57285a7d94f36ffef5aead2d3f957bb15c62",
+          "transaction_index": 0,
+          "block_number": 118,
+          "block_hash": "0xadc02105088cfea36e6b43b8f7af3e60dc8281af74625d63f97259c8bad8a304",
+          "status": 1,
+          "gas_used": 295572,
+          "cumulative_gas_used": 295572
+        },
+        "events": [
+          {
+            "contract": "MockDepositTokenH",
+            "event": "Transfer",
+            "args": {
+              "from": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "to": "0x0000000000000000000000000000000000000000",
+              "value": 80000
+            },
+            "log_index": 0
+          },
+          {
+            "contract": "MockDepositTokenH",
+            "event": "InterbankSent",
+            "args": {
+              "customer": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "amount": 80000
+            },
+            "log_index": 1
+          },
+          {
+            "contract": "MockWholesaleCBDC",
+            "event": "Transfer",
+            "args": {
+              "from": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "to": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+              "value": 80000
+            },
+            "log_index": 2
+          },
+          {
+            "contract": "MockDepositTokenB",
+            "event": "Transfer",
+            "args": {
+              "from": "0x0000000000000000000000000000000000000000",
+              "to": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "value": 80000
+            },
+            "log_index": 3
+          },
+          {
+            "contract": "MockDepositTokenB",
+            "event": "InterbankReceived",
+            "args": {
+              "customer": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000
+            },
+            "log_index": 4
+          },
+          {
+            "contract": "InterbankSettlement",
+            "event": "InterbankSettled",
+            "args": {
+              "payerBank": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "payeeBank": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+              "payer": "0x7eE33ae707F5FbC98385815A6856C32577122C30",
+              "payee": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000
+            },
+            "log_index": 5
+          },
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentExecuted",
+            "args": {
+              "requestId": 1,
+              "recipient": "0x195a038e7d6746020573f51B1b024c05E80a9770",
+              "amount": 80000,
+              "payerBank": "0xec6FD00975262F66D1fDD5f402654615022BeEbD",
+              "payeeBank": "0x30a3ce7A9C7Cf20D51d8316EEbEF1Fd9851F5f7d",
+              "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+              "period": 202610,
+              "policyId": 1
+            },
+            "log_index": 6
+          }
+        ],
+        "created_at": "2026-11-20T21:35:29.184942+09:00",
+        "signed_at": "2026-11-20T21:35:29.626325+09:00",
+        "submitted_at": "2026-11-20T21:35:29.647573+09:00",
+        "confirmed_at": "2026-11-20T21:35:29.807674+09:00"
+      },
+      "log_count": 7,
+      "idempotent_redispatch": true
+    },
+    "rollback": [
+      {
+        "stage": "last_leg",
+        "tx_hash": "0x1380cac138ec4072df7d87b5cfb8f12a063de40996fb770ba39d72606e93fd17",
+        "status": 0,
+        "block": 123,
+        "error": "NotRegisteredCustomer",
+        "selector": "0xd704fb4c",
+        "before": {
+          "a_supply": 13120,
+          "a_bankA": 0,
+          "a_bankB": 0,
+          "a_bankH": 0,
+          "a_bankC": 0,
+          "a_bankD": 0,
+          "a_district": 0,
+          "a_vendor": 0,
+          "a_operator": 0,
+          "a_vault": 13120,
+          "issuer_a_supply": 600000,
+          "issuer_a_bankA": 0,
+          "issuer_a_bankB": 0,
+          "issuer_a_bankH": 0,
+          "issuer_a_bankC": 0,
+          "issuer_a_bankD": 0,
+          "issuer_a_district": 600000,
+          "issuer_a_vendor": 0,
+          "issuer_a_operator": 0,
+          "issuer_a_vault": 0,
+          "b_supply": 80000,
+          "b_bankA": 0,
+          "b_bankB": 0,
+          "b_bankH": 0,
+          "b_bankC": 0,
+          "b_bankD": 0,
+          "b_district": 0,
+          "b_vendor": 80000,
+          "b_operator": 0,
+          "b_vault": 0,
+          "c_supply": 0,
+          "c_bankA": 0,
+          "c_bankB": 0,
+          "c_bankH": 0,
+          "c_bankC": 0,
+          "c_bankD": 0,
+          "c_district": 0,
+          "c_vendor": 0,
+          "c_operator": 0,
+          "c_vault": 0,
+          "d_supply": 0,
+          "d_bankA": 0,
+          "d_bankB": 0,
+          "d_bankH": 0,
+          "d_bankC": 0,
+          "d_bankD": 0,
+          "d_district": 0,
+          "d_vendor": 0,
+          "d_operator": 0,
+          "d_vault": 0,
+          "wholesale_supply": 1000000,
+          "wholesale_bankA": 500000,
+          "wholesale_bankB": 80000,
+          "wholesale_bankH": 420000,
+          "wholesale_bankC": 0,
+          "wholesale_bankD": 0,
+          "wholesale_district": 0,
+          "wholesale_vendor": 0,
+          "wholesale_operator": 0,
+          "wholesale_vault": 0,
+          "a_cumulativeConverted": 93120,
+          "a_cumulativeRedeemed": 0,
+          "a_cumulativeSent": 80000,
+          "a_cumulativeReceived": 0,
+          "a_district_deposit": 0,
+          "issuer_a_cumulativeConverted": 600000,
+          "issuer_a_cumulativeRedeemed": 0,
+          "issuer_a_cumulativeSent": 0,
+          "issuer_a_cumulativeReceived": 0,
+          "issuer_a_district_deposit": 0,
+          "b_cumulativeConverted": 0,
+          "b_cumulativeRedeemed": 0,
+          "b_cumulativeSent": 0,
+          "b_cumulativeReceived": 80000,
+          "b_district_deposit": 0,
+          "voucher_0": 0,
+          "budget_0": 0,
+          "voucher_1": 0,
+          "budget_1": 0
+        },
+        "after": {
+          "a_supply": 13120,
+          "a_bankA": 0,
+          "a_bankB": 0,
+          "a_bankH": 0,
+          "a_bankC": 0,
+          "a_bankD": 0,
+          "a_district": 0,
+          "a_vendor": 0,
+          "a_operator": 0,
+          "a_vault": 13120,
+          "issuer_a_supply": 600000,
+          "issuer_a_bankA": 0,
+          "issuer_a_bankB": 0,
+          "issuer_a_bankH": 0,
+          "issuer_a_bankC": 0,
+          "issuer_a_bankD": 0,
+          "issuer_a_district": 600000,
+          "issuer_a_vendor": 0,
+          "issuer_a_operator": 0,
+          "issuer_a_vault": 0,
+          "b_supply": 80000,
+          "b_bankA": 0,
+          "b_bankB": 0,
+          "b_bankH": 0,
+          "b_bankC": 0,
+          "b_bankD": 0,
+          "b_district": 0,
+          "b_vendor": 80000,
+          "b_operator": 0,
+          "b_vault": 0,
+          "c_supply": 0,
+          "c_bankA": 0,
+          "c_bankB": 0,
+          "c_bankH": 0,
+          "c_bankC": 0,
+          "c_bankD": 0,
+          "c_district": 0,
+          "c_vendor": 0,
+          "c_operator": 0,
+          "c_vault": 0,
+          "d_supply": 0,
+          "d_bankA": 0,
+          "d_bankB": 0,
+          "d_bankH": 0,
+          "d_bankC": 0,
+          "d_bankD": 0,
+          "d_district": 0,
+          "d_vendor": 0,
+          "d_operator": 0,
+          "d_vault": 0,
+          "wholesale_supply": 1000000,
+          "wholesale_bankA": 500000,
+          "wholesale_bankB": 80000,
+          "wholesale_bankH": 420000,
+          "wholesale_bankC": 0,
+          "wholesale_bankD": 0,
+          "wholesale_district": 0,
+          "wholesale_vendor": 0,
+          "wholesale_operator": 0,
+          "wholesale_vault": 0,
+          "a_cumulativeConverted": 93120,
+          "a_cumulativeRedeemed": 0,
+          "a_cumulativeSent": 80000,
+          "a_cumulativeReceived": 0,
+          "a_district_deposit": 0,
+          "issuer_a_cumulativeConverted": 600000,
+          "issuer_a_cumulativeRedeemed": 0,
+          "issuer_a_cumulativeSent": 0,
+          "issuer_a_cumulativeReceived": 0,
+          "issuer_a_district_deposit": 0,
+          "b_cumulativeConverted": 0,
+          "b_cumulativeRedeemed": 0,
+          "b_cumulativeSent": 0,
+          "b_cumulativeReceived": 80000,
+          "b_district_deposit": 0,
+          "voucher_0": 0,
+          "budget_0": 0,
+          "voucher_1": 0,
+          "budget_1": 0
+        },
+        "logs": 0,
+        "gateway_revert_name": "NotRegisteredCustomer",
+        "trace": {
+          "from": "0x7a008b5af8f1530deb33bc3b5d90afe73b065478",
+          "gas": "0xeeb1c",
+          "gasUsed": "0x1a8ca",
+          "to": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+          "input": "0x4a0ba49d000000000000000000000000addb4ece533bbcc36d2cdd4e7ed1673d2f60300f00000000000000000000000075dd829210fb8b51b6291f711ddb13fab88bfe45000000000000000000000000076af8924a5d01af2b4a8c6106d2a22b401a86640000000000000000000000000000000000000000000000000000000000000064",
+          "output": "0xd704fb4c",
+          "error": "execution reverted",
+          "calls": [
+            {
+              "from": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+              "gas": "0xea30a",
+              "gasUsed": "0x131",
+              "to": "0xaddb4ece533bbcc36d2cdd4e7ed1673d2f60300f",
+              "input": "0x76cdb03b",
+              "output": "0x00000000000000000000000007715d5aa3f7e5281cdfb1e9bbc840168de922d3",
+              "type": "STATICCALL"
+            },
+            {
+              "from": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+              "gas": "0xe969c",
+              "gasUsed": "0x131",
+              "to": "0x75dd829210fb8b51b6291f711ddb13fab88bfe45",
+              "input": "0x76cdb03b",
+              "output": "0x00000000000000000000000030a3ce7a9c7cf20d51d8316eebef1fd9851f5f7d",
+              "type": "STATICCALL"
+            },
+            {
+              "from": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+              "gas": "0xe81a7",
+              "gasUsed": "0xbc58",
+              "to": "0xaddb4ece533bbcc36d2cdd4e7ed1673d2f60300f",
+              "input": "0xd4b638780000000000000000000000007a008b5af8f1530deb33bc3b5d90afe73b0654780000000000000000000000000000000000000000000000000000000000000064",
+              "calls": [
+                {
+                  "from": "0xaddb4ece533bbcc36d2cdd4e7ed1673d2f60300f",
+                  "gas": "0xe3315",
+                  "gasUsed": "0xa22",
+                  "to": "0x615cdc88e73fe9214cf79346e3341cdd3d736e90",
+                  "input": "0x7bdf0bd10000000000000000000000007a008b5af8f1530deb33bc3b5d90afe73b065478",
+                  "output": "0x00000000000000000000000007715d5aa3f7e5281cdfb1e9bbc840168de922d3",
+                  "type": "STATICCALL"
+                },
+                {
+                  "from": "0xaddb4ece533bbcc36d2cdd4e7ed1673d2f60300f",
+                  "gas": "0xe1521",
+                  "gasUsed": "0x252",
+                  "to": "0x615cdc88e73fe9214cf79346e3341cdd3d736e90",
+                  "input": "0x7bdf0bd10000000000000000000000007a008b5af8f1530deb33bc3b5d90afe73b065478",
+                  "output": "0x00000000000000000000000007715d5aa3f7e5281cdfb1e9bbc840168de922d3",
+                  "type": "STATICCALL"
+                }
+              ],
+              "value": "0x0",
+              "type": "CALL"
+            },
+            {
+              "from": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+              "gas": "0xdc6b1",
+              "gasUsed": "0x4d15",
+              "to": "0x615cdc88e73fe9214cf79346e3341cdd3d736e90",
+              "input": "0x9266914100000000000000000000000007715d5aa3f7e5281cdfb1e9bbc840168de922d300000000000000000000000030a3ce7a9c7cf20d51d8316eebef1fd9851f5f7d0000000000000000000000000000000000000000000000000000000000000064",
+              "value": "0x0",
+              "type": "CALL"
+            },
+            {
+              "from": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+              "gas": "0xd7958",
+              "gasUsed": "0x167c",
+              "to": "0x75dd829210fb8b51b6291f711ddb13fab88bfe45",
+              "input": "0x43316407000000000000000000000000076af8924a5d01af2b4a8c6106d2a22b401a86640000000000000000000000000000000000000000000000000000000000000064",
+              "output": "0xd704fb4c",
+              "error": "execution reverted",
+              "calls": [
+                {
+                  "from": "0x75dd829210fb8b51b6291f711ddb13fab88bfe45",
+                  "gas": "0xd3899",
+                  "gasUsed": "0xa22",
+                  "to": "0x615cdc88e73fe9214cf79346e3341cdd3d736e90",
+                  "input": "0x7bdf0bd1000000000000000000000000076af8924a5d01af2b4a8c6106d2a22b401a8664",
+                  "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "type": "STATICCALL"
+                }
+              ],
+              "value": "0x0",
+              "type": "CALL"
+            }
+          ],
+          "value": "0x0",
+          "type": "CALL"
+        },
+        "gas_used": 108746,
+        "gas_fee_wei": 108746014463218,
+        "submission_path": "direct local fixture; not a FastAPI Job"
+      },
+      {
+        "stage": "middle_leg",
+        "tx_hash": "0xca7640947ced84a4239592886c34376a780c03999d7e5ba9d036d268cb4b7524",
+        "status": 0,
+        "block": 124,
+        "error": "InsufficientWholesale",
+        "selector": "0x8e74779f",
+        "before": {
+          "a_supply": 13120,
+          "a_bankA": 0,
+          "a_bankB": 0,
+          "a_bankH": 0,
+          "a_bankC": 0,
+          "a_bankD": 0,
+          "a_district": 0,
+          "a_vendor": 0,
+          "a_operator": 0,
+          "a_vault": 13120,
+          "issuer_a_supply": 600000,
+          "issuer_a_bankA": 0,
+          "issuer_a_bankB": 0,
+          "issuer_a_bankH": 0,
+          "issuer_a_bankC": 0,
+          "issuer_a_bankD": 0,
+          "issuer_a_district": 600000,
+          "issuer_a_vendor": 0,
+          "issuer_a_operator": 0,
+          "issuer_a_vault": 0,
+          "b_supply": 80000,
+          "b_bankA": 0,
+          "b_bankB": 0,
+          "b_bankH": 0,
+          "b_bankC": 0,
+          "b_bankD": 0,
+          "b_district": 0,
+          "b_vendor": 80000,
+          "b_operator": 0,
+          "b_vault": 0,
+          "c_supply": 0,
+          "c_bankA": 0,
+          "c_bankB": 0,
+          "c_bankH": 0,
+          "c_bankC": 0,
+          "c_bankD": 0,
+          "c_district": 0,
+          "c_vendor": 0,
+          "c_operator": 0,
+          "c_vault": 0,
+          "d_supply": 0,
+          "d_bankA": 0,
+          "d_bankB": 0,
+          "d_bankH": 0,
+          "d_bankC": 0,
+          "d_bankD": 0,
+          "d_district": 0,
+          "d_vendor": 0,
+          "d_operator": 0,
+          "d_vault": 0,
+          "wholesale_supply": 1000000,
+          "wholesale_bankA": 500000,
+          "wholesale_bankB": 80000,
+          "wholesale_bankH": 420000,
+          "wholesale_bankC": 0,
+          "wholesale_bankD": 0,
+          "wholesale_district": 0,
+          "wholesale_vendor": 0,
+          "wholesale_operator": 0,
+          "wholesale_vault": 0,
+          "a_cumulativeConverted": 93120,
+          "a_cumulativeRedeemed": 0,
+          "a_cumulativeSent": 80000,
+          "a_cumulativeReceived": 0,
+          "a_district_deposit": 0,
+          "issuer_a_cumulativeConverted": 600000,
+          "issuer_a_cumulativeRedeemed": 0,
+          "issuer_a_cumulativeSent": 0,
+          "issuer_a_cumulativeReceived": 0,
+          "issuer_a_district_deposit": 0,
+          "b_cumulativeConverted": 0,
+          "b_cumulativeRedeemed": 0,
+          "b_cumulativeSent": 0,
+          "b_cumulativeReceived": 80000,
+          "b_district_deposit": 0,
+          "voucher_0": 0,
+          "budget_0": 0,
+          "voucher_1": 0,
+          "budget_1": 0
+        },
+        "after": {
+          "a_supply": 13120,
+          "a_bankA": 0,
+          "a_bankB": 0,
+          "a_bankH": 0,
+          "a_bankC": 0,
+          "a_bankD": 0,
+          "a_district": 0,
+          "a_vendor": 0,
+          "a_operator": 0,
+          "a_vault": 13120,
+          "issuer_a_supply": 600000,
+          "issuer_a_bankA": 0,
+          "issuer_a_bankB": 0,
+          "issuer_a_bankH": 0,
+          "issuer_a_bankC": 0,
+          "issuer_a_bankD": 0,
+          "issuer_a_district": 600000,
+          "issuer_a_vendor": 0,
+          "issuer_a_operator": 0,
+          "issuer_a_vault": 0,
+          "b_supply": 80000,
+          "b_bankA": 0,
+          "b_bankB": 0,
+          "b_bankH": 0,
+          "b_bankC": 0,
+          "b_bankD": 0,
+          "b_district": 0,
+          "b_vendor": 80000,
+          "b_operator": 0,
+          "b_vault": 0,
+          "c_supply": 0,
+          "c_bankA": 0,
+          "c_bankB": 0,
+          "c_bankH": 0,
+          "c_bankC": 0,
+          "c_bankD": 0,
+          "c_district": 0,
+          "c_vendor": 0,
+          "c_operator": 0,
+          "c_vault": 0,
+          "d_supply": 0,
+          "d_bankA": 0,
+          "d_bankB": 0,
+          "d_bankH": 0,
+          "d_bankC": 0,
+          "d_bankD": 0,
+          "d_district": 0,
+          "d_vendor": 0,
+          "d_operator": 0,
+          "d_vault": 0,
+          "wholesale_supply": 1000000,
+          "wholesale_bankA": 500000,
+          "wholesale_bankB": 80000,
+          "wholesale_bankH": 420000,
+          "wholesale_bankC": 0,
+          "wholesale_bankD": 0,
+          "wholesale_district": 0,
+          "wholesale_vendor": 0,
+          "wholesale_operator": 0,
+          "wholesale_vault": 0,
+          "a_cumulativeConverted": 93120,
+          "a_cumulativeRedeemed": 0,
+          "a_cumulativeSent": 80000,
+          "a_cumulativeReceived": 0,
+          "a_district_deposit": 0,
+          "issuer_a_cumulativeConverted": 600000,
+          "issuer_a_cumulativeRedeemed": 0,
+          "issuer_a_cumulativeSent": 0,
+          "issuer_a_cumulativeReceived": 0,
+          "issuer_a_district_deposit": 0,
+          "b_cumulativeConverted": 0,
+          "b_cumulativeRedeemed": 0,
+          "b_cumulativeSent": 0,
+          "b_cumulativeReceived": 80000,
+          "b_district_deposit": 0,
+          "voucher_0": 0,
+          "budget_0": 0,
+          "voucher_1": 0,
+          "budget_1": 0
+        },
+        "logs": 0,
+        "gateway_revert_name": "InsufficientWholesale",
+        "trace": {
+          "from": "0x7a008b5af8f1530deb33bc3b5d90afe73b065478",
+          "gas": "0xeeb04",
+          "gasUsed": "0x16869",
+          "to": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+          "input": "0x4a0ba49d000000000000000000000000addb4ece533bbcc36d2cdd4e7ed1673d2f60300f00000000000000000000000075dd829210fb8b51b6291f711ddb13fab88bfe45000000000000000000000000195a038e7d6746020573f51b1b024c05e80a97700000000000000000000000000000000000000000000000000000000000086470",
+          "output": "0x8e74779f",
+          "error": "execution reverted",
+          "calls": [
+            {
+              "from": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+              "gas": "0xea2f3",
+              "gasUsed": "0x131",
+              "to": "0xaddb4ece533bbcc36d2cdd4e7ed1673d2f60300f",
+              "input": "0x76cdb03b",
+              "output": "0x00000000000000000000000007715d5aa3f7e5281cdfb1e9bbc840168de922d3",
+              "type": "STATICCALL"
+            },
+            {
+              "from": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+              "gas": "0xe9684",
+              "gasUsed": "0x131",
+              "to": "0x75dd829210fb8b51b6291f711ddb13fab88bfe45",
+              "input": "0x76cdb03b",
+              "output": "0x00000000000000000000000030a3ce7a9c7cf20d51d8316eebef1fd9851f5f7d",
+              "type": "STATICCALL"
+            },
+            {
+              "from": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+              "gas": "0xe818f",
+              "gasUsed": "0xbc58",
+              "to": "0xaddb4ece533bbcc36d2cdd4e7ed1673d2f60300f",
+              "input": "0xd4b638780000000000000000000000007a008b5af8f1530deb33bc3b5d90afe73b0654780000000000000000000000000000000000000000000000000000000000086470",
+              "calls": [
+                {
+                  "from": "0xaddb4ece533bbcc36d2cdd4e7ed1673d2f60300f",
+                  "gas": "0xe32fe",
+                  "gasUsed": "0xa22",
+                  "to": "0x615cdc88e73fe9214cf79346e3341cdd3d736e90",
+                  "input": "0x7bdf0bd10000000000000000000000007a008b5af8f1530deb33bc3b5d90afe73b065478",
+                  "output": "0x00000000000000000000000007715d5aa3f7e5281cdfb1e9bbc840168de922d3",
+                  "type": "STATICCALL"
+                },
+                {
+                  "from": "0xaddb4ece533bbcc36d2cdd4e7ed1673d2f60300f",
+                  "gas": "0xe1509",
+                  "gasUsed": "0x252",
+                  "to": "0x615cdc88e73fe9214cf79346e3341cdd3d736e90",
+                  "input": "0x7bdf0bd10000000000000000000000007a008b5af8f1530deb33bc3b5d90afe73b065478",
+                  "output": "0x00000000000000000000000007715d5aa3f7e5281cdfb1e9bbc840168de922d3",
+                  "type": "STATICCALL"
+                }
+              ],
+              "value": "0x0",
+              "type": "CALL"
+            },
+            {
+              "from": "0x6d65dd9c2f8185e014964c77defad6e8524d7dbb",
+              "gas": "0xdc699",
+              "gasUsed": "0x2496",
+              "to": "0x615cdc88e73fe9214cf79346e3341cdd3d736e90",
+              "input": "0x9266914100000000000000000000000007715d5aa3f7e5281cdfb1e9bbc840168de922d300000000000000000000000030a3ce7a9c7cf20d51d8316eebef1fd9851f5f7d0000000000000000000000000000000000000000000000000000000000086470",
+              "output": "0x8e74779f",
+              "error": "execution reverted",
+              "value": "0x0",
+              "type": "CALL"
+            }
+          ],
+          "value": "0x0",
+          "type": "CALL"
+        },
+        "gas_used": 92265,
+        "gas_fee_wei": 92265010795005,
+        "submission_path": "direct local fixture; not a FastAPI Job"
+      }
+    ],
+    "unique_confirmed_jobs": 11,
+    "unique_precheck_failed_jobs": 4,
+    "schema_removed": true
+  },
+  "deployment_receipts": [
+    {
+      "tx_hash": "0x0cfea79696bb4b109b954237c546fb7c1ab69cb7b0850e2f63465f9db7fef9da",
+      "status": 1,
+      "block": 62
+    },
+    {
+      "tx_hash": "0x8b544afe732c9a61ddf4248922e786a2f4af3cd88345641d60040c5108d8490f",
+      "status": 1,
+      "block": 63
+    },
+    {
+      "tx_hash": "0xfa1564a66357fe9a391f3a302350588314bdf902bc7fc03b4d4898a2694d3f16",
+      "status": 1,
+      "block": 64
+    },
+    {
+      "tx_hash": "0xe9b5a37992e8cb8caa15aca5c3c03955cdd84007ec44024328f1ccdd0e49f26a",
+      "status": 1,
+      "block": 65
+    },
+    {
+      "tx_hash": "0x5d8be2cc6a177745bb451221fe31ffeb95cf580006b198a98ba440503e600c39",
+      "status": 1,
+      "block": 66
+    },
+    {
+      "tx_hash": "0x9dab3e6429d6700d637af06a903ce96b4210621eac23756a069f3d4fcd257ea2",
+      "status": 1,
+      "block": 67
+    },
+    {
+      "tx_hash": "0x36de27b8bcae567a315f89ab2f4610c4fa8327979182edf47c353bfbc4e3b8ab",
+      "status": 1,
+      "block": 68
+    },
+    {
+      "tx_hash": "0x086390d1516b02fceca8d8da6ece41b8c5f105acb8b6790d2f7aeb236ed73b54",
+      "status": 1,
+      "block": 69
+    },
+    {
+      "tx_hash": "0xc9d20f5fd37bc13cfcaa017d1d3e98ebcdf5deef2594d6984d38f659e6a9c291",
+      "status": 1,
+      "block": 70
+    },
+    {
+      "tx_hash": "0x50f9899535c5041d8bdc0b788f051666cceb8c9ec021c4aecf73087cadb71e28",
+      "status": 1,
+      "block": 71
+    },
+    {
+      "tx_hash": "0x9618e1e3a36982b031b16d1496cd9e8ab7ce9e0f5cf8e7a8e0cda6e3dcd1cbf1",
+      "status": 1,
+      "block": 72
+    },
+    {
+      "tx_hash": "0xbaa2bf177a5f1e3fe8c469715b1d69657e5a681904f7d894f454309307f8034a",
+      "status": 1,
+      "block": 73
+    },
+    {
+      "tx_hash": "0x59c028a25aa91663b3b8d12a668d3035f90b371494404d6edd62b6d5a4db53da",
+      "status": 1,
+      "block": 74
+    },
+    {
+      "tx_hash": "0xa8e68b4a49deafdbca038f49fb0bfc4c66c60e7e22eb91b2f9e376db6593cdc0",
+      "status": 1,
+      "block": 75
+    },
+    {
+      "tx_hash": "0x420e9144c70af5102b2cc1f8d9bd386556d2b67ff8522a140dfb969299fdb145",
+      "status": 1,
+      "block": 76
+    },
+    {
+      "tx_hash": "0x8f54381d02a809a6a02b608ed123806116478dd18f52107140c5f1a412095a1d",
+      "status": 1,
+      "block": 77
+    },
+    {
+      "tx_hash": "0xf718963fba81b4019a54e4a893ae033ff0a331556bf237f3b03af594fa5f457f",
+      "status": 1,
+      "block": 78
+    },
+    {
+      "tx_hash": "0x3f65151cbab70b001f3416385784a1717df850480144c0fac40c67ed93ded192",
+      "status": 1,
+      "block": 79
+    },
+    {
+      "tx_hash": "0xcc98477461f4ee5f269fb983b9ab0bf374ec4edabdbcee8992ef880949a2ad63",
+      "status": 1,
+      "block": 80
+    },
+    {
+      "tx_hash": "0x7feef3ac05d35ae74cbded69c71ea2bece3f0c53ddf1c6e680357fe258327289",
+      "status": 1,
+      "block": 81
+    },
+    {
+      "tx_hash": "0xaeeaada308556f9b7afd47aae8786f88b96d60af7cd4d37c2d2142fa5bc47373",
+      "status": 1,
+      "block": 82
+    },
+    {
+      "tx_hash": "0xb5cda2618b3e0e8bb7ffae46402e1a359d21af8becbac3136b5a4e823238b39d",
+      "status": 1,
+      "block": 83
+    },
+    {
+      "tx_hash": "0x79407dab5bb110d669a25a5f29cedc0af28c024c9dcc1e63272792a975449c7d",
+      "status": 1,
+      "block": 84
+    },
+    {
+      "tx_hash": "0x94b8bdbe1d2aa3272acd85fb586997a179067107228c0f9573acffff726c9396",
+      "status": 1,
+      "block": 85
+    },
+    {
+      "tx_hash": "0x5f477fb07c75fd29650f208377d608a2ea01a01ace5a353b03eae3a027b2ae6d",
+      "status": 1,
+      "block": 86
+    },
+    {
+      "tx_hash": "0xa9dfbe01cccef6b21daa09e07ab36064ea9787105da29fe492e85961a5f32158",
+      "status": 1,
+      "block": 87
+    },
+    {
+      "tx_hash": "0x2500962f9338710815b23689f414f1db6c6f35fbf01c689243604924c1d879b7",
+      "status": 1,
+      "block": 88
+    },
+    {
+      "tx_hash": "0x8d9d79e447be380f8a43f1c1667010aa0254e8a3455ed5def013ea5961576fa6",
+      "status": 1,
+      "block": 89
+    },
+    {
+      "tx_hash": "0xea6496d0497502f23ca4c8ac1a8b4e6a7c38d5be81a8b07c23c589ecbee47569",
+      "status": 1,
+      "block": 90
+    },
+    {
+      "tx_hash": "0x7930f2bae20adf1665988863b1eebc4b072c3d486515e65cdaacca8f67f97b0a",
+      "status": 1,
+      "block": 91
+    },
+    {
+      "tx_hash": "0xecdcb985eaf657fccf5b81230cf704adc4e7e5d44012836a5fe84429a08c17f3",
+      "status": 1,
+      "block": 92
+    },
+    {
+      "tx_hash": "0x322e83a2d4c32fe10fd6ef5f690c6295c4edffea532574c138fd9fa97e0dcc94",
+      "status": 1,
+      "block": 93
+    },
+    {
+      "tx_hash": "0x2e9e10d24252009d8090adbdbf4fa51c1b65281c9c4e0d2953644c2f466987b5",
+      "status": 1,
+      "block": 94
+    },
+    {
+      "tx_hash": "0x9e7705016005875b5fba22ceb496092459b16d5e80114c8f3d836487122947df",
+      "status": 1,
+      "block": 95
+    },
+    {
+      "tx_hash": "0xbb9f49a22a3870d02d35ab1ba7ed8994022e30fc0e84bc9e1d104a9871804e2f",
+      "status": 1,
+      "block": 96
+    },
+    {
+      "tx_hash": "0x9d68674a6ae1e605e087801f7ee3dfb873eb9ab98b9855ff6baaee4f5c29fbb3",
+      "status": 1,
+      "block": 97
+    },
+    {
+      "tx_hash": "0xa439cb835ffc51442bf7de1982393e1e659fd55254ed2471443b5928c24fa508",
+      "status": 1,
+      "block": 98
+    },
+    {
+      "tx_hash": "0x1feee9aa0206545e17518a2c194e3a7165ac6fc956d8ba9ea53347c7a211fde6",
+      "status": 1,
+      "block": 99
+    },
+    {
+      "tx_hash": "0xa9b24a08734fd7126cb23641df07975c8b1939dfeabe55d3fc2a3f51719417e1",
+      "status": 1,
+      "block": 100
+    },
+    {
+      "tx_hash": "0x74fb08a917ada98e9c8907c72eaea2c03d9e37df61722fa0c68b9b76e7f13ed4",
+      "status": 1,
+      "block": 101
+    },
+    {
+      "tx_hash": "0xda55d34fcea74c48dda4b470cfbe9cfe7341223cd911c50ba258d66ebdc407d7",
+      "status": 1,
+      "block": 102
+    },
+    {
+      "tx_hash": "0x4eb5d0c5ca8e9fdfa712f9535428c1940864dfc04fca37425df93915a1be8927",
+      "status": 1,
+      "block": 103
+    },
+    {
+      "tx_hash": "0xbe0243e1d87244896375a42347e925a44859fcdc4c0a42fd25d6569ce4c7abfc",
+      "status": 1,
+      "block": 104
+    },
+    {
+      "tx_hash": "0x33d47dc8269f8c6d4351654282571e6f2a2cd73ac947f4b0b4a320a7bf238e4c",
+      "status": 1,
+      "block": 105
+    },
+    {
+      "tx_hash": "0xc9deb2379607fc797a1428cdfac0bc4d118a3a27882ceb85abcee8a6122ffbe1",
+      "status": 1,
+      "block": 106
+    },
+    {
+      "tx_hash": "0xea8b2673be1164ab504bbe9b9e398161294a4c376837afb525ad763eba9a22f6",
+      "status": 1,
+      "block": 107
+    },
+    {
+      "tx_hash": "0xd5b4fada80498fefa1792000e242d267a233724a13ff17e4f378a0549e3aeef7",
+      "status": 1,
+      "block": 108
+    },
+    {
+      "tx_hash": "0x309d682fa2a40535223f5b0c5642bf7a9389ca270f9b8433137878b81df1f5bd",
+      "status": 1,
+      "block": 109
+    }
+  ],
+  "input_sha256": {
+    "app\\actions.py": "659125a184864c02fa9780f6946e63c5a1c56c48d58c5acbfca2efc2d64c7c52",
+    "app\\auth.py": "4d9c97adfd91cfef38be71f6a2348b2f8c3adbc692c0aae2a7e0cc01b7019775",
+    "app\\business.py": "1f2258d28b547606f244540ee47ae5a22f1cb0796219aca05e3230b04cbc8250",
+    "app\\chain.py": "a1379a50faade761ed1ef682776e91a5e0d17339c08606982923d3aebb02f375",
+    "app\\config.py": "554fa3693fb9c02b4748046004dc28a9c6fd56bf2834bf6f28b5408e9fc4d8b9",
+    "app\\contract_registry.py": "1930c7209aeb72166ef635b916e1201778ab5c96cb1734a8b74921e052973493",
+    "app\\database.py": "d2da7f600afc261c5ae12c060db4e571bcf1b8a6126defa280cb53a5966af64e",
+    "app\\ledger.py": "755ff6e56f8b6b4eb17cf913c4cdcf483a25ebb082155c3e8f7b2a30662c21dd",
+    "app\\main.py": "5227f953e9c0744d8397349ea2a76826e0544d04d62d631fd0b7109dc2d2b6f4",
+    "app\\models.py": "ecf3ef0f6aed06249ee7cfee19494db45521dbad58c71e9abef55c8b1c07256e",
+    "app\\read_api.py": "207e8725bd0a8c0cc1aeda46cd186a20c7860b7b47e7edeb7b9b70a0e0dc6e9f",
+    "app\\schemas.py": "83a08c615b921b9232f4513f7e2a38fb3d6b4347359acf1881cd5fb468d6187a",
+    "app\\settlements.py": "92383bd4f8c19ae96c5c2c2dff01c63a8fac155f9822131060be4d6ee889ccca",
+    "app\\settlement_api.py": "45faf460e189dadac48e287727f3118e0411c9be479615591ae69b28c5f34232",
+    "app\\support.py": "68162dea34152bb3b3396c89c736b72ff6c542a58b4f2ece7af06d014f5decd2",
+    "app\\transactions.py": "6c94a9ed7f38955c219bce5facfbebffa792de65cd68a1de2b9a57ea36d30c47",
+    "app\\__init__.py": "568d3ea3feb1cac550ccb348614360243a6328ebf2a731426703dcde24cdb379",
+    "tools\\verify_contract_evm.py": "9ba48295b426c79cf09338e77ec219ecb0cb26ce19db73761bf13d99e8da32dc",
+    "tests\\test_multibank.py": "8bc08c9b0a5a0cf5726f4bd42915533efd63931deb4a9b22f4db8e204a7c7cb6",
+    "tests\\integration\\test_postgres.py": "c24a301b42acbc1c093d66bba9103979bbbb126faece28bc0a8d312825064f9a"
+  },
+  "contract_inputs_unchanged": true,
+  "remaining_temporary_schemas": [],
+  "giwa": {
+    "read": "not run",
+    "write": "not run"
+  },
+  "operational_database": "not accessed",
+  "remaining": [
+    "Full FastAPI voucher/A->C/D/expiry EVM",
+    "Same-bank EVM",
+    "Actual post-precheck failure Job EVM; direct pay rollback is separate",
+    "GIWA and operating migration are separate"
+  ],
+  "cleanup": {
+    "owned_local_services_stopped": true,
+    "ports_closed": {
+      "18545": true,
+      "55439": true
+    },
+    "test_data_files_preserved": true
+  }
+}

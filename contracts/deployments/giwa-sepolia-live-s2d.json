@@ -1,0 +1,147 @@
+{
+  "network": "giwa-sepolia-live-s2",
+  "chainId": 91342,
+  "deploymentBlock": 42202948,
+  "deploymentTransactions": 66,
+  "deploymentGasUsed": 36518092,
+  "writeEnabled": true,
+  "contracts": {
+    "DemoClock": "0xf9b0e9100e0b039c09ba5b19c7c3ca723cd01fe7",
+    "MockWholesaleCBDC": "0x1f2878c080d099ebfb56fdb21250034283357919",
+    "InterbankSettlement": "0xd298e9407d74fa2c57c0d8443ea0ecd17057c23b",
+    "GrantIssuer": "0xbd5c9a211f8e37ee7dcbef3e0dbcba26ea73b30e",
+    "MockDepositToken (은행 A)": "0xe772adf0ff129ec70c19eab855ce7b092fcc41cb",
+    "MockDepositToken (은행 B)": "0xfc62f1a05daa8ca1446f8e573afd688b14b3138f",
+    "MockDepositToken (은행 C)": "0x45b9eacfb3ada35628bd7b24a789f20364e71701",
+    "MockDepositToken (은행 D)": "0x478073d2a2043289819101e1caf077d0e8f5e8f6",
+    "MockDepositToken (은행 E)": "0x40c6aa3382a67ba0eb76896eb33741e647baebbd",
+    "MockDepositToken (은행 F)": "0xd2e6bbc94543b0fe0f726abb39f1a8d75eb87284",
+    "MockDepositToken (은행 G)": "0x7ea18b78b5585942f771c1a2414fa40e393ae921",
+    "MockDepositToken (은행 H)": "0x79a6f79dc1e85199d312ea53ccb94a6c2b9eddab",
+    "SettlementVault (건물 1)": "0xb2489fc75059e9705e3dfc4e433a72d436597869",
+    "BuildingGovernance (건물 1)": "0x5e50934156452cdf9373d3c27bd21e4588754a81",
+    "SettlementVault": "0x7384ad553b1da2e26716e6cd9916c0b2af652766",
+    "BuildingGovernance": "0x6e6b3bb17744e6b1022059f48abd4c02bddbbee6",
+    "SettlementVault (건물 3)": "0xb0231b98ee1219c59bfa3142bdc6d9088035c232",
+    "BuildingGovernance (건물 3)": "0x16ac829a4747643109b58aa13d1a6d65a6822e77"
+  },
+  "roles": {
+    "deployer": "0x0BBFc48763536CdF5013260Bb4Ed5c618c2E7810",
+    "centralBank": "0x81D5605BF32F5827F6575a54B9A16E19A2d8ED55",
+    "district": "0x8c3d12A08B4C9128cd730d01a13E097eF6018b84",
+    "platform": "0x730CC5192aeDF1884387A95A1CdC03208D03d9a8",
+    "operator": "0x4CaAE23Dd595544f85b0d12d6848b34cb2D01363",
+    "bankA": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+    "bankB": "0xBd6564682a796921268Bd925d40f37b2c67CDa90",
+    "bankC": "0x6ecF9e653112c06db57555BB146C0D83D17ff245",
+    "bankD": "0x2c8Dc7645881C0e7a8Ad2f0989dfe4d6439BaEbC",
+    "bankE": "0x36DCC65F9DbD143B0858d8935f3DAAB8E63FDBbA",
+    "bankF": "0x782ba27A6aEEFd22811BD55b1EF872381B0Bc962",
+    "bankG": "0xc98A4ca98FBfCC482E2d8bbbffC118f8f1043cf0",
+    "bankH": "0xDa4D2D536acAAAa5dE59664FCa10C356C0De8650",
+    "vendor": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+    "paintingVendor": "0xfF043ffd586B79BF93dC1cd54641b022e4654747",
+    "lightingVendor": "0x666D9686dee0574c8DB691Cb1d514b82c314aA2e",
+    "building1Representative": "0x4e424C50B2975D025eD6C3c55Ba13f79B67482Db",
+    "building1Owner1": "0x6EC3268f65242Ddb1F7a52dd2EAcA85f743D81Aa",
+    "building1Owner2": "0xd6F0Bb919C34a6924684Cec15797196E811220FE",
+    "representative": "0x7d0AaFa318746Bf29F5D7344B98CFEda3B2cFD0c",
+    "owner1": "0x27Fe8448518D17A2a264564f90CE9D86AFF770b8",
+    "owner2": "0x6f4C374f5b7B8633C237Ed019AcC84230a32B211",
+    "owner3": "0xccA5699e00246370a369326e4090f0c6aebF8a16",
+    "owner4": "0xa2684ac9200D4b6418603B87995e603171A193f6",
+    "owner5": "0x8C66c07670fabaFEC69D94b2B7Aa090c757dab91",
+    "owner6": "0x434eFc180c0c7ee94c7372BeDd0e3Ee6fa8aD443",
+    "owner7": "0xFe94cFAc022B63055a435Af3919c30f974D72E81",
+    "owner8": "0xCa110F95b0E6e9815f58b421Eee349d279E80bB6",
+    "building3Representative": "0xDec67F1BC71Ba71106c912c48d21AA46d76E3C62",
+    "building3Owner1": "0x501D4F6F8bed06c2a6d787824eFE0D96CF1F19A4",
+    "building3Owner2": "0x2c4f78f254601F9D5c118C02Ee59Bff75b1E210f",
+    "building1": "0xb2489fc75059e9705e3dfc4e433a72d436597869",
+    "building2": "0x7384ad553b1da2e26716e6cd9916c0b2af652766",
+    "building3": "0xb0231b98ee1219c59bfa3142bdc6d9088035c232"
+  },
+  "banks": {
+    "bankA": {
+      "letter": "A",
+      "name": "A은행",
+      "role": "미추홀구 구금고",
+      "token": "0xe772adf0ff129ec70c19eab855ce7b092fcc41cb"
+    },
+    "bankB": {
+      "letter": "B",
+      "name": "B은행",
+      "role": "플랫폼 정산은행",
+      "token": "0xfc62f1a05daa8ca1446f8e573afd688b14b3138f"
+    },
+    "bankC": {
+      "letter": "C",
+      "name": "C은행",
+      "role": "건물 1 관리단",
+      "token": "0x45b9eacfb3ada35628bd7b24a789f20364e71701"
+    },
+    "bankD": {
+      "letter": "D",
+      "name": "D은행",
+      "role": "건물 2 관리단",
+      "token": "0x478073d2a2043289819101e1caf077d0e8f5e8f6"
+    },
+    "bankE": {
+      "letter": "E",
+      "name": "E은행",
+      "role": "건물 3 관리단",
+      "token": "0x40c6aa3382a67ba0eb76896eb33741e647baebbd"
+    },
+    "bankF": {
+      "letter": "F",
+      "name": "F은행",
+      "role": "청소업체",
+      "token": "0xd2e6bbc94543b0fe0f726abb39f1a8d75eb87284"
+    },
+    "bankG": {
+      "letter": "G",
+      "name": "G은행",
+      "role": "수선·도색업체",
+      "token": "0x7ea18b78b5585942f771c1a2414fa40e393ae921"
+    },
+    "bankH": {
+      "letter": "H",
+      "name": "H은행",
+      "role": "조명업체",
+      "token": "0x79a6f79dc1e85199d312ea53ccb94a6c2b9eddab"
+    }
+  },
+  "buildings": {
+    "building-1": {
+      "name": "건물 1",
+      "type": "아파트",
+      "bank": "bankC",
+      "wallet": "0xb2489fc75059e9705e3dfc4e433a72d436597869",
+      "governance": "0x5e50934156452cdf9373d3c27bd21e4588754a81"
+    },
+    "building-2": {
+      "name": "건물 2",
+      "type": "빌라",
+      "bank": "bankD",
+      "wallet": "0x7384ad553b1da2e26716e6cd9916c0b2af652766",
+      "governance": "0x6e6b3bb17744e6b1022059f48abd4c02bddbbee6"
+    },
+    "building-3": {
+      "name": "건물 3",
+      "type": "주택",
+      "bank": "bankE",
+      "wallet": "0xb0231b98ee1219c59bfa3142bdc6d9088035c232",
+      "governance": "0x16ac829a4747643109b58aa13d1a6d65a6822e77"
+    }
+  },
+  "vendorBanks": {
+    "vendor": "bankF",
+    "paintingVendor": "bankG",
+    "lightingVendor": "bankH"
+  },
+  "defaultBuilding": "building-2",
+  "districtBank": "bankA",
+  "platformBank": "bankB",
+  "scenarioPeriod": 202611,
+  "rejectedRecipient": "0x000000000000000000000000000000000000dEaD"
+}

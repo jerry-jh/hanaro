@@ -1,0 +1,18 @@
+.resident-103 .live-state { padding:20px; }
+.resident-period { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; }
+.resident-period select { padding:6px 10px; border:1px solid #ddd; border-radius:8px; background:#fff; color:inherit; font:inherit; }
+.resident-103 .live-state h2 { font-size:16px; }
+.resident-103 .live-state p { margin:8px 0; overflow-wrap:anywhere; }
+.resident-103 .live-state form { display:flex; flex-direction:column; gap:10px; }
+.resident-103 .live-state input { width:100%; border:1px solid #ddd; border-radius:8px; padding:10px; font:inherit; }
+.resident-103 .live-state[role="alert"] > button { padding:9px 13px; background:var(--hana-dark-green); color:white; border-radius:8px; }
+.resident-103 .live-empty { padding:20px; font-size:12px; color:var(--muted); }
+.resident-103 .live-state :is(.agenda-card,.vote-actions,.live-empty) { padding-inline:0; }
+.resident-103 .vote-actions button:disabled { cursor:default; opacity:.5; }
+.resident-103 .public-ledger-pages { display:flex; justify-content:flex-end; gap:16px; }
+.resident-103 .public-ledger-pages button { min-height:44px; color:var(--hana-dark-green); font-size:12px; }
+.resident-103 .public-ledger-pages button:disabled { opacity:.5; }
+.resident-103 .live-rule { margin-top:12px; }
+.resident-demo-link { color:var(--hana-dark-green); font-weight:650; text-underline-offset:3px; }
+.resident-103 .resident-detail-button { display:flex; align-items:center; gap:6px; margin-top:12px; padding:8px 0; color:var(--hana-dark-green); font-size:12px; font-weight:650; }
+.resident-103 .live-state dd, .resident-103 .live-state .transaction-name { overflow-wrap:anywhere; }

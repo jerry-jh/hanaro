@@ -1,0 +1,1 @@
+"""Hanaro FastAPI backend."""

@@ -1,0 +1,166 @@
+
+> hanaro-resident-v2@0.1.0 test
+> node --test src/lib/hanaro/*.test.mjs
+
+TAP version 13
+# (node:23192) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unknown submission resumes the same job without creating another action
+ok 1 - unknown submission resumes the same job without creating another action
+  ---
+  duration_ms: 74.3392
+  type: 'test'
+  ...
+# Subtest: a lost create response retains the original idempotency key on retry
+ok 2 - a lost create response retains the original idempotency key on retry
+  ---
+  duration_ms: 3.8264
+  type: 'test'
+  ...
+# Subtest: a saved but undispatched job is dispatched, never recreated
+ok 3 - a saved but undispatched job is dispatched, never recreated
+  ---
+  duration_ms: 2.173
+  type: 'test'
+  ...
+# Subtest: only a confirmed successful receipt is successful
+ok 4 - only a confirmed successful receipt is successful
+  ---
+  duration_ms: 0.2892
+  type: 'test'
+  ...
+# (node:8768) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: read-only loopback fallback never exposes its token in a response
+ok 5 - read-only loopback fallback never exposes its token in a response
+  ---
+  duration_ms: 69.545
+  type: 'test'
+  ...
+# Subtest: local token cannot authenticate a public origin or remote backend
+ok 6 - local token cannot authenticate a public origin or remote backend
+  ---
+  duration_ms: 1.3916
+  type: 'test'
+  ...
+# Subtest: other buildings, signing actions and traversal are not proxy capabilities
+ok 7 - other buildings, signing actions and traversal are not proxy capabilities
+  ---
+  duration_ms: 4.3881
+  type: 'test'
+  ...
+# Subtest: vote request preserves idempotency key, integer ID and boolean choice
+ok 8 - vote request preserves idempotency key, integer ID and boolean choice
+  ---
+  duration_ms: 2.9089
+  type: 'test'
+  ...
+# Subtest: CSRF, extra payload fields and cookie attribute injection are rejected
+ok 9 - CSRF, extra payload fields and cookie attribute injection are rejected
+  ---
+  duration_ms: 2.5055
+  type: 'test'
+  ...
+# Subtest: backend errors remain errors; no fabricated successful fixture
+ok 10 - backend errors remain errors; no fabricated successful fixture
+  ---
+  duration_ms: 1.3167
+  type: 'test'
+  ...
+# (node:29372) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: balances remain separate; a DB settlement does not mint a balance
+ok 11 - balances remain separate; a DB settlement does not mint a balance
+  ---
+  duration_ms: 2.9603
+  type: 'test'
+  ...
+# Subtest: a verified mixed voucher payment is counted once, not once per fund
+ok 12 - a verified mixed voucher payment is counted once, not once per fund
+  ---
+  duration_ms: 0.7005
+  type: 'test'
+  ...
+# Subtest: pending/reverted/missing proof never becomes a completed monetary effect
+ok 13 - pending/reverted/missing proof never becomes a completed monetary effect
+  ---
+  duration_ms: 0.3386
+  type: 'test'
+  ...
+# Subtest: benefits exclude other months, grant receipts, and pending payments
+ok 14 - benefits exclude other months, grant receipts, and pending payments
+  ---
+  duration_ms: 0.5804
+  type: 'test'
+  ...
+# Subtest: wrong scope, network, absent funds and unsafe integer amounts fail explicitly
+ok 15 - wrong scope, network, absent funds and unsafe integer amounts fail explicitly
+  ---
+  duration_ms: 0.8193
+  type: 'test'
+  ...
+# Subtest: representative agreement preserves a tally with no individual on-chain votes
+ok 16 - representative agreement preserves a tally with no individual on-chain votes
+  ---
+  duration_ms: 0.6991
+  type: 'test'
+  ...
+# (node:6588) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: deployed public fixture: zero stays zero, source and bounded window survive
+ok 17 - deployed public fixture: zero stays zero, source and bounded window survive
+  ---
+  duration_ms: 4.2721
+  type: 'test'
+  ...
+# Subtest: unsafe integers, missing funds, wrong audience/network/scope are errors
+ok 18 - unsafe integers, missing funds, wrong audience/network/scope are errors
+  ---
+  duration_ms: 4.4425
+  type: 'test'
+  ...
+# Subtest: public projection drops wallet, evidence, audit, raw events and unsettled amounts
+ok 19 - public projection drops wallet, evidence, audit, raw events and unsettled amounts
+  ---
+  duration_ms: 1.1886
+  type: 'test'
+  ...
+# Subtest: anonymous snapshot calls only view=public and leaves governance unavailable
+ok 20 - anonymous snapshot calls only view=public and leaves governance unavailable
+  ---
+  duration_ms: 36.3228
+  type: 'test'
+  ...
+# Subtest: 401/403/503 and malformed success never become mock or zero balances
+ok 21 - 401/403/503 and malformed success never become mock or zero balances
+  ---
+  duration_ms: 3.8643
+  type: 'test'
+  ...
+# Subtest: remote proxy allows anonymous public reads without forwarding cookies or bearer
+ok 22 - remote proxy allows anonymous public reads without forwarding cookies or bearer
+  ---
+  duration_ms: 7.2907
+  type: 'test'
+  ...
+# Subtest: remote POST, dispatch and mutating Job GET are stopped before upstream
+ok 23 - remote POST, dispatch and mutating Job GET are stopped before upstream
+  ---
+  duration_ms: 2.5932
+  type: 'test'
+  ...
+# Subtest: five bank expected scenario balances and split purposes reconcile locally
+ok 24 - five bank expected scenario balances and split purposes reconcile locally
+  ---
+  duration_ms: 0.6076
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 619.8029

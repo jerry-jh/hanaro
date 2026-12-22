@@ -1,0 +1,163 @@
+{
+  "building_id": "building-1",
+  "chain_id": 91342,
+  "block_number": 41986112,
+  "balances": [
+    {
+      "fund": "parking_revenue",
+      "amount": 13120,
+      "unit": "KRW",
+      "custody": "MockDepositTokenH / SettlementVault",
+      "source": "chain"
+    },
+    {
+      "fund": "operating_voucher",
+      "amount": 0,
+      "unit": "KRW",
+      "custody": "GrantIssuer / program 0",
+      "source": "chain"
+    },
+    {
+      "fund": "incentive_voucher",
+      "amount": 0,
+      "unit": "KRW",
+      "custody": "GrantIssuer / program 1",
+      "source": "chain"
+    }
+  ],
+  "settlements": [],
+  "source": "chain+database",
+  "activity": {
+    "source": "chain+database",
+    "chain_id": 91342,
+    "building_id": "building-1",
+    "block_number": 41986112,
+    "block_hash": "0xbdadadd09dd42164a69f9583d3cb6c9ac52664a0b7db42beecbbe5a13586545e",
+    "confirmations": 2516,
+    "demo_timestamp": 1793404800,
+    "demo_period": 202610,
+    "unit": "KRW",
+    "unsupported": [
+      "bounded_window_not_full_history",
+      "external_failed_transactions_without_logs_or_jobs_not_discoverable"
+    ],
+    "audience": "public",
+    "entries": [
+      {
+        "entry_key": "6a98f5174a49df741bec7740",
+        "action": "execute_payment",
+        "category": "parking_payment",
+        "effect": "payment",
+        "funds": [
+          {
+            "fund": "parking_revenue",
+            "amount": 80000
+          }
+        ],
+        "amount": 80000,
+        "amount_source": "chain_event",
+        "purpose": "cleaning",
+        "program": null,
+        "period": 202610,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0x1a5aed685b28a04435688ddf55cf0ce42cd26fcc40e36b7fe1f86a425849383b",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986112,
+          "confirmations": 2527,
+          "gas_used": 297917
+        },
+        "events": [
+          {
+            "contract": "InterbankSettlement",
+            "event": "InterbankSettled",
+            "log_index": 48,
+            "values": {
+              "amount": 80000
+            }
+          },
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentExecuted",
+            "log_index": 49,
+            "values": {
+              "requestId": 1,
+              "amount": 80000,
+              "period": 202610,
+              "policyId": 1
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986112,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "f4cb5cffc56a9fcf47346e84",
+        "action": "approve_payment",
+        "category": "approve_payment",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0x3c45b3e7d3e2f71c111369ee0d80d0f315bccef427b6e61c9deac3a85a10b796",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986111,
+          "confirmations": 2532,
+          "gas_used": 61056
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "log_index": 11,
+            "values": {
+              "requestId": 1,
+              "approvalCount": 2
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986111,
+        "source": "chain",
+        "unsupported": []
+      }
+    ],
+    "event_window": {
+      "from_block": 41986111,
+      "to_block": 41986112,
+      "full_history": false
+    },
+    "limit": 20,
+    "offset": 0,
+    "has_more": false,
+    "database_scan_limit": 201,
+    "database_window": "latest_records_not_pinned_to_chain_block"
+  }
+}

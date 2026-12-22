@@ -1,0 +1,3235 @@
+{
+  "chain": "local-unforked-anvil",
+  "chainId": 91342,
+  "pcDemo": {
+    "url": "/operator",
+    "settlementId": "LW-e91ae7f867e448d99ed01e0a4fd0",
+    "screenshots": [
+      "pc-1-agreement.png",
+      "pc-2-settlement.png",
+      "pc-3-conversion.png",
+      "pc-refusal.png",
+      "pc-4-request.png",
+      "pc-5-approvals.png",
+      "pc-6-approvals.png",
+      "pc-7-execute.png",
+      "pc-balances.png"
+    ],
+    "balances": {
+      "vault": 13120,
+      "recipient": 80000
+    },
+    "jobs": [
+      {
+        "action": "propose_policy",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x4a59431f04bb4df6e9fbfbc483b6a31d3f27682b9fe89d21d7349b7ce6b630f0",
+        "error_code": null
+      },
+      {
+        "action": "record_agreement",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xc89be82878e650f6b8a2f3291a109c20898cb24e51d96f63818c75d7d0afa587",
+        "error_code": null
+      },
+      {
+        "action": "submit_settlement",
+        "actor_role": "platform",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x548d70bbe7ff69e88ad75c031aff298f3ca2cc47ff4b8da376d528b3c6cabe60",
+        "error_code": null
+      },
+      {
+        "action": "convert_settlement",
+        "actor_role": "bankH",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x8800a133aff21abd4ec5e06acb7513e1e0aa98ad9bba137cfb40dcf37a2038fe",
+        "error_code": null
+      },
+      {
+        "action": "request_payment",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x4040f69880113eeb976c8a7bae8a1f11f607247e883088db8b7e008dac9fa21a",
+        "error_code": null
+      },
+      {
+        "action": "confirm_service",
+        "actor_role": "owner1",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x9d51c35dd642f22fa436d38c12b8b25adb398dc12102f3f127c04b1d1c3670d4",
+        "error_code": null
+      },
+      {
+        "action": "approve_payment",
+        "actor_role": "owner1",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xfd01d24d8dd56f39e468802c269b82afa87375139c7aee09978f470f147ffaf9",
+        "error_code": null
+      },
+      {
+        "action": "approve_payment",
+        "actor_role": "owner2",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x895297ea59def035f0839c40531a73041befa64c15c1f6e14a9d96de258fab23",
+        "error_code": null
+      },
+      {
+        "action": "execute_payment",
+        "actor_role": "bankH",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xc6ff6768537ea3242a796c9999bd6547b76356d091508d89bc3a2744b6fe3ecf",
+        "error_code": null
+      },
+      {
+        "action": "request_payment",
+        "actor_role": "representative",
+        "status": "PRECHECK_FAILED",
+        "receipt_status": null,
+        "tx_hash": null,
+        "error_code": "UNREGISTERED_RECIPIENT"
+      }
+    ]
+  },
+  "mobileDemo": {
+    "url": "/live-demo",
+    "settlementId": "LW-6bad1e70546145388b8631600002",
+    "screenshots": [
+      "mobile-1-agreement.png",
+      "mobile-next-month.png",
+      "mobile-2-settlement.png",
+      "mobile-3-conversion.png",
+      "mobile-4-request.png",
+      "mobile-5-approvals.png",
+      "mobile-6-approvals.png",
+      "mobile-7-execute.png",
+      "mobile-balances.png"
+    ],
+    "balances": {
+      "vault": 26240,
+      "recipient": 160000
+    },
+    "jobs": [
+      {
+        "action": "propose_policy",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x3e0fb6fdb669271d8f7c8d42cc356a789d0481db3bc2bbc1b7dc1e40115f630e",
+        "error_code": null
+      },
+      {
+        "action": "record_agreement",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x3a9375a116ff76a1e83cbcb02d0725262934140e6a05e61f8beba4103fb117cf",
+        "error_code": null
+      },
+      {
+        "action": "advance_clock",
+        "actor_role": "operator",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xedf89a498e0cca9fc4fcf796d3ad3c8138f4cfd2355bb2d726cf7a145ab2c2d9",
+        "error_code": null
+      },
+      {
+        "action": "submit_settlement",
+        "actor_role": "platform",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xe88744fceeb497b89e03838b683f38d1ac70d2515045da59f89276673d2ac515",
+        "error_code": null
+      },
+      {
+        "action": "convert_settlement",
+        "actor_role": "bankH",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xe800ec7f1e50a747020de607dad5d093062634bcbdd92f6771a1018d20c1fba3",
+        "error_code": null
+      },
+      {
+        "action": "request_payment",
+        "actor_role": "representative",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x294a510943c46cd8392cd8ac52e76f5cfbded4075a15ee35101af24ebb4871b1",
+        "error_code": null
+      },
+      {
+        "action": "confirm_service",
+        "actor_role": "owner1",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x6375f6482e27be49988f29e180a6169be17a64e855901ccf6a0efed938ff9d1b",
+        "error_code": null
+      },
+      {
+        "action": "approve_payment",
+        "actor_role": "owner1",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xe28fd54662d4212fe9c9dd80db04625b03c2a465f43abcccfc8c0be715b4513f",
+        "error_code": null
+      },
+      {
+        "action": "approve_payment",
+        "actor_role": "owner2",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0xd27b78ed5e6d3ba9f26733e2230ff0b11c383901b1ea851ec4d70f18855f47dc",
+        "error_code": null
+      },
+      {
+        "action": "execute_payment",
+        "actor_role": "bankH",
+        "status": "CONFIRMED",
+        "receipt_status": 1,
+        "tx_hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+        "error_code": null
+      }
+    ]
+  },
+  "screens": [
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "102",
+      "tab": "홈",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-102-before-return-0.png",
+      "api": [
+        "/v1/buildings/building-1/residents/102"
+      ],
+      "values": {
+        "period": 202611,
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000,
+        "maintenance_fee": 67500,
+        "parking_fee_reduction": 10000,
+        "payable_amount": 57500,
+        "total_share": 25000
+      },
+      "proposals": []
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "102",
+      "tab": "혜택 계산 근거",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-102-calculation.png",
+      "api": [
+        "/v1/buildings/building-1/residents/102"
+      ],
+      "values": {
+        "owner_count": 8,
+        "parking_revenue": 10000,
+        "operating_voucher": 12500,
+        "incentive_voucher": 2500
+      }
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "102",
+      "tab": "공동금고",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-102-before-return-1.png",
+      "api": [
+        "/v1/buildings/building-1/residents/102",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202611,
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "proposals": []
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "102",
+      "tab": "이번 달 지급 상세",
+      "stage": "before-return",
+      "block": 67,
+      "screenshot": "mobile-102-payment.png",
+      "api": [
+        "/v1/buildings/building-1/residents/102"
+      ],
+      "values": {
+        "amount": 80000,
+        "tx_hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+        "payments": 3,
+        "funds": {
+          "parking_revenue": 80000
+        }
+      }
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "102",
+      "tab": "투표",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-102-before-return-2.png",
+      "api": [
+        "/v1/buildings/building-1/residents/102",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202611
+      },
+      "proposals": [
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 2,
+          "yes": 6
+        },
+        {
+          "id": 1,
+          "yes": 6
+        }
+      ]
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "103",
+      "tab": "관리비",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-103-before-return-0.png",
+      "api": [
+        "/v1/buildings/building-1/residents/103"
+      ],
+      "values": {
+        "period": 202611,
+        "maintenance_fee": 62000,
+        "parking_fee_reduction": 10000,
+        "payable_amount": 52000,
+        "total_share": 25000
+      },
+      "proposals": []
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "103",
+      "tab": "혜택 계산 근거",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-103-calculation.png",
+      "api": [
+        "/v1/buildings/building-1/residents/103"
+      ],
+      "values": {
+        "owner_count": 8,
+        "parking_revenue": 10000,
+        "operating_voucher": 12500,
+        "incentive_voucher": 2500
+      }
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "103",
+      "tab": "자금 내역",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-103-before-return-1.png",
+      "api": [
+        "/v1/buildings/building-1/residents/103",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202611,
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "proposals": []
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "103",
+      "tab": "이번 달 지급 상세",
+      "stage": "before-return",
+      "block": 67,
+      "screenshot": "mobile-103-payment.png",
+      "api": [
+        "/v1/buildings/building-1/residents/103"
+      ],
+      "values": {
+        "amount": 80000,
+        "tx_hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+        "payments": 3,
+        "funds": {
+          "parking_revenue": 80000
+        }
+      }
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "103",
+      "tab": "투표",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-103-before-return-2.png",
+      "api": [
+        "/v1/buildings/building-1/residents/103",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202611
+      },
+      "proposals": [
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 2,
+          "yes": 6
+        },
+        {
+          "id": 1,
+          "yes": 6
+        }
+      ]
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "104",
+      "tab": "혜택",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-104-before-return-0.png",
+      "api": [
+        "/v1/buildings/building-1/residents/104"
+      ],
+      "values": {
+        "period": 202611,
+        "maintenance_fee": 64000,
+        "parking_fee_reduction": 10000,
+        "payable_amount": 54000,
+        "total_share": 25000
+      },
+      "proposals": []
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "104",
+      "tab": "혜택 계산 근거",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-104-calculation.png",
+      "api": [
+        "/v1/buildings/building-1/residents/104"
+      ],
+      "values": {
+        "owner_count": 8,
+        "parking_revenue": 10000,
+        "operating_voucher": 12500,
+        "incentive_voucher": 2500
+      }
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "104",
+      "tab": "자금 내역",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-104-before-return-1.png",
+      "api": [
+        "/v1/buildings/building-1/residents/104",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202611,
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "proposals": []
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "104",
+      "tab": "이번 달 지급 상세",
+      "stage": "before-return",
+      "block": 67,
+      "screenshot": "mobile-104-payment.png",
+      "api": [
+        "/v1/buildings/building-1/residents/104"
+      ],
+      "values": {
+        "amount": 80000,
+        "tx_hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+        "payments": 3,
+        "funds": {
+          "parking_revenue": 80000
+        }
+      }
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "104",
+      "tab": "투표",
+      "stage": "before-return",
+      "block": 104,
+      "screenshot": "mobile-104-before-return-2.png",
+      "api": [
+        "/v1/buildings/building-1/residents/104",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202611
+      },
+      "proposals": [
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 2,
+          "yes": 6
+        },
+        {
+          "id": 1,
+          "yes": 6
+        }
+      ]
+    },
+    {
+      "app": "console",
+      "route": "/",
+      "tab": "redirect",
+      "screenshot": "pc-root.png"
+    },
+    {
+      "app": "console",
+      "route": "/district",
+      "tab": "대시보드",
+      "block": 104,
+      "screenshot": "pc-district-dash.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/buildings/building-1/grant-activity?limit=200",
+        "/v1/interbank?limit=200",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "승인 대기\n0건\n운영보전금 0 · 인센티브 0\n개방 면수 미달 0 · 사용 실적 미달 0\n기준 충족 · 지급 예정\n0원\n운영보전금 0 · 인센티브 0\n11월 승인 0원\n미배정 예산 · 운영보전금\n0원\n과태료 연계 인센티브 0원\n월별 실적 심사\n2026년 10월\n2026년 11월\n▾\n처리 대기 0\n기준 충족 0\n기준 미달 0\n처리 완료 2\n전체 0\n법정동\t건물\t사업\t11월 실적\t지급 기준\t판정\t지급액\t\n처리할 건 없음\n총 0건\n기관 역할 모의 승인\n기준 충족 0건 일괄 승인\n사업별 집행 현황\n11월\n2026년 연간\n사업\t신청 건물\t승인\t보류·반려\t발행액\t운영보전금 사용\t반납\n운영보전금\t1곳\t1곳\t보류 0곳\t100,000원\t100,000원\t0원\n과태료 연계 인센티브\n재원: 불법 주정차 과태료 일부(제안)\n\t1곳\t1곳\t반려 0곳\t40,000원\t20,000원\t0원"
+    },
+    {
+      "app": "console",
+      "route": "/district#op",
+      "tab": "운영보전금 심사",
+      "block": 104,
+      "screenshot": "pc-district-op.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/buildings/building-1/grant-activity?limit=200",
+        "/v1/interbank?limit=200",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {
+        "claim": {
+          "program": 0,
+          "period": 202611,
+          "amount": 100000,
+          "status": "Issued"
+        }
+      },
+      "workText": "처리 대기\n0건\n기준 충족 0 · 기준 미달 0\n11월 승인\n100,000원\n운영보전금\n발행 대기 0건\n11월 실적 제출\n1곳\n지급 기준\n한 달 운영 개방 유지 · 개방 면수 × 20,000원\n자세히\n11월 심사\n체인\n2026년 10월\n2026년 11월\n처리 대기 0\n기준 충족 0\n기준 미달 0\n처리 완료 1\n전체 1\n건물\t11월 실적\t이전 실적\t판정\t지급액\t기관 역할 모의 승인\nbuilding-1\n\t개방 면수 5개 · 매일 유지\n\t\n\t기준 충족\t100,000원\n5 × 20,000\n\t\n발행 완료\n0x9e85…7513\n총 1건\n기준 충족 0건 일괄 승인"
+    },
+    {
+      "app": "console",
+      "route": "/district#inc",
+      "tab": "과태료 연계 인센티브 심사",
+      "block": 104,
+      "screenshot": "pc-district-inc.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/buildings/building-1/grant-activity?limit=200",
+        "/v1/interbank?limit=200",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {
+        "claim": {
+          "program": 1,
+          "period": 202611,
+          "amount": 40000,
+          "status": "Issued"
+        }
+      },
+      "workText": "처리 대기\n0건\n기준 충족 0 · 기준 미달 0\n11월 승인\n40,000원\n과태료 연계 인센티브\n발행 대기 0건\n11월 실적 제출\n1곳\n지급 기준\n사용 실적 80% 이상 · 판매 면수 × 10,000원\n자세히\n11월 심사\n체인\n2026년 10월\n2026년 11월\n처리 대기 0\n기준 충족 0\n기준 미달 0\n처리 완료 1\n전체 1\n건물\t11월 실적\t이전 실적\t판정\t지급액\t기관 역할 모의 승인\nbuilding-1\n\t사용 실적 80%\n판매 4개 ÷ 개방 5개\n\t\n\t기준 충족\t40,000원\n판매 4면 × 10,000\n\t\n발행 완료\n0xa264…cf98\n총 1건\n기준 충족 0건 일괄 승인"
+    },
+    {
+      "app": "console",
+      "route": "/district#voucher",
+      "tab": "운영보전금 사용·반납",
+      "block": 104,
+      "screenshot": "pc-district-voucher.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/buildings/building-1/grant-activity?limit=200",
+        "/v1/interbank?limit=200",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {
+        "payments": [
+          {
+            "hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+            "block": 92,
+            "request": 3,
+            "period": 202611,
+            "amount": 100000,
+            "payer": "bankA",
+            "payee": "bankC",
+            "operating": 100000,
+            "incentive": 0
+          },
+          {
+            "hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+            "block": 104,
+            "request": 5,
+            "period": 202611,
+            "amount": 20000,
+            "payer": "bankA",
+            "payee": "bankD",
+            "operating": 0,
+            "incentive": 20000
+          }
+        ]
+      },
+      "workText": "남은 잔액\n0원\n운영보전금 0 · 인센티브 0\n잔액 없음\n사용\n120,000원\n발행 140,000원 · 86%\n반납\n20,000원\n→ 구청 지갑\n사용 조건\n사업별 범위와 기한\n자세히\n20,000원 반납 완료\n→ 구청 지갑\n기관 역할 모의 승인\n반납 처리\n사용 내역 3\n건물별 잔액\n체인\n일자\t건물\t구분\t금액\t운영보전금 차감\t증빙\t거래 해시\n01.01 00:00\tbuilding-1\t반납\t20,000원\t\n20,000원\n과태료 연계 인센티브\n\t증빙 확인\t\n0xbc8a…ea92\n\n11.01 00:00\tbuilding-1\t지급\n은행 D · 일반 예금토큰\n\t20,000원\t\n20,000원\n과태료 연계 인센티브\n\t증빙 확인\t\n0x6b0a…9937\n\n11.01 00:00\tbuilding-1\t지급\n은행 C · 일반 예금토큰\n\t100,000원\t\n100,000원\n운영보전금\n\t증빙 확인\t\n0xa886…3b00\n총 3건"
+    },
+    {
+      "app": "console",
+      "route": "/district#history",
+      "tab": "승인 내역",
+      "block": 104,
+      "screenshot": "pc-district-history.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/buildings/building-1/grant-activity?limit=200",
+        "/v1/interbank?limit=200",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "승인 내역\n전체 월\n2026년 11월\n2026년 10월\n▾\n체인\n전체 4\n승인 2\n보류 1\n반려 1\n전체 사업\n운영보전금\n과태료 연계 인센티브\n발행 140,000원\n처리\t심사 월\t건물\t사업\t결과\t사유\t지급액\t심사 거래\n11.01 00:00\t2026년 11월\tbuilding-1\n\t과태료 연계 인센티브\t발행 완료\t—\t40,000원\n과태료 연계 인센티브\n\t\n0xa264…cf98\n\n11.01 00:00\t2026년 11월\tbuilding-1\n\t운영보전금\t발행 완료\t—\t100,000원\n운영보전금\n\t\n0x9e85…7513\n\n11.01 00:00\t2026년 10월\tbuilding-1\n\t과태료 연계 인센티브\t반려\n예산 잔액 불변\n\tUSAGE_BELOW_THRESHOLD\n사용 실적 기준(80%) 미달\n\t0원\t\n0x4cf1…ba8a\n\n11.01 00:00\t2026년 10월\tbuilding-1\n\t운영보전금\t보류\n예산 잔액 불변\n\tCAPACITY_REDUCED\n최소 개방 요건 미달\n\t0원\t\n0x1d3b…ee87\n총 4건"
+    },
+    {
+      "app": "console",
+      "route": "/district#budget",
+      "tab": "예산",
+      "block": 104,
+      "screenshot": "pc-district-budget.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/buildings/building-1/grant-activity?limit=200",
+        "/v1/interbank?limit=200",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "미배정 예산 · 운영보전금\n0원\n미배정 예산 · 과태료 연계 인센티브\n0원\n발행\n140,000원\n반납\n20,000원\n→ 구청 지갑\n월별 집행\n운영보전금\n인센티브\n심사 월\t\t운영보전금\t인센티브\t합계\t누계\n10월\t\n\t0원\t0원\t0원\t0원\n11월\t\n\t100,000원\t40,000원\t140,000원\t140,000원\n사업별 재원\n운영보전금\n재원: 구청 공유주차 지원 예산\n0원미배정\n기관 역할 모의 승인\n원\n예산 충전\n발행 100,000원\n사용 100,000\n남음 0\n반납 0\n과태료 연계 인센티브\n재원: 불법 주정차 과태료 일부(제안)\n0원미배정\n기관 역할 모의 승인\n원\n예산 충전\n발행 40,000원\n사용 20,000\n남음 0\n반납 20,000"
+    },
+    {
+      "app": "console",
+      "route": "/miyuol",
+      "tab": "대시보드",
+      "block": 104,
+      "screenshot": "pc-miyuol-dash.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/buildings",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/buildings/building-1/settlement/history?settlement_id=LW-e91ae7f867e448d99ed01e0a4fd0",
+        "/v1/buildings/building-1/settlement/history?settlement_id=LW-6bad1e70546145388b8631600002",
+        "/v1/buildings/building-1/support",
+        "/v1/buildings/building-1/claims?limit=200",
+        "/v1/buildings/building-1/claims/1/202611/history",
+        "/v1/buildings/building-1/claims/0/202611/history",
+        "/v1/buildings/building-1/claims/1/202610/history",
+        "/v1/buildings/building-1/claims/0/202610/history"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "정산 제출 · 2026년 11월\n2 / 2건\n전환 완료 2\n실적 제출 · 2026년 11월\n4 / 4건\n운영보전금 2/2 · 인센티브 2/2\n시연 시계\n2027년 1월\n할 일\n체인\n제출 전 0\n처리 중 0\n제출 완료 0\n업무\t건물\t제출 값\t상태\t\n처리할 건 없음\n총 0건"
+    },
+    {
+      "app": "console",
+      "route": "/miyuol#settle",
+      "tab": "월말 정산",
+      "block": 104,
+      "screenshot": "pc-miyuol-settle.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/buildings",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/buildings/building-1/settlement/history?settlement_id=LW-e91ae7f867e448d99ed01e0a4fd0",
+        "/v1/buildings/building-1/settlement/history?settlement_id=LW-6bad1e70546145388b8631600002",
+        "/v1/buildings/building-1/support",
+        "/v1/buildings/building-1/claims?limit=200",
+        "/v1/buildings/building-1/claims/1/202611/history",
+        "/v1/buildings/building-1/claims/0/202611/history",
+        "/v1/buildings/building-1/claims/1/202610/history",
+        "/v1/buildings/building-1/claims/0/202610/history"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {
+        "settlements": [
+          {
+            "settlement_id": "LW-6bad1e70546145388b8631600002",
+            "building_share": 93120
+          },
+          {
+            "settlement_id": "LW-e91ae7f867e448d99ed01e0a4fd0",
+            "building_share": 93120
+          }
+        ]
+      },
+      "workText": "새 정산 제출\n제출 대기\n0건\n제출 완료\n2건\n입금 확인 대기 0 · 전환 대기 0 · 전환 완료 2\n건물 몫 합계\n186,240원\n2건\n2026년 11월 정산\n체인\n제출 전 0\n제출 완료 2\n정산 ID\t건물\t총액\t건물 몫\t제출\t상태\nLW-6bad1e70546145388b8631600002\tbuilding-1\n\t160,000원\t93,120원\t11.24 02:00\t전환 완료\nLW-e91ae7f867e448d99ed01e0a4fd0\tbuilding-1\n\t160,000원\t93,120원\t11.24 02:00\t전환 완료\n총 2건\n· 2026년 11월\nbuilding-1\n주차 결제 총액\t160,000원\nPG 수수료 (3%)\t−4,800원\n순액\t155,200원\n건물 몫 (60%)\t93,120원\n운영사 몫 (40%)\t62,080원\n정산 ID\n기간\n2026년 11월\n▾\n근거 ID\n전환 완료\n기관 역할 모의 승인\n제출 완료"
+    },
+    {
+      "app": "console",
+      "route": "/miyuol#record",
+      "tab": "실적 제출",
+      "block": 104,
+      "screenshot": "pc-miyuol-record.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/buildings",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/buildings/building-1/settlement/history?settlement_id=LW-e91ae7f867e448d99ed01e0a4fd0",
+        "/v1/buildings/building-1/settlement/history?settlement_id=LW-6bad1e70546145388b8631600002",
+        "/v1/buildings/building-1/support",
+        "/v1/buildings/building-1/claims?limit=200",
+        "/v1/buildings/building-1/claims/1/202611/history",
+        "/v1/buildings/building-1/claims/0/202611/history",
+        "/v1/buildings/building-1/claims/1/202610/history",
+        "/v1/buildings/building-1/claims/0/202610/history"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "새 실적 제출\n제출 대기\n0건\n운영보전금 0 · 인센티브 0\n심사 대기\n0건\n제출 완료\n4 / 4건\n운영보전금 2 · 인센티브 2\n2026년 11월 실적\n체인\n제출 전 0\n제출 완료 4\n\t건물\t사업\t실적\t상태\t기관 역할 모의 승인\n\tbuilding-1\n\t과태료 연계 인센티브\t4 / 5개\t발행 완료\t\n\tbuilding-1\n\t운영보전금\t5 / 5개\t발행 완료\t\n\tbuilding-1\n\t과태료 연계 인센티브\t3 / 5개\t반려\t\n\tbuilding-1\n\t운영보전금\t5 / 3면\t보류\t\n총 4건\n· 과태료 연계 인센티브\nbuilding-1\n판매 면수\t4면\n개방 면수\t5개\n기간\t2026년 11월\n공동 지갑\t0xf656…1710\n일별 개방 기록\n—\n근거 ID\n발행 완료\n0x3875…0959\n기관 역할 모의 승인\n실적 제출"
+    },
+    {
+      "app": "console",
+      "route": "/miyuol#history",
+      "tab": "제출 내역",
+      "block": 104,
+      "screenshot": "pc-miyuol-history.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/buildings",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/buildings/building-1/settlement/history?settlement_id=LW-e91ae7f867e448d99ed01e0a4fd0",
+        "/v1/buildings/building-1/settlement/history?settlement_id=LW-6bad1e70546145388b8631600002",
+        "/v1/buildings/building-1/support",
+        "/v1/buildings/building-1/claims?limit=200",
+        "/v1/buildings/building-1/claims/1/202611/history",
+        "/v1/buildings/building-1/claims/0/202611/history",
+        "/v1/buildings/building-1/claims/1/202610/history",
+        "/v1/buildings/building-1/claims/0/202610/history"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "제출 내역\n체인\n전체 6\n월말 정산 2\n실적 제출 4\n제출 시각\t구분\t건물\t제출 값\t결과\t거래 해시\t후속 처리\n11.24 02:00\t실적 제출\n과태료 연계 인센티브\n\tbuilding-1\n\t4 / 5개\t확정\t\n0x3875…0959\n\t발행 완료\n11.24 02:00\t실적 제출\n운영보전금\n\tbuilding-1\n\t5 / 5개\t확정\t\n0xf69c…fb73\n\t발행 완료\n11.24 02:00\t실적 제출\n과태료 연계 인센티브\n\tbuilding-1\n\t3 / 5개\t확정\t\n0xc0c0…cc32\n\t반려\n11.24 02:00\t실적 제출\n운영보전금\n\tbuilding-1\n\t5 / 3면\t확정\t\n0x8c10…f125\n\t보류\n11.24 02:00\t월말 정산\nLW-6bad1e70546145388b8631600002\n\tbuilding-1\n\t160,000원\t확정\t\n0xe887…c515\n\t전환 완료\n11.24 02:00\t월말 정산\nLW-e91ae7f867e448d99ed01e0a4fd0\n\tbuilding-1\n\t160,000원\t확정\t\n0x548d…be60\n\t전환 완료\n총 6건"
+    },
+    {
+      "app": "console",
+      "route": "/bank-h",
+      "tab": "운영 대시보드",
+      "block": 104,
+      "screenshot": "pc-bank-h-dash.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/vendors",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "처리 대기\n0건\n운영보전금 발행 0 · 지급 실행 0 · 정산 전환 0\n고객 예금토큰 잔액\n26,240원\n일반 예금토큰 · 공동 지갑 1곳\n운영보전금 잔액\n0원\n운영보전금 0 · 인센티브 0\n결제 계정\n340,000원\n기관용 디지털화폐 · 오늘 은행 간 결제 0건\n처리할 업무\n체인\n전체 0\n운영보전금 발행 0\n지급 실행 0\n정산 전환 0\n처리 대기 0\n처리 중 0\n사전 거절 0\n요청 시각\t업무\t고객\t근거\t금액\t상태\t\n처리할 건 없음\n총 0건 · 기관 역할 모의 승인\n은행 간 결제\n오늘 0건 · 0원\n체인\n시각\t경로\t받는 곳\t금액\t결과\t거래 해시\n11.01 00:00\t\n은행 H\n→\n한국은행\n→\n은행 B\n\t청소 업체\t80,000원\n기관용 디지털화폐\n\t증빙 확인\t\n0x558b…617d\n\n10.01 09:00\t\n은행 H\n→\n한국은행\n→\n은행 B\n\t청소 업체\t80,000원\n기관용 디지털화폐\n\t증빙 확인\t\n0xc6ff…3ecf\n공동 지갑 잔액\n1곳\n체인\n일반 예금토큰\n26,240원\n운영보전금\n0원\n과태료 연계 인센티브\n0원\n시스템 상태\n연결\n체인 연결\nAPI 연결\n체인 쓰기\n사용 가능\n확정 기준\n확인 1블록\n시연 시계\n2027.01.01 · 2027년 1월\n데이터 출처\n체인 + 서버 DB"
+    },
+    {
+      "app": "console",
+      "route": "/bank-h#settle",
+      "tab": "정산 전환",
+      "block": 104,
+      "screenshot": "pc-bank-h-settle.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/vendors",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "전환 대기\n0건\n건물 몫 0원 · 입금 확인 전 0건\n전환 완료\n186,240원\n2건 · 일반 예금토큰\n정산 산식\n60 : 40\nPG 3% · 건물 60%\n정산 전환\n체인\n전환 대기 0\n전환 완료 2\n정산 ID\t고객\t건물 몫\t① 미유올 제출 → ② 입금 확인 → ③ 전환\t결과\t\n처리할 건 없음\n총 0건 · 기관 역할 모의 승인"
+    },
+    {
+      "app": "console",
+      "route": "/bank-h#pay",
+      "tab": "지급 실행",
+      "block": 104,
+      "screenshot": "pc-bank-h-pay.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/vendors",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "실행 대기\n0건\n사전 거절 0건\n지급 완료\n160,000원\n2건\n일반 예금토큰 160,000\n운영보전금 0\n과태료 연계 인센티브 0\n실행 대기 금액\n0원\n일반 예금토큰 0\n운영보전금 0\n과태료 연계 인센티브 0\n지급 실행\n체인\n실행 대기 0\n지급 완료 2\n요청\t고객\t근거\t금액\t상태\t\n처리할 건 없음\n총 0건 · 기관 역할 모의 승인"
+    },
+    {
+      "app": "console",
+      "route": "/bank-h#interbank",
+      "tab": "은행 간 결제",
+      "block": 104,
+      "screenshot": "pc-bank-h-interbank.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/vendors",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {
+        "payments": [
+          {
+            "hash": "0xc6ff6768537ea3242a796c9999bd6547b76356d091508d89bc3a2744b6fe3ecf",
+            "block": 57,
+            "request": 1,
+            "period": 202610,
+            "amount": 80000,
+            "payer": "bankH",
+            "payee": "bankB",
+            "operating": 0,
+            "incentive": 0
+          },
+          {
+            "hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+            "block": 67,
+            "request": 2,
+            "period": 202611,
+            "amount": 80000,
+            "payer": "bankH",
+            "payee": "bankB",
+            "operating": 0,
+            "incentive": 0
+          }
+        ]
+      },
+      "workText": "은행 간 결제\n2건\n오늘 0건 · 0원\n수취 은행으로 이전\n160,000원\n기관용 디지털화폐\n처리 방식\n거래 1건\n상환 · 이전 · 발행\n은행 간 결제\n체인\n시각\t경로\t보낸 곳\t받는 곳\t금액\t세 단계\t거래 해시\n11.01 00:00\t은행 H → 은행 B\tbuilding-1\n은행 H 고객\n\t청소 업체\n은행 B 고객 · 일반 예금토큰\n\t80,000원\n일반 예금토큰\n\t\n① 은행 H 상환 80,000\n② 기관용 디지털화폐 은행 H → 은행 B 80,000\n③ 은행 B 발행 80,000\n\t확정\n0x558b…617d\n\n10.01 09:00\t은행 H → 은행 B\tbuilding-1\n은행 H 고객\n\t청소 업체\n은행 B 고객 · 일반 예금토큰\n\t80,000원\n일반 예금토큰\n\t\n① 은행 H 상환 80,000\n② 기관용 디지털화폐 은행 H → 은행 B 80,000\n③ 은행 B 발행 80,000\n\t확정\n0xc6ff…3ecf\n총 2건"
+    },
+    {
+      "app": "console",
+      "route": "/bank-h#account",
+      "tab": "결제 계정",
+      "block": 104,
+      "screenshot": "pc-bank-h-account.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/vendors",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {
+        "balance": 340000
+      },
+      "workText": "결제 계정 잔액\n340,000원\n기관용 디지털화폐 · 은행 H\n한국은행 배정\n—\n기관용 디지털화폐\n은행 간 지급\n—\n은행 간 결제 2건\n입출 내역\n체인\n시각\t구분\t상대\t금액\t거래 해시\n11.01 00:00\t이전\t은행 B\t−80,000원\n기관용 디지털화폐\n\t\n0x558b…617d\n\n10.01 09:00\t이전\t은행 B\t−80,000원\n기관용 디지털화폐\n\t\n0xc6ff…3ecf\n\n10.01 09:00\t배정\t0x8BdD3C7F53B4de11df6E94c5430e6c37737E6c14\t+500,000원\n기관용 디지털화폐\n\t\n0xed59…791d\n총 3건"
+    },
+    {
+      "app": "console",
+      "route": "/bank-h#wallet",
+      "tab": "고객 지갑",
+      "block": 104,
+      "screenshot": "pc-bank-h-wallet.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/vendors",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "주차 수익\n26,240원\n일반 예금토큰\n운영보전금\n0원\n운영보전금\n과태료 연계 인센티브\n0원\n과태료 연계 인센티브\n건물 공동 지갑\n체인\n전체\n숭의동\n용현동\n학익동\n도화동\n주안동\n관교동\n문학동\n고객\t일반 예금토큰\t운영보전금\t과태료 연계 인센티브\nbuilding-1\n· building-1\n\t26,240원\t0원\t0원\n총 1곳"
+    },
+    {
+      "app": "console",
+      "route": "/bank-h#ledger",
+      "tab": "거래 내역",
+      "block": 104,
+      "screenshot": "pc-bank-h-ledger.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/vendors",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "거래 내역\n전체 63\n전환 2\n발행 2\n지급 4\n반납 1\n기록 50\n시각\t고객\t업무\t재원\t금액\t증빙\t출처\t거래 해시\n01.01 00:00\tbuilding-1\tpropose_policy\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x4753…b918\n\n01.01 00:00\tbuilding-1\treturn_budget_expired\n예산 반납\n\tunallocated_budget_1\t160,000원\t증빙 확인\t\n체인\t\n0xc098…0abc\n\n01.01 00:00\tbuilding-1\treturn_budget_expired\n예산 반납\n\tunallocated_budget_0\t100,000원\t증빙 확인\t\n체인\t\n0x1282…6508\n\n01.01 00:00\tbuilding-1\t기한 경과 반납\n반납\n\t과태료 연계 인센티브\t20,000원\t증빙 확인\t\n체인\t\n0xbc8a…ea92\n\n01.01 00:00\tbuilding-1\t시간 넘기기\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x2b3c…d75f\n\n11.01 00:00\tbuilding-1\t지급 실행\n지급\n\t운영보전금, 과태료 연계 인센티브\t20,000원\t증빙 확인\t\n체인\t\n0x6b0a…9937\n\n11.01 00:00\tbuilding-1\tapprove_payment\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x3c78…3e86\n\n11.01 00:00\tbuilding-1\tapprove_payment\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x1dec…e19a\n\n11.01 00:00\tbuilding-1\tconfirm_service\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x8313…a2d8\n\n11.01 00:00\tbuilding-1\t지급 요청\n기록\n\tvoucher_combined\t20,000원\t증빙 확인\t\n체인\t\n0xbcb1…82ad\n총 63건\n‹\n1 / 7\n›"
+    },
+    {
+      "app": "console",
+      "route": "/bank-h#audit",
+      "tab": "감사 기록",
+      "block": 104,
+      "screenshot": "pc-bank-h-audit.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/settlements?limit=200",
+        "/v1/vendors",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "감사 기록\n서버 DB\n시각\t역할\t업무\t고객\t결과\t대상\t거래 해시\n11.24 02:00\t은행 H\t지급 실행\tbuilding-1\t확정\nCONFIRMED\n\t2\t\n0x558b…617d\n\n11.24 02:00\t은행 H\t지급 실행\tbuilding-1\tSUBMITTED\nRPC_ACKNOWLEDGED\n\t2\t\n0x558b…617d\n\n11.24 02:00\t은행 H\t지급 실행\tbuilding-1\tSIGNED\nPRECHECK_PASSED\n\t2\t\n0x558b…617d\n\n11.24 02:00\t은행 H\t지급 실행\tbuilding-1\tACCEPTED\nJOB_CREATED\n\t2\t—\n11.24 02:00\t은행 H\t정산 전환\tbuilding-1\t확정\nCONFIRMED\n\t0x4c572d3662616431653730353436313435333838623836333136303030303200\t\n0xe800…fba3\n\n11.24 02:00\t은행 H\t정산 전환\tbuilding-1\tSUBMITTED\nRPC_ACKNOWLEDGED\n\t0x4c572d3662616431653730353436313435333838623836333136303030303200\t\n0xe800…fba3\n\n11.24 02:00\t은행 H\t정산 전환\tbuilding-1\tSIGNED\nPRECHECK_PASSED\n\t0x4c572d3662616431653730353436313435333838623836333136303030303200\t\n0xe800…fba3\n\n11.24 02:00\t은행 H\t정산 전환\tbuilding-1\tACCEPTED\nJOB_CREATED\n\t0x4c572d3662616431653730353436313435333838623836333136303030303200\t—\n11.24 02:00\t은행 H\tconfirm_settlement_deposit\tbuilding-1\tDEPOSIT_CONFIRMED\nDEMO_EVIDENCE_ONLY\n\t0x4c572d3662616431653730353436313435333838623836333136303030303200\t—\n11.24 02:00\t은행 H\t지급 실행\tbuilding-1\t확정\nCONFIRMED\n\t1\t\n0xc6ff…3ecf\n총 19건\n‹\n1 / 2\n›"
+    },
+    {
+      "app": "console",
+      "route": "/bank-a",
+      "tab": "운영 대시보드",
+      "block": 104,
+      "screenshot": "pc-bank-a-dash.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "처리 대기\n1건\n운영보전금 발행 0 · 지급 실행 1 · 정산 전환 0\n고객 예금토큰 잔액\n26,240원\n일반 예금토큰 · 공동 지갑 1곳\n운영보전금 잔액\n0원\n운영보전금 0 · 인센티브 0\n결제 계정\n380,000원\n기관용 디지털화폐 · 오늘 은행 간 결제 0건\n처리할 업무\n체인\n전체 1\n운영보전금 발행 0\n지급 실행 1\n정산 전환 0\n처리 대기 1\n처리 중 0\n사전 거절 0\n요청 시각\t업무\t고객\t근거\t금액\t상태\t\n11.01 00:00\t지급 실행\nrental · 요청 #4\n\tbuilding-1\n→ 렌탈 업체 · 은행 B\n\t주민 승인 2/2용역 확인\t30,000원\n운영보전금\n\t\n실행 가능\n\t\n지급 실행\n총 1건 · 기관 역할 모의 승인\n은행 간 결제\n오늘 0건 · 0원\n체인\n시각\t경로\t받는 곳\t금액\t결과\t거래 해시\n11.01 00:00\t\n은행 A\n→\n한국은행\n→\n은행 D\n\t조명 업체\t20,000원\n기관용 디지털화폐\n\t증빙 확인\t\n0x6b0a…9937\n\n11.01 00:00\t\n은행 A\n→\n한국은행\n→\n은행 C\n\t도색 업체\t100,000원\n기관용 디지털화폐\n\t증빙 확인\t\n0xa886…3b00\n공동 지갑 잔액\n1곳\n체인\n일반 예금토큰\n26,240원\n운영보전금\n0원\n과태료 연계 인센티브\n0원\n시스템 상태\n연결\n체인 연결\nAPI 연결\n체인 쓰기\n사용 가능\n확정 기준\n확인 1블록\n시연 시계\n2027.01.01 · 2027년 1월\n데이터 출처\n체인 + 서버 DB"
+    },
+    {
+      "app": "console",
+      "route": "/bank-a#issue",
+      "tab": "운영보전금 발행",
+      "block": 104,
+      "screenshot": "pc-bank-a-issue.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "발행 대기\n0건\n구청 승인 0원\n발행 완료\n140,000원\n2건 · 운영보전금\n발행 조건\n0x7061726b696e672d6d61696e74656e616e636500000000000000000000000000\n기한 2026.12.31 · 반납 구청 지갑\n사용 순서 운영보전금 → 인센티브\n운영보전금 발행\n체인\n발행 대기 0\n발행 완료 2\n구청 승인\t고객\t사업\t금액\t조건\t상태\t\n처리할 건 없음\n총 0건 · 기관 역할 모의 승인"
+    },
+    {
+      "app": "console",
+      "route": "/bank-a#pay",
+      "tab": "지급 실행",
+      "block": 104,
+      "screenshot": "pc-bank-a-pay.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "실행 대기\n1건\n사전 거절 0건\n지급 완료\n120,000원\n2건\n일반 예금토큰 0\n운영보전금 100,000\n과태료 연계 인센티브 20,000\n실행 대기 금액\n30,000원\n일반 예금토큰 0\n운영보전금 30,000예상\n과태료 연계 인센티브 0\n지급 실행\n체인\n실행 대기 1\n지급 완료 2\n요청\t고객\t근거\t금액\t상태\t\nrental\n요청 #4 · 11.01 00:00\n\tbuilding-1\n→ 렌탈 업체 · 은행 B\n\t주민 승인 2/2용역 확인\t30,000원\n운영보전금\n\t\n실행 가능\n\t\n지급 실행\n총 1건 · 기관 역할 모의 승인"
+    },
+    {
+      "app": "console",
+      "route": "/bank-a#interbank",
+      "tab": "은행 간 결제",
+      "block": 104,
+      "screenshot": "pc-bank-a-interbank.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {
+        "payments": [
+          {
+            "hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+            "block": 92,
+            "request": 3,
+            "period": 202611,
+            "amount": 100000,
+            "payer": "bankA",
+            "payee": "bankC",
+            "operating": 100000,
+            "incentive": 0
+          },
+          {
+            "hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+            "block": 104,
+            "request": 5,
+            "period": 202611,
+            "amount": 20000,
+            "payer": "bankA",
+            "payee": "bankD",
+            "operating": 0,
+            "incentive": 20000
+          }
+        ]
+      },
+      "workText": "은행 간 결제\n2건\n오늘 0건 · 0원\n수취 은행으로 이전\n120,000원\n기관용 디지털화폐\n처리 방식\n거래 1건\n상환 · 이전 · 발행\n은행 간 결제\n체인\n시각\t경로\t보낸 곳\t받는 곳\t금액\t세 단계\t거래 해시\n11.01 00:00\t은행 A → 은행 D\t0x65339967869239bAe6dE14300B63CBdac4c0Df32\n은행 A 고객\n\t조명 업체\n은행 D 고객 · 일반 예금토큰\n\t20,000원\n과태료 연계 인센티브\n\t\n① 은행 A 상환 20,000\n② 기관용 디지털화폐 은행 A → 은행 D 20,000\n③ 은행 D 발행 20,000\n\t확정\n0x6b0a…9937\n\n11.01 00:00\t은행 A → 은행 C\t0x65339967869239bAe6dE14300B63CBdac4c0Df32\n은행 A 고객\n\t도색 업체\n은행 C 고객 · 일반 예금토큰\n\t100,000원\n운영보전금\n\t\n① 은행 A 상환 100,000\n② 기관용 디지털화폐 은행 A → 은행 C 100,000\n③ 은행 C 발행 100,000\n\t확정\n0xa886…3b00\n총 2건"
+    },
+    {
+      "app": "console",
+      "route": "/bank-a#account",
+      "tab": "결제 계정",
+      "block": 104,
+      "screenshot": "pc-bank-a-account.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {
+        "balance": 380000
+      },
+      "workText": "결제 계정 잔액\n380,000원\n기관용 디지털화폐 · 은행 A\n한국은행 배정\n—\n기관용 디지털화폐\n은행 간 지급\n—\n은행 간 결제 2건\n입출 내역\n체인\n시각\t구분\t상대\t금액\t거래 해시\n11.01 00:00\t이전\t은행 D\t−20,000원\n기관용 디지털화폐\n\t\n0x6b0a…9937\n\n11.01 00:00\t이전\t은행 C\t−100,000원\n기관용 디지털화폐\n\t\n0xa886…3b00\n\n10.01 09:00\t배정\t0x94Ffdf56dc496a26a02edd065E77a4d3b888d67b\t+500,000원\n기관용 디지털화폐\n\t\n0x01e5…aee4\n총 3건"
+    },
+    {
+      "app": "console",
+      "route": "/bank-a#wallet",
+      "tab": "고객 지갑",
+      "block": 104,
+      "screenshot": "pc-bank-a-wallet.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "주차 수익\n26,240원\n일반 예금토큰\n운영보전금\n0원\n운영보전금\n과태료 연계 인센티브\n0원\n과태료 연계 인센티브\n건물 공동 지갑\n체인\n전체\n숭의동\n용현동\n학익동\n도화동\n주안동\n관교동\n문학동\n고객\t일반 예금토큰\t운영보전금\t과태료 연계 인센티브\nbuilding-1\n· building-1\n\t26,240원\t0원\t0원\n총 1곳"
+    },
+    {
+      "app": "console",
+      "route": "/bank-a#ledger",
+      "tab": "거래 내역",
+      "block": 104,
+      "screenshot": "pc-bank-a-ledger.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "거래 내역\n전체 63\n전환 2\n발행 2\n지급 4\n반납 1\n기록 50\n시각\t고객\t업무\t재원\t금액\t증빙\t출처\t거래 해시\n01.01 00:00\tbuilding-1\tpropose_policy\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x4753…b918\n\n01.01 00:00\tbuilding-1\treturn_budget_expired\n예산 반납\n\tunallocated_budget_1\t160,000원\t증빙 확인\t\n체인\t\n0xc098…0abc\n\n01.01 00:00\tbuilding-1\treturn_budget_expired\n예산 반납\n\tunallocated_budget_0\t100,000원\t증빙 확인\t\n체인\t\n0x1282…6508\n\n01.01 00:00\tbuilding-1\t기한 경과 반납\n반납\n\t과태료 연계 인센티브\t20,000원\t증빙 확인\t\n체인\t\n0xbc8a…ea92\n\n01.01 00:00\tbuilding-1\t시간 넘기기\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x2b3c…d75f\n\n11.01 00:00\tbuilding-1\t지급 실행\n지급\n\t운영보전금, 과태료 연계 인센티브\t20,000원\t증빙 확인\t\n체인\t\n0x6b0a…9937\n\n11.01 00:00\tbuilding-1\tapprove_payment\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x3c78…3e86\n\n11.01 00:00\tbuilding-1\tapprove_payment\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x1dec…e19a\n\n11.01 00:00\tbuilding-1\tconfirm_service\n기록\n\t—\t—\t증빙 확인\t\n체인\t\n0x8313…a2d8\n\n11.01 00:00\tbuilding-1\t지급 요청\n기록\n\tvoucher_combined\t20,000원\t증빙 확인\t\n체인\t\n0xbcb1…82ad\n총 63건\n‹\n1 / 7\n›"
+    },
+    {
+      "app": "console",
+      "route": "/bank-a#audit",
+      "tab": "감사 기록",
+      "block": 104,
+      "screenshot": "pc-bank-a-audit.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/actions",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/accounts",
+        "/v1/buildings/building-1/requests?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/buildings/building-1/audit?limit=100",
+        "/v1/buildings/building-1/support",
+        "/v1/ledger/building-1?include_activity=true&limit=100",
+        "/v1/buildings/building-1/claims?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 20000
+      },
+      "institutionValues": {},
+      "workText": "감사 기록\n서버 DB\n시각\t역할\t업무\t고객\t결과\t대상\t거래 해시\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\t확정\nCONFIRMED\n\t5\t\n0x6b0a…9937\n\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\tSUBMITTED\nRPC_ACKNOWLEDGED\n\t5\t\n0x6b0a…9937\n\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\tSIGNED\nPRECHECK_PASSED\n\t5\t\n0x6b0a…9937\n\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\tACCEPTED\nJOB_CREATED\n\t5\t—\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\t사전 거절\nSCOPE_NOT_ALLOWED\n\t4\t—\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\tACCEPTED\nJOB_CREATED\n\t4\t—\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\t확정\nCONFIRMED\n\t3\t\n0xa886…3b00\n\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\tSUBMITTED\nRPC_ACKNOWLEDGED\n\t3\t\n0xa886…3b00\n\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\tSIGNED\nPRECHECK_PASSED\n\t3\t\n0xa886…3b00\n\n11.24 02:00\t은행 A\t지급 실행\tbuilding-1\tACCEPTED\nJOB_CREATED\n\t3\t—\n총 18건\n‹\n1 / 2\n›"
+    },
+    {
+      "app": "console",
+      "route": "/bank-b",
+      "tab": "대시보드",
+      "block": 109,
+      "screenshot": "pc-bank-b-dash.png",
+      "api": [
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/banks/accounts",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankB/transactions?limit=200",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "institutionValues": {},
+      "workText": "오늘 받은 결제\n0원\n0건 · 기관용 디지털화폐\n업체 예금토큰\n160,000원\n일반 예금토큰 · 업체 2곳\n확인 중\n0건\n결제 수신\n체인\n오늘\n0\n1월\n0\n전체\n2\n시각\t보낸 은행\t받는 고객\t받음\t고객 지갑 입금\t결과\t거래 해시\n11.01 00:00\t은행 H\t청소 업체\t80,000원\n기관용 디지털화폐\n\t+80,000원\n일반 예금토큰\n\t확정\t\n0x558b…617d\n\n10.01 09:00\t은행 H\t청소 업체\t80,000원\n기관용 디지털화폐\n\t+80,000원\n일반 예금토큰\n\t확정\t\n0xc6ff…3ecf\n총 2건\n고객 지갑\n체인\n업체 2곳\n고객\t잔액\t이번 달 입금\n청소 업체\t160,000원\t0건\n렌탈 업체\t0원\t0건\n결제 계정\n체인\n잔액\n160,000원\n돈의 종류\n기관용 디지털화폐\n오늘 받음\n+0원\n출처\n한국은행 결제 계정"
+    },
+    {
+      "app": "console",
+      "route": "/bank-b#receive",
+      "tab": "결제 수신",
+      "block": 109,
+      "screenshot": "pc-bank-b-receive.png",
+      "api": [
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/banks/accounts",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankB/transactions?limit=200",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "institutionValues": {
+        "payments": [
+          {
+            "hash": "0xc6ff6768537ea3242a796c9999bd6547b76356d091508d89bc3a2744b6fe3ecf",
+            "block": 57,
+            "request": 1,
+            "period": 202610,
+            "amount": 80000,
+            "payer": "bankH",
+            "payee": "bankB",
+            "operating": 0,
+            "incentive": 0
+          },
+          {
+            "hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+            "block": 67,
+            "request": 2,
+            "period": 202611,
+            "amount": 80000,
+            "payer": "bankH",
+            "payee": "bankB",
+            "operating": 0,
+            "incentive": 0
+          }
+        ]
+      },
+      "workText": "오늘 받은 결제\n0원\n0건 · 기관용 디지털화폐\n업체 예금토큰\n160,000원\n일반 예금토큰 · 업체 2곳\n확인 중\n0건\n결제 수신\n체인\n오늘\n0\n1월\n0\n전체\n2\n시각\t보낸 은행\t받는 고객\t받음\t고객 지갑 입금\t결과\t거래 해시\n11.01 00:00\t은행 H\t청소 업체\t80,000원\n기관용 디지털화폐\n\t+80,000원\n일반 예금토큰\n\t확정\t\n0x558b…617d\n\n10.01 09:00\t은행 H\t청소 업체\t80,000원\n기관용 디지털화폐\n\t+80,000원\n일반 예금토큰\n\t확정\t\n0xc6ff…3ecf\n총 2건"
+    },
+    {
+      "app": "console",
+      "route": "/bank-b#wallet",
+      "tab": "고객 지갑",
+      "block": 109,
+      "screenshot": "pc-bank-b-wallet.png",
+      "api": [
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/banks/accounts",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/vendors",
+        "/v1/banks/bankB/transactions?limit=200",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "institutionValues": {
+        "vendorBalance": 160000
+      },
+      "workText": "오늘 받은 결제\n0원\n0건 · 기관용 디지털화폐\n업체 예금토큰\n160,000원\n일반 예금토큰 · 업체 2곳\n확인 중\n0건\n고객 지갑\n체인\n업체 2곳\n고객\t잔액\t이번 달 입금\n청소 업체\t160,000원\n일반 예금토큰\n\t0원 · 0건\n렌탈 업체\t0원\n일반 예금토큰\n\t0원 · 0건"
+    },
+    {
+      "app": "console",
+      "route": "/bok",
+      "tab": "대시보드",
+      "block": 109,
+      "screenshot": "pc-bok-dash.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/banks/accounts",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/banks/bankC/transactions?limit=200",
+        "/v1/banks/bankB/transactions?limit=200",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/banks/bankD/transactions?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "institutionValues": {},
+      "workText": "기관용 디지털화폐 발행\n—\n은행 H · 은행 A · 은행 B · 은행 C · 은행 D\n은행 A 결제 계정\n380,000원\n오늘 −0 · 기관용 디지털화폐\n은행 B 결제 계정\n160,000원\n오늘 +0 · 기관용 디지털화폐\n오늘 은행 간 결제\n0건\n0원 · 기관용 디지털화폐\n은행 간 결제\n체인\n오늘\n0\n1월\n0\n전체\n4\n시각\t경로\t금액\t용도\t결과\t거래 해시\n11.01 00:00\t\n은행 A\n→\n은행 D\n\t20,000원\n기관용 디지털화폐\n\t—\t확정\t\n0x6b0a…9937\n\n11.01 00:00\t\n은행 A\n→\n은행 C\n\t100,000원\n기관용 디지털화폐\n\t—\t확정\t\n0xa886…3b00\n\n11.01 00:00\t\n은행 H\n→\n은행 B\n\t80,000원\n기관용 디지털화폐\n\t—\t확정\t\n0x558b…617d\n\n10.01 09:00\t\n은행 H\n→\n은행 B\n\t80,000원\n기관용 디지털화폐\n\t—\t확정\t\n0xc6ff…3ecf\n총 4건\n결제 계정\n체인\n기관\t잔액\t오늘 보냄\t오늘 받음\n은행 H\n\t340,000원\t0원\t0원\n은행 A\n\t380,000원\t0원\t0원\n은행 B\n\t160,000원\t0원\t0원\n은행 C\n\t100,000원\t0원\t0원\n은행 D\n\t20,000원\t0원\t0원\n결제 방식\n처리 단위\n상환 · 이전 · 발행 한 거래\n실패 시\n세 단계 모두 취소\n참여 기관\n은행 H · 은행 A · 은행 B · 은행 C · 은행 D\n확정 기준\n확인 1블록"
+    },
+    {
+      "app": "console",
+      "route": "/bok#interbank",
+      "tab": "은행 간 결제",
+      "block": 109,
+      "screenshot": "pc-bok-interbank.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/banks/accounts",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/banks/bankC/transactions?limit=200",
+        "/v1/banks/bankB/transactions?limit=200",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/banks/bankD/transactions?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "institutionValues": {
+        "payments": [
+          {
+            "hash": "0xc6ff6768537ea3242a796c9999bd6547b76356d091508d89bc3a2744b6fe3ecf",
+            "block": 57,
+            "request": 1,
+            "period": 202610,
+            "amount": 80000,
+            "payer": "bankH",
+            "payee": "bankB",
+            "operating": 0,
+            "incentive": 0
+          },
+          {
+            "hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+            "block": 67,
+            "request": 2,
+            "period": 202611,
+            "amount": 80000,
+            "payer": "bankH",
+            "payee": "bankB",
+            "operating": 0,
+            "incentive": 0
+          },
+          {
+            "hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+            "block": 92,
+            "request": 3,
+            "period": 202611,
+            "amount": 100000,
+            "payer": "bankA",
+            "payee": "bankC",
+            "operating": 100000,
+            "incentive": 0
+          },
+          {
+            "hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+            "block": 104,
+            "request": 5,
+            "period": 202611,
+            "amount": 20000,
+            "payer": "bankA",
+            "payee": "bankD",
+            "operating": 0,
+            "incentive": 20000
+          }
+        ]
+      },
+      "workText": "기관용 디지털화폐 발행\n—\n은행 H · 은행 A · 은행 B · 은행 C · 은행 D\n은행 A 결제 계정\n380,000원\n오늘 −0 · 기관용 디지털화폐\n은행 B 결제 계정\n160,000원\n오늘 +0 · 기관용 디지털화폐\n오늘 은행 간 결제\n0건\n0원 · 기관용 디지털화폐\n은행 간 결제\n체인\n오늘\n0\n1월\n0\n전체\n4\n시각\t경로\t보낸 고객\t받는 고객\t금액\t용도\t결과\t거래 해시\n11.01 00:00\t\n은행 A\n→\n은행 D\n\t0x65339967869239bAe6dE14300B63CBdac4c0Df32\n은행 A · 공동 지갑\n\t0xd177F46A426039E06758bC2F8FaccC2aBBB541c3\n은행 D\n\t20,000원\n기관용 디지털화폐\n\t—\t확정\t\n0x6b0a…9937\n\n11.01 00:00\t\n은행 A\n→\n은행 C\n\t0x65339967869239bAe6dE14300B63CBdac4c0Df32\n은행 A · 공동 지갑\n\t0x2542dA5944E06B699322272c407D60CB7fb4E241\n은행 C\n\t100,000원\n기관용 디지털화폐\n\t—\t확정\t\n0xa886…3b00\n\n11.01 00:00\t\n은행 H\n→\n은행 B\n\tbuilding-1\n은행 H · 공동 지갑\n\t0x0Fc626f183F8E3284A3A498d666402DBB55869F4\n은행 B\n\t80,000원\n기관용 디지털화폐\n\t—\t확정\t\n0x558b…617d\n\n10.01 09:00\t\n은행 H\n→\n은행 B\n\tbuilding-1\n은행 H · 공동 지갑\n\t0x0Fc626f183F8E3284A3A498d666402DBB55869F4\n은행 B\n\t80,000원\n기관용 디지털화폐\n\t—\t확정\t\n0xc6ff…3ecf\n총 4건"
+    },
+    {
+      "app": "console",
+      "route": "/bok#account",
+      "tab": "결제 계정",
+      "block": 109,
+      "screenshot": "pc-bok-account.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/banks/accounts",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/banks/bankH/transactions?limit=200",
+        "/v1/banks/bankC/transactions?limit=200",
+        "/v1/banks/bankB/transactions?limit=200",
+        "/v1/banks/bankA/transactions?limit=200",
+        "/v1/banks/bankD/transactions?limit=200"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "institutionValues": {
+        "banks": {
+          "H": 340000,
+          "A": 380000,
+          "B": 160000,
+          "D": 20000,
+          "C": 100000
+        }
+      },
+      "workText": "기관용 디지털화폐 발행\n—\n은행 H · 은행 A · 은행 B · 은행 C · 은행 D\n은행 A 결제 계정\n380,000원\n오늘 −0 · 기관용 디지털화폐\n은행 B 결제 계정\n160,000원\n오늘 +0 · 기관용 디지털화폐\n오늘 은행 간 결제\n0건\n0원 · 기관용 디지털화폐\n결제 계정\n체인\n기관\t잔액\t오늘 보냄\t오늘 받음\n은행 H\n\t340,000원\t0원\t0원\n은행 A\n\t380,000원\t0원\t0원\n은행 B\n\t160,000원\t0원\t0원\n은행 C\n\t100,000원\t0원\t0원\n은행 D\n\t20,000원\t0원\t0원\n입출 내역\n체인\n은행 H\n3\n은행 A\n3\n은행 B\n2\n은행 C\n1\n은행 D\n1\n시각\t구분\t상대\t금액\t거래 해시\n11.01 00:00\t보냄\t은행 B\t−80,000원\n기관용 디지털화폐\n\t\n0x558b…617d\n\n10.01 09:00\t보냄\t은행 B\t−80,000원\n기관용 디지털화폐\n\t\n0xc6ff…3ecf\n\n10.01 09:00\t배정\t0x8BdD3C7F53B4de11df6E94c5430e6c37737E6c14\t+500,000원\n기관용 디지털화폐\n\t\n0xed59…791d\n총 3건"
+    },
+    {
+      "app": "console",
+      "route": "/vendor",
+      "tab": "입금 내역",
+      "block": 109,
+      "screenshot": "pc-vendor-deposits.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/vendors"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "institutionValues": {
+        "vendorBalance": 160000
+      },
+      "workText": "청소 업체\n도색 업체\n조명 업체\n렌탈 업체\n예금토큰 잔액\n160,000원\n일반 예금토큰 · 은행 B\n이번 달 입금\n0원\n0건\n입금 내역\n체인\n11월\n1\n10월\n1\n일시\t보낸 곳\t용도\t금액\t결과\t거래 해시\n11.01 00:00\t\nbuilding-1 공동 지갑\n\t—\t80,000원\n일반 예금토큰\n\t확정\t\n0x558b…617d\n총 1건"
+    },
+    {
+      "app": "console",
+      "route": "/vendor#convert",
+      "tab": "예금 전환",
+      "block": 109,
+      "screenshot": "pc-vendor-convert.png",
+      "api": [
+        "/v1/ledger/building-1?view=public",
+        "/v1/demo/clock?building_id=building-1",
+        "/v1/buildings",
+        "/v1/interbank?limit=200",
+        "/v1/vendors"
+      ],
+      "values": {
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "institutionValues": {},
+      "workText": "청소 업체\n도색 업체\n조명 업체\n렌탈 업체\n예금 전환 서비스가 연결되지 않았습니다."
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "102",
+      "tab": "홈",
+      "stage": "after-return",
+      "block": 109,
+      "screenshot": "mobile-102-after-return-0.png",
+      "api": [
+        "/v1/buildings/building-1/residents/102"
+      ],
+      "values": {
+        "period": 202701,
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0,
+        "parking_fee_reduction": 0,
+        "total_share": 0
+      },
+      "proposals": [
+        {
+          "id": 4,
+          "yes": 0
+        }
+      ]
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "102",
+      "tab": "공동금고",
+      "stage": "after-return",
+      "block": 109,
+      "screenshot": "mobile-102-after-return-1.png",
+      "api": [
+        "/v1/buildings/building-1/residents/102",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202701,
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "proposals": []
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "102",
+      "tab": "투표",
+      "stage": "after-return",
+      "block": 109,
+      "screenshot": "mobile-102-after-return-2.png",
+      "api": [
+        "/v1/buildings/building-1/residents/102",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202701
+      },
+      "proposals": [
+        {
+          "id": 4,
+          "yes": 0
+        },
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 2,
+          "yes": 6
+        },
+        {
+          "id": 1,
+          "yes": 6
+        }
+      ]
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "103",
+      "tab": "관리비",
+      "stage": "after-return",
+      "block": 109,
+      "screenshot": "mobile-103-after-return-0.png",
+      "api": [
+        "/v1/buildings/building-1/residents/103"
+      ],
+      "values": {
+        "period": 202701,
+        "parking_fee_reduction": 0,
+        "total_share": 0
+      },
+      "proposals": [
+        {
+          "id": 4,
+          "yes": 0
+        }
+      ]
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "103",
+      "tab": "자금 내역",
+      "stage": "after-return",
+      "block": 109,
+      "screenshot": "mobile-103-after-return-1.png",
+      "api": [
+        "/v1/buildings/building-1/residents/103",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202701,
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "proposals": []
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "103",
+      "tab": "투표",
+      "stage": "after-return",
+      "block": 109,
+      "screenshot": "mobile-103-after-return-2.png",
+      "api": [
+        "/v1/buildings/building-1/residents/103",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202701
+      },
+      "proposals": [
+        {
+          "id": 4,
+          "yes": 0
+        },
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 2,
+          "yes": 6
+        },
+        {
+          "id": 1,
+          "yes": 6
+        }
+      ]
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "104",
+      "tab": "혜택",
+      "stage": "after-return",
+      "block": 109,
+      "screenshot": "mobile-104-after-return-0.png",
+      "api": [
+        "/v1/buildings/building-1/residents/104"
+      ],
+      "values": {
+        "period": 202701,
+        "parking_fee_reduction": 0,
+        "total_share": 0
+      },
+      "proposals": [
+        {
+          "id": 4,
+          "yes": 0
+        }
+      ]
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "104",
+      "tab": "자금 내역",
+      "stage": "after-return",
+      "block": 109,
+      "screenshot": "mobile-104-after-return-1.png",
+      "api": [
+        "/v1/buildings/building-1/residents/104",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202701,
+        "parking_revenue": 26240,
+        "operating_voucher": 0,
+        "incentive_voucher": 0
+      },
+      "proposals": []
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "104",
+      "tab": "투표",
+      "stage": "after-return",
+      "block": 109,
+      "screenshot": "mobile-104-after-return-2.png",
+      "api": [
+        "/v1/buildings/building-1/residents/104",
+        "/v1/ledger/building-1?view=public"
+      ],
+      "values": {
+        "period": 202701
+      },
+      "proposals": [
+        {
+          "id": 4,
+          "yes": 0
+        },
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 3,
+          "yes": 6
+        },
+        {
+          "id": 2,
+          "yes": 6
+        },
+        {
+          "id": 1,
+          "yes": 6
+        }
+      ]
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "102",
+      "tab": "개별 투표 상세",
+      "stage": "after-return",
+      "screenshot": "mobile-102-ballot.png",
+      "api": [
+        "/v1/buildings/building-1/residents/102/votes/4"
+      ],
+      "values": {
+        "individual_vote": "찬성",
+        "source": "database"
+      }
+    },
+    {
+      "app": "mobile",
+      "route": "/",
+      "resident": "103",
+      "tab": "개별 투표 상세",
+      "stage": "after-return",
+      "screenshot": "mobile-103-ballot.png",
+      "api": [
+        "/v1/buildings/building-1/residents/103/votes/4"
+      ],
+      "values": {
+        "individual_vote": "반대",
+        "source": "database"
+      }
+    }
+  ],
+  "beforeReturn": {
+    "block": 104,
+    "period": 202611,
+    "ownerCount": 8,
+    "activePolicy": 3,
+    "vendorBalance": 160000,
+    "banks": {
+      "H": 340000,
+      "D": 20000,
+      "B": 160000,
+      "A": 380000,
+      "C": 100000
+    },
+    "vendors": {
+      "vendor": 160000,
+      "paintingVendor": 100000,
+      "lightingVendor": 20000,
+      "rentalVendor": 0
+    },
+    "payments": [
+      {
+        "hash": "0xc6ff6768537ea3242a796c9999bd6547b76356d091508d89bc3a2744b6fe3ecf",
+        "block": 57,
+        "request": 1,
+        "period": 202610,
+        "amount": 80000,
+        "payer": "bankH",
+        "payee": "bankB",
+        "operating": 0,
+        "incentive": 0
+      },
+      {
+        "hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+        "block": 67,
+        "request": 2,
+        "period": 202611,
+        "amount": 80000,
+        "payer": "bankH",
+        "payee": "bankB",
+        "operating": 0,
+        "incentive": 0
+      },
+      {
+        "hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+        "block": 92,
+        "request": 3,
+        "period": 202611,
+        "amount": 100000,
+        "payer": "bankA",
+        "payee": "bankC",
+        "operating": 100000,
+        "incentive": 0
+      },
+      {
+        "hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+        "block": 104,
+        "request": 5,
+        "period": 202611,
+        "amount": 20000,
+        "payer": "bankA",
+        "payee": "bankD",
+        "operating": 0,
+        "incentive": 20000
+      }
+    ],
+    "balances": {
+      "parking_revenue": 26240,
+      "operating_voucher": 0,
+      "incentive_voucher": 20000
+    },
+    "paid": {
+      "parking_revenue": 80000,
+      "operating_voucher": 100000,
+      "incentive_voucher": 20000
+    },
+    "shares": {
+      "parking_revenue": 10000,
+      "operating_voucher": 12500,
+      "incentive_voucher": 2500
+    },
+    "totalShare": 25000
+  },
+  "returns": {
+    "claims": [
+      {
+        "program": 0,
+        "period": 202610,
+        "status": 2,
+        "first": 5,
+        "second": 3,
+        "amount": 0
+      },
+      {
+        "program": 1,
+        "period": 202610,
+        "status": 3,
+        "first": 3,
+        "second": 5,
+        "amount": 0
+      },
+      {
+        "program": 0,
+        "period": 202611,
+        "status": 4,
+        "first": 5,
+        "second": 5,
+        "amount": 100000
+      },
+      {
+        "program": 0,
+        "period": 202611,
+        "status": 5,
+        "first": 5,
+        "second": 5,
+        "amount": 100000
+      },
+      {
+        "program": 1,
+        "period": 202611,
+        "status": 4,
+        "first": 4,
+        "second": 5,
+        "amount": 40000
+      },
+      {
+        "program": 1,
+        "period": 202611,
+        "status": 5,
+        "first": 4,
+        "second": 5,
+        "amount": 40000
+      }
+    ],
+    "rollback": {
+      "hash": "0x1436b519a3c8b55cc38982780578ed52b4809861a5148f00a373dded8ade8d8c",
+      "block": 102,
+      "receipt_status": 0,
+      "trace": [
+        "settlementBurn(address,uint256)",
+        "settle(address,address,uint256)",
+        "settlementMint(address,uint256)"
+      ],
+      "assets": [
+        "incentive",
+        "issuer_token",
+        "token_supply_A",
+        "vendor_token_D",
+        "wholesale_A",
+        "wholesale_D",
+        "request_status"
+      ],
+      "before": [
+        40000,
+        300000,
+        900000,
+        0,
+        400000,
+        0,
+        1
+      ],
+      "after": [
+        40000,
+        300000,
+        900000,
+        0,
+        400000,
+        0,
+        1
+      ]
+    },
+    "pending": 4,
+    "active": 3
+  },
+  "grantJobs": [
+    {
+      "action": "propose_policy",
+      "role": "representative",
+      "status": "CONFIRMED",
+      "tx_hash": "0x07ea5c22cc95216738f357543529064a1aa0e7f6d8d5d77d34b87a638aeed1f6",
+      "block_number": 70,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "record_agreement",
+      "role": "representative",
+      "status": "CONFIRMED",
+      "tx_hash": "0x0d4d52494795e7dc7061a9f346bd38d98d5b80b5293369c88ff1cc6514de1aee",
+      "block_number": 71,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "apply_for_support",
+      "role": "representative",
+      "status": "CONFIRMED",
+      "tx_hash": "0xcd54198a0f11e26900ca0d92580a64c8dc206713b396865fd603e9a2049047cb",
+      "block_number": 72,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "enroll",
+      "role": "district",
+      "status": "CONFIRMED",
+      "tx_hash": "0x6d4448083bcb8d5a1bdbe0abc3c98032544c392e4532541cc326b36cae820a14",
+      "block_number": 73,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "submit_record",
+      "role": "platform",
+      "status": "CONFIRMED",
+      "tx_hash": "0x8c10dc96474a474cad701aba33d86d862a39bf8c2629af3191ca34e90b14f125",
+      "block_number": 74,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_claim",
+      "role": "district",
+      "status": "PRECHECK_FAILED",
+      "tx_hash": null,
+      "block_number": null,
+      "error_code": "MINIMUM_OPEN_SPACES_NOT_MET",
+      "error_name": "MinimumOpenSpacesNotMet"
+    },
+    {
+      "action": "hold_claim",
+      "role": "district",
+      "status": "CONFIRMED",
+      "tx_hash": "0x1d3b3082cd0be2589ecfaf547ef4ae22812b3597861187141d4dc0cbcf5bee87",
+      "block_number": 75,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "submit_record",
+      "role": "platform",
+      "status": "CONFIRMED",
+      "tx_hash": "0xc0c0e6ed0eb2b01a35850502ddacda319525bb768722e77e0d25963ab3b8cc32",
+      "block_number": 76,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_claim",
+      "role": "district",
+      "status": "PRECHECK_FAILED",
+      "tx_hash": null,
+      "block_number": null,
+      "error_code": "USAGE_BELOW_THRESHOLD",
+      "error_name": "UsageBelowThreshold"
+    },
+    {
+      "action": "reject_claim",
+      "role": "district",
+      "status": "CONFIRMED",
+      "tx_hash": "0x4cf17292fc5ad92f062db43d5a89a2c2f3c551f562639198bad9fb48c17cba8a",
+      "block_number": 77,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "submit_record",
+      "role": "platform",
+      "status": "CONFIRMED",
+      "tx_hash": "0xf69c4c49d0d7323401c21a9947a909db7f90d1b2596604caa28eda4d9b8cfb73",
+      "block_number": 78,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "fund_budget_approve",
+      "role": "district",
+      "status": "CONFIRMED",
+      "tx_hash": "0x0859348506a6d868e088a06ec1faa903f50df27362228a1a246c283dd47a11a9",
+      "block_number": 79,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "fund_budget",
+      "role": "district",
+      "status": "CONFIRMED",
+      "tx_hash": "0x46baf0e7698eef2444d2a5ac9dce184e8faece89286a9996796409b96f4fffc6",
+      "block_number": 80,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_claim",
+      "role": "district",
+      "status": "CONFIRMED",
+      "tx_hash": "0x9e85775a39a1c17f2f539ec64b20eaf681466042fffc3d5d4914fe9f20e37513",
+      "block_number": 81,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "issue_claim",
+      "role": "bankA",
+      "status": "CONFIRMED",
+      "tx_hash": "0xdf7675b091f0e1939556623ad457e214e05128747525597c3b9f026e93a8cd3b",
+      "block_number": 82,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "submit_record",
+      "role": "platform",
+      "status": "CONFIRMED",
+      "tx_hash": "0x38752d69a850b61dd8e35876fb86fa9fd6897e6fd2c7d72412780a9cffdd0959",
+      "block_number": 83,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "fund_budget_approve",
+      "role": "district",
+      "status": "CONFIRMED",
+      "tx_hash": "0xbd64de591aec1a684dcc49170ea64b8d68b77424a7be9eaf886de94c4e6d8430",
+      "block_number": 84,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "fund_budget",
+      "role": "district",
+      "status": "CONFIRMED",
+      "tx_hash": "0x15f787b8a263d7873d87db462cb8068d642e7a3012af6169af55dafe71186dd4",
+      "block_number": 85,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_claim",
+      "role": "district",
+      "status": "CONFIRMED",
+      "tx_hash": "0xa2643a1eb290b90ed253945bbdae30785be58243918cea59e65c6a2f93b8cf98",
+      "block_number": 86,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "issue_claim",
+      "role": "bankA",
+      "status": "CONFIRMED",
+      "tx_hash": "0x767f543a82fc284f96e5eceaa176583501d1789fd4433de823d70162d355c00d",
+      "block_number": 87,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "request_payment",
+      "role": "representative",
+      "status": "CONFIRMED",
+      "tx_hash": "0xf3761284a2182f83674f77c5f364f04d571b71e72d54915a29dfeadee3e7369a",
+      "block_number": 88,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "confirm_service",
+      "role": "owner1",
+      "status": "CONFIRMED",
+      "tx_hash": "0x63586e8f324a77b1a88f06634d7e6d91ca77fd1c980d32a20f113166e7d643df",
+      "block_number": 89,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_payment",
+      "role": "owner1",
+      "status": "CONFIRMED",
+      "tx_hash": "0x07f5b0fb4b660fb96a3f9b21a09aba2186c52a055796535a791f9c572bd71487",
+      "block_number": 90,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_payment",
+      "role": "owner2",
+      "status": "CONFIRMED",
+      "tx_hash": "0x0c55e2ae6fe8688c48b8b5c670277b17cd60ffeeffa7c7e57003d7062d281612",
+      "block_number": 91,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "execute_payment",
+      "role": "bankA",
+      "status": "CONFIRMED",
+      "tx_hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+      "block_number": 92,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "request_payment",
+      "role": "representative",
+      "status": "CONFIRMED",
+      "tx_hash": "0xc8b5af54b95a7ab8d9bd8cce3c43658524adb4624a04794d570f8077a0483d38",
+      "block_number": 93,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "confirm_service",
+      "role": "owner1",
+      "status": "CONFIRMED",
+      "tx_hash": "0x43b70ed727e4f139e8d54d944cb40831aeeeb63288f2ce5433e9ac60032c9647",
+      "block_number": 94,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_payment",
+      "role": "owner1",
+      "status": "CONFIRMED",
+      "tx_hash": "0x1722c59908c62812a75b9048a309c8c6e85337adf2642c25fed0c8d71cf7793a",
+      "block_number": 95,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_payment",
+      "role": "owner2",
+      "status": "CONFIRMED",
+      "tx_hash": "0x19843a31e746f3c199dc5ffe54eab2bb57b093857dd2a9de5c5bb603ee65a051",
+      "block_number": 96,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "execute_payment",
+      "role": "bankA",
+      "status": "PRECHECK_FAILED",
+      "tx_hash": null,
+      "block_number": null,
+      "error_code": "SCOPE_NOT_ALLOWED",
+      "error_name": "ScopeNotAllowed"
+    },
+    {
+      "action": "request_payment",
+      "role": "representative",
+      "status": "CONFIRMED",
+      "tx_hash": "0xbcb144f2264daf2024bcd28f782941f2e880f22c30774c4389d7dc5c831a82ad",
+      "block_number": 97,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "confirm_service",
+      "role": "owner1",
+      "status": "CONFIRMED",
+      "tx_hash": "0x83132a2aeae42eb851ea4a7754ae0cde5d7a62011ebb596ebf98ebb3b4a0a2d8",
+      "block_number": 98,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_payment",
+      "role": "owner1",
+      "status": "CONFIRMED",
+      "tx_hash": "0x1dec74b84819f08bfdf1f050635e4bf0aab42fb13c9d86040093e1c2191fe19a",
+      "block_number": 99,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "approve_payment",
+      "role": "owner2",
+      "status": "CONFIRMED",
+      "tx_hash": "0x3c7810dd0be5414095e70d025ae232e1d0b66bb4261045245818136cdbf83e86",
+      "block_number": 100,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "execute_payment",
+      "role": "bankA",
+      "status": "CONFIRMED",
+      "tx_hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+      "block_number": 104,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "advance_clock",
+      "role": "operator",
+      "status": "CONFIRMED",
+      "tx_hash": "0x2b3c514961f3904d8bce1aba69906683e7c5b81be866f592714786b35edad75f",
+      "block_number": 105,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "return_expired",
+      "role": "operator",
+      "status": "CONFIRMED",
+      "tx_hash": "0xbc8a2209a7a2878ec2c35f1b8715e36c8c6cdec9e46e566c7fbd6ee53251ea92",
+      "block_number": 106,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "return_budget_expired",
+      "role": "operator",
+      "status": "CONFIRMED",
+      "tx_hash": "0x128242d2287bb40c0eccee0e14b1e5293f590f423fb80a560d61153973cf6508",
+      "block_number": 107,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "return_budget_expired",
+      "role": "operator",
+      "status": "CONFIRMED",
+      "tx_hash": "0xc0986a3ca1837cba60cae49ec414c1149f9294dc1d493c6bc46bd46907e90abc",
+      "block_number": 108,
+      "error_code": null,
+      "error_name": null
+    },
+    {
+      "action": "propose_policy",
+      "role": "representative",
+      "status": "CONFIRMED",
+      "tx_hash": "0x475318c106b4ec902e0c2d70ae03687efc3db309ae4a0bf8d90aa096d4adb918",
+      "block_number": 109,
+      "error_code": null,
+      "error_name": null
+    }
+  ],
+  "afterReturn": {
+    "block": 109,
+    "period": 202701,
+    "ownerCount": 8,
+    "activePolicy": 3,
+    "vendorBalance": 160000,
+    "banks": {
+      "H": 340000,
+      "A": 380000,
+      "B": 160000,
+      "D": 20000,
+      "C": 100000
+    },
+    "vendors": {
+      "vendor": 160000,
+      "paintingVendor": 100000,
+      "lightingVendor": 20000,
+      "rentalVendor": 0
+    },
+    "payments": [
+      {
+        "hash": "0xc6ff6768537ea3242a796c9999bd6547b76356d091508d89bc3a2744b6fe3ecf",
+        "block": 57,
+        "request": 1,
+        "period": 202610,
+        "amount": 80000,
+        "payer": "bankH",
+        "payee": "bankB",
+        "operating": 0,
+        "incentive": 0
+      },
+      {
+        "hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+        "block": 67,
+        "request": 2,
+        "period": 202611,
+        "amount": 80000,
+        "payer": "bankH",
+        "payee": "bankB",
+        "operating": 0,
+        "incentive": 0
+      },
+      {
+        "hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+        "block": 92,
+        "request": 3,
+        "period": 202611,
+        "amount": 100000,
+        "payer": "bankA",
+        "payee": "bankC",
+        "operating": 100000,
+        "incentive": 0
+      },
+      {
+        "hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+        "block": 104,
+        "request": 5,
+        "period": 202611,
+        "amount": 20000,
+        "payer": "bankA",
+        "payee": "bankD",
+        "operating": 0,
+        "incentive": 20000
+      }
+    ],
+    "balances": {
+      "parking_revenue": 26240,
+      "operating_voucher": 0,
+      "incentive_voucher": 0
+    },
+    "paid": {
+      "parking_revenue": 0,
+      "operating_voucher": 0,
+      "incentive_voucher": 0
+    },
+    "shares": {
+      "parking_revenue": 0,
+      "operating_voucher": 0,
+      "incentive_voucher": 0
+    },
+    "totalShare": 0
+  },
+  "operations": {
+    "/v1/buildings/building-1/claims": [
+      {
+        "source": "chain",
+        "tx_hash": "0x767f543a82fc284f96e5eceaa176583501d1789fd4433de823d70162d355c00d",
+        "block": 87,
+        "program": 1,
+        "period": 202611,
+        "first": 4,
+        "second": 5,
+        "amount": 40000,
+        "status": "Issued",
+        "reason_code": null,
+        "contract_address": "0x65339967869239bAe6dE14300B63CBdac4c0Df32",
+        "issued_amount": 40000,
+        "demo_timestamp": 1793458800,
+        "approval_ready": null,
+        "approval_error": null,
+        "expected_amount": null,
+        "decision_event": {
+          "source": "chain_log",
+          "event": "ClaimApproved",
+          "tx_hash": "0xa2643a1eb290b90ed253945bbdae30785be58243918cea59e65c6a2f93b8cf98",
+          "block_number": 86,
+          "block_hash": "0xf6977b3216f81f8276891ab66d83279ec3a2238601bd8fff434ca9fbffc95c44",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "decision_timestamp": 1793458800,
+        "record_event": {
+          "source": "chain_log",
+          "event": "MonthRecorded",
+          "tx_hash": "0x38752d69a850b61dd8e35876fb86fa9fd6897e6fd2c7d72412780a9cffdd0959",
+          "block_number": 83,
+          "block_hash": "0xd851fbf38a285093a33634dd564e4d76c7d5b07babf196b51ea389471b9a35f4",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "record_timestamp": 1793458800
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xdf7675b091f0e1939556623ad457e214e05128747525597c3b9f026e93a8cd3b",
+        "block": 82,
+        "program": 0,
+        "period": 202611,
+        "first": 5,
+        "second": 5,
+        "amount": 100000,
+        "status": "Issued",
+        "reason_code": null,
+        "contract_address": "0x65339967869239bAe6dE14300B63CBdac4c0Df32",
+        "issued_amount": 100000,
+        "demo_timestamp": 1793458800,
+        "approval_ready": null,
+        "approval_error": null,
+        "expected_amount": null,
+        "decision_event": {
+          "source": "chain_log",
+          "event": "ClaimApproved",
+          "tx_hash": "0x9e85775a39a1c17f2f539ec64b20eaf681466042fffc3d5d4914fe9f20e37513",
+          "block_number": 81,
+          "block_hash": "0x219e370aca8f5461c596952af69fa2259dd450599ec7492e3574768ec6c2e20e",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "decision_timestamp": 1793458800,
+        "record_event": {
+          "source": "chain_log",
+          "event": "MonthRecorded",
+          "tx_hash": "0xf69c4c49d0d7323401c21a9947a909db7f90d1b2596604caa28eda4d9b8cfb73",
+          "block_number": 78,
+          "block_hash": "0xd5418976e924173126471dfd142d0a2a0d0b29535a0265800438ef99ab750c78",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "record_timestamp": 1793458800
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x4cf17292fc5ad92f062db43d5a89a2c2f3c551f562639198bad9fb48c17cba8a",
+        "block": 77,
+        "program": 1,
+        "period": 202610,
+        "first": 3,
+        "second": 5,
+        "amount": 0,
+        "status": "Rejected",
+        "reason_code": "USAGE_BELOW_THRESHOLD",
+        "contract_address": "0x65339967869239bAe6dE14300B63CBdac4c0Df32",
+        "issued_amount": 0,
+        "demo_timestamp": 1793458800,
+        "approval_ready": null,
+        "approval_error": null,
+        "expected_amount": null,
+        "decision_event": {
+          "source": "chain_log",
+          "event": "ClaimRejected",
+          "tx_hash": "0x4cf17292fc5ad92f062db43d5a89a2c2f3c551f562639198bad9fb48c17cba8a",
+          "block_number": 77,
+          "block_hash": "0x7d8ac2142eeabcbca297c5a04fc11a8f802dca964d48e07832311d619a087c22",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "decision_timestamp": 1793458800,
+        "record_event": {
+          "source": "chain_log",
+          "event": "MonthRecorded",
+          "tx_hash": "0xc0c0e6ed0eb2b01a35850502ddacda319525bb768722e77e0d25963ab3b8cc32",
+          "block_number": 76,
+          "block_hash": "0xd3db3d0728381420bd0e42da5e1a5d5fabd9a1027e3248e2286062f310075650",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "record_timestamp": 1793458800
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x1d3b3082cd0be2589ecfaf547ef4ae22812b3597861187141d4dc0cbcf5bee87",
+        "block": 75,
+        "program": 0,
+        "period": 202610,
+        "first": 5,
+        "second": 3,
+        "amount": 0,
+        "status": "Held",
+        "reason_code": "CAPACITY_REDUCED",
+        "contract_address": "0x65339967869239bAe6dE14300B63CBdac4c0Df32",
+        "issued_amount": 0,
+        "demo_timestamp": 1793458800,
+        "approval_ready": false,
+        "approval_error": "MINIMUM_OPEN_SPACES_NOT_MET",
+        "expected_amount": null,
+        "decision_event": {
+          "source": "chain_log",
+          "event": "ClaimHeld",
+          "tx_hash": "0x1d3b3082cd0be2589ecfaf547ef4ae22812b3597861187141d4dc0cbcf5bee87",
+          "block_number": 75,
+          "block_hash": "0x8143b7a62776d64aaa9ec675d723e1ca0673ac25dc46db766e2922ddbbf061b9",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "decision_timestamp": 1793458800,
+        "record_event": {
+          "source": "chain_log",
+          "event": "MonthRecorded",
+          "tx_hash": "0x8c10dc96474a474cad701aba33d86d862a39bf8c2629af3191ca34e90b14f125",
+          "block_number": 74,
+          "block_hash": "0xfab52d1161f04d3ae6640c314db8274df0fca837a776225680a07f7b199b688b",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "record_timestamp": 1793458800
+      }
+    ],
+    "/v1/buildings/building-1/settlements": [
+      {
+        "source": "chain+database",
+        "tx_hash": "0xe800ec7f1e50a747020de607dad5d093062634bcbdd92f6771a1018d20c1fba3",
+        "block": 62,
+        "settlement_id": "LW-6bad1e70546145388b8631600002",
+        "settlement_id_hex": "0x4c572d3662616431653730353436313435333838623836333136303030303200",
+        "state": "CONVERTED",
+        "period": 202611,
+        "building_share": 93120,
+        "demo_timestamp": 1793458800,
+        "record": {
+          "source": "database",
+          "record_id": "b284388a-3e42-43ff-bbb0-fac330596c99",
+          "period": 202611,
+          "settlement_id": "LW-6bad1e70546145388b8631600002",
+          "building_share": 93120,
+          "gross_amount": 160000,
+          "pg_fee_amount": 4800,
+          "net_amount": 155200,
+          "operator_share": 62080,
+          "state": "CONVERTED",
+          "submitter_role": "platform",
+          "offchain_reference": "parking-LW-6bad1e70546145388b8631600002",
+          "submit_job_id": "31e8201e-33ce-4fe8-8dd0-92084058dd48",
+          "convert_job_id": "65b5aafd-1455-4cd6-bf94-1684374b23fb",
+          "deposit_confirmation": {
+            "source": "database",
+            "settlement_id_hex": "0x4c572d3662616431653730353436313435333838623836333136303030303200",
+            "confirmation_kind": "demo_evidence_only",
+            "simulation_only": true,
+            "amount": 93120,
+            "reference": "deposit-LW-6bad1e70546145388b8631600002",
+            "actor_role": "bankH",
+            "recorded_at": "2026-11-23T17:00:50.685298Z"
+          }
+        }
+      },
+      {
+        "source": "chain+database",
+        "tx_hash": "0x8800a133aff21abd4ec5e06acb7513e1e0aa98ad9bba137cfb40dcf37a2038fe",
+        "block": 52,
+        "settlement_id": "LW-e91ae7f867e448d99ed01e0a4fd0",
+        "settlement_id_hex": "0x4c572d6539316165376638363765343438643939656430316530613466643000",
+        "state": "CONVERTED",
+        "period": 202610,
+        "building_share": 93120,
+        "demo_timestamp": 1790812800,
+        "record": {
+          "source": "database",
+          "record_id": "0c9b3efd-3d29-4d2a-9d22-ea3271ad3f98",
+          "period": 202610,
+          "settlement_id": "LW-e91ae7f867e448d99ed01e0a4fd0",
+          "building_share": 93120,
+          "gross_amount": 160000,
+          "pg_fee_amount": 4800,
+          "net_amount": 155200,
+          "operator_share": 62080,
+          "state": "CONVERTED",
+          "submitter_role": "platform",
+          "offchain_reference": "parking-LW-e91ae7f867e448d99ed01e0a4fd0",
+          "submit_job_id": "52c09ba1-70de-46ef-8e18-64a4a06027b3",
+          "convert_job_id": "73e20328-d64e-4cca-a7e9-23434e4dca2c",
+          "deposit_confirmation": {
+            "source": "database",
+            "settlement_id_hex": "0x4c572d6539316165376638363765343438643939656430316530613466643000",
+            "confirmation_kind": "demo_evidence_only",
+            "simulation_only": true,
+            "amount": 93120,
+            "reference": "deposit-LW-e91ae7f867e448d99ed01e0a4fd0",
+            "actor_role": "bankH",
+            "recorded_at": "2026-11-23T17:00:48.174977Z"
+          }
+        }
+      }
+    ],
+    "/v1/buildings/building-1/requests": [
+      {
+        "source": "chain",
+        "tx_hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+        "block": 104,
+        "request_id": "5",
+        "recipient": "0xd177F46A426039E06758bC2F8FaccC2aBBB541c3",
+        "purpose": "0x6c69676874696e67000000000000000000000000000000000000000000000000",
+        "amount": 20000,
+        "payment_source": 1,
+        "period": 202611,
+        "demo_timestamp": 1793458800,
+        "chain_status": "Paid",
+        "approvals": 2,
+        "approvals_required": 2,
+        "service_confirmed": true,
+        "creation_event": {
+          "source": "chain_log",
+          "event": "PaymentRequested",
+          "tx_hash": "0xbcb144f2264daf2024bcd28f782941f2e880f22c30774c4389d7dc5c831a82ad",
+          "block_number": 97,
+          "block_hash": "0xe871980a12fbeb4340ec84398929e84c18617a32dd92cb3e1bc6502952ec7f41",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "execution_event": {
+          "source": "chain_log",
+          "event": "PaymentExecuted",
+          "tx_hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+          "block_number": 104,
+          "block_hash": "0xbf3e2648c96c8c5789f2f6aac2feaffa9c958b329847038dcdc6af8b9f05b684",
+          "log_index": 7,
+          "recorded_at": null
+        },
+        "from_bank": "bankA",
+        "to_bank": "bankD"
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xc8b5af54b95a7ab8d9bd8cce3c43658524adb4624a04794d570f8077a0483d38",
+        "block": 93,
+        "request_id": "4",
+        "recipient": "0xA274C2F90938607A1C42b2E73f7C85053468ca63",
+        "purpose": "0x72656e74616c0000000000000000000000000000000000000000000000000000",
+        "amount": 30000,
+        "payment_source": 1,
+        "period": 202611,
+        "demo_timestamp": 1793458800,
+        "chain_status": "Ready",
+        "approvals": 2,
+        "approvals_required": 2,
+        "service_confirmed": true,
+        "creation_event": {
+          "source": "chain_log",
+          "event": "PaymentRequested",
+          "tx_hash": "0xc8b5af54b95a7ab8d9bd8cce3c43658524adb4624a04794d570f8077a0483d38",
+          "block_number": 93,
+          "block_hash": "0xe1d3ba5ac64420f54fad04679d849dd209861257350231dd2faf58d0d4ffcdec",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "execution_event": null,
+        "from_bank": "bankA",
+        "to_bank": null
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+        "block": 92,
+        "request_id": "3",
+        "recipient": "0x2542dA5944E06B699322272c407D60CB7fb4E241",
+        "purpose": "0x7061696e74696e67000000000000000000000000000000000000000000000000",
+        "amount": 100000,
+        "payment_source": 1,
+        "period": 202611,
+        "demo_timestamp": 1793458800,
+        "chain_status": "Paid",
+        "approvals": 2,
+        "approvals_required": 2,
+        "service_confirmed": true,
+        "creation_event": {
+          "source": "chain_log",
+          "event": "PaymentRequested",
+          "tx_hash": "0xf3761284a2182f83674f77c5f364f04d571b71e72d54915a29dfeadee3e7369a",
+          "block_number": 88,
+          "block_hash": "0xf37278df566dda32721ff20cb9e3eed53ec498237d5a5f4376ac7c0ec7baf11c",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "execution_event": {
+          "source": "chain_log",
+          "event": "PaymentExecuted",
+          "tx_hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+          "block_number": 92,
+          "block_hash": "0xe3fa6c2ee1b53d9cc2720031b92cc2388a74778544f4cd709fc8b3c2d2be2de0",
+          "log_index": 7,
+          "recorded_at": null
+        },
+        "from_bank": "bankA",
+        "to_bank": "bankC"
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+        "block": 67,
+        "request_id": "2",
+        "recipient": "0x0Fc626f183F8E3284A3A498d666402DBB55869F4",
+        "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+        "amount": 80000,
+        "payment_source": 0,
+        "period": 202611,
+        "demo_timestamp": 1793458800,
+        "chain_status": "Paid",
+        "approvals": 2,
+        "approvals_required": 2,
+        "service_confirmed": true,
+        "creation_event": {
+          "source": "chain_log",
+          "event": "PaymentRequested",
+          "tx_hash": "0x294a510943c46cd8392cd8ac52e76f5cfbded4075a15ee35101af24ebb4871b1",
+          "block_number": 63,
+          "block_hash": "0xa4f8eb55e5ac04bd3ffe8c5bccf9b596799ca6cccfed48d707faa241f74905d4",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "execution_event": {
+          "source": "chain_log",
+          "event": "PaymentExecuted",
+          "tx_hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+          "block_number": 67,
+          "block_hash": "0xafe1f84a0818cb4009489916fb63a086d47f17c3c67eaae2f79e759db716a63f",
+          "log_index": 6,
+          "recorded_at": null
+        },
+        "from_bank": "bankH",
+        "to_bank": "bankB"
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xc6ff6768537ea3242a796c9999bd6547b76356d091508d89bc3a2744b6fe3ecf",
+        "block": 57,
+        "request_id": "1",
+        "recipient": "0x0Fc626f183F8E3284A3A498d666402DBB55869F4",
+        "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+        "amount": 80000,
+        "payment_source": 0,
+        "period": 202610,
+        "demo_timestamp": 1790812800,
+        "chain_status": "Paid",
+        "approvals": 2,
+        "approvals_required": 2,
+        "service_confirmed": true,
+        "creation_event": {
+          "source": "chain_log",
+          "event": "PaymentRequested",
+          "tx_hash": "0x4040f69880113eeb976c8a7bae8a1f11f607247e883088db8b7e008dac9fa21a",
+          "block_number": 53,
+          "block_hash": "0xd8672cb27385f68b43cd8249eb8aa38ca20fcf99794186773ad472188b6f1fca",
+          "log_index": 0,
+          "recorded_at": null
+        },
+        "execution_event": {
+          "source": "chain_log",
+          "event": "PaymentExecuted",
+          "tx_hash": "0xc6ff6768537ea3242a796c9999bd6547b76356d091508d89bc3a2744b6fe3ecf",
+          "block_number": 57,
+          "block_hash": "0xaed9f3579ccd38976bea0512591e74ce6f7b65a33077a1863ab3835e3484989e",
+          "log_index": 6,
+          "recorded_at": null
+        },
+        "from_bank": "bankH",
+        "to_bank": "bankB"
+      }
+    ],
+    "/v1/buildings/building-1/grant-activity": [
+      {
+        "source": "chain",
+        "tx_hash": "0xc0986a3ca1837cba60cae49ec414c1149f9294dc1d493c6bc46bd46907e90abc",
+        "block": 108,
+        "event": "BudgetReturned",
+        "program": 1,
+        "amount": 160000,
+        "recipient": "0x7496D10E42eA6f88EFF28f30E7D73174276db9cb",
+        "purpose": null,
+        "period": null,
+        "demo_timestamp": 1798729200
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x128242d2287bb40c0eccee0e14b1e5293f590f423fb80a560d61153973cf6508",
+        "block": 107,
+        "event": "BudgetReturned",
+        "program": 0,
+        "amount": 100000,
+        "recipient": "0x7496D10E42eA6f88EFF28f30E7D73174276db9cb",
+        "purpose": null,
+        "period": null,
+        "demo_timestamp": 1798729200
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xbc8a2209a7a2878ec2c35f1b8715e36c8c6cdec9e46e566c7fbd6ee53251ea92",
+        "block": 106,
+        "event": "GrantReturned",
+        "program": 1,
+        "amount": 20000,
+        "recipient": "0x7496D10E42eA6f88EFF28f30E7D73174276db9cb",
+        "purpose": null,
+        "period": null,
+        "demo_timestamp": 1798729200
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+        "block": 104,
+        "event": "GrantSpent",
+        "program": 1,
+        "amount": 20000,
+        "recipient": "0xd177F46A426039E06758bC2F8FaccC2aBBB541c3",
+        "purpose": "0x6c69676874696e67000000000000000000000000000000000000000000000000",
+        "period": null,
+        "demo_timestamp": 1793458800
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+        "block": 92,
+        "event": "GrantSpent",
+        "program": 0,
+        "amount": 100000,
+        "recipient": "0x2542dA5944E06B699322272c407D60CB7fb4E241",
+        "purpose": "0x7061696e74696e67000000000000000000000000000000000000000000000000",
+        "period": null,
+        "demo_timestamp": 1793458800
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x767f543a82fc284f96e5eceaa176583501d1789fd4433de823d70162d355c00d",
+        "block": 87,
+        "event": "GrantIssued",
+        "program": 1,
+        "amount": 40000,
+        "recipient": null,
+        "purpose": null,
+        "period": 202611,
+        "demo_timestamp": 1793458800
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x15f787b8a263d7873d87db462cb8068d642e7a3012af6169af55dafe71186dd4",
+        "block": 85,
+        "event": "BudgetFunded",
+        "program": 1,
+        "amount": 200000,
+        "recipient": null,
+        "purpose": null,
+        "period": null,
+        "demo_timestamp": 1793458800
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xdf7675b091f0e1939556623ad457e214e05128747525597c3b9f026e93a8cd3b",
+        "block": 82,
+        "event": "GrantIssued",
+        "program": 0,
+        "amount": 100000,
+        "recipient": null,
+        "purpose": null,
+        "period": 202611,
+        "demo_timestamp": 1793458800
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x46baf0e7698eef2444d2a5ac9dce184e8faece89286a9996796409b96f4fffc6",
+        "block": 80,
+        "event": "BudgetFunded",
+        "program": 0,
+        "amount": 200000,
+        "recipient": null,
+        "purpose": null,
+        "period": null,
+        "demo_timestamp": 1793458800
+      }
+    ],
+    "/v1/interbank": [
+      {
+        "source": "chain",
+        "tx_hash": "0x6b0af7195422f7e505e0e3e1d426805833477b9a0a26455c480981a928129937",
+        "block": 104,
+        "log_index": 5,
+        "timestamp": 1793458800,
+        "same_bank": false,
+        "from_bank": "bankA",
+        "to_bank": "bankD",
+        "from_bank_address": "0x94Ffdf56dc496a26a02edd065E77a4d3b888d67b",
+        "to_bank_address": "0x284A812696F5E03208Ce99A3048fD00B0B1fd4eC",
+        "payer": "0x65339967869239bAe6dE14300B63CBdac4c0Df32",
+        "payee": "0xd177F46A426039E06758bC2F8FaccC2aBBB541c3",
+        "amount": 20000
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xa886bab3ee94362c9a004155edbf90f145b8c17690d06127c18309ef5a2e3b00",
+        "block": 92,
+        "log_index": 5,
+        "timestamp": 1793458800,
+        "same_bank": false,
+        "from_bank": "bankA",
+        "to_bank": "bankC",
+        "from_bank_address": "0x94Ffdf56dc496a26a02edd065E77a4d3b888d67b",
+        "to_bank_address": "0xCf20148fA0CaAc8E322f2CE59f6D99d378F44a47",
+        "payer": "0x65339967869239bAe6dE14300B63CBdac4c0Df32",
+        "payee": "0x2542dA5944E06B699322272c407D60CB7fb4E241",
+        "amount": 100000
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x558b907498a2e1895a49bc98184f9406a02a9b564847abe2a447196dbfe0617d",
+        "block": 67,
+        "log_index": 5,
+        "timestamp": 1793458800,
+        "same_bank": false,
+        "from_bank": "bankH",
+        "to_bank": "bankB",
+        "from_bank_address": "0x8BdD3C7F53B4de11df6E94c5430e6c37737E6c14",
+        "to_bank_address": "0x6B46E1D8312b785362eB07d191613EE4dA1a4cAb",
+        "payer": "0xf6561F56af3514e3BA6D7f95E04f2843306B1710",
+        "payee": "0x0Fc626f183F8E3284A3A498d666402DBB55869F4",
+        "amount": 80000
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xc6ff6768537ea3242a796c9999bd6547b76356d091508d89bc3a2744b6fe3ecf",
+        "block": 57,
+        "log_index": 5,
+        "timestamp": 1790812800,
+        "same_bank": false,
+        "from_bank": "bankH",
+        "to_bank": "bankB",
+        "from_bank_address": "0x8BdD3C7F53B4de11df6E94c5430e6c37737E6c14",
+        "to_bank_address": "0x6B46E1D8312b785362eB07d191613EE4dA1a4cAb",
+        "payer": "0xf6561F56af3514e3BA6D7f95E04f2843306B1710",
+        "payee": "0x0Fc626f183F8E3284A3A498d666402DBB55869F4",
+        "amount": 80000
+      }
+    ],
+    "/v1/banks/accounts": [
+      {
+        "source": "chain",
+        "tx_hash": "0xf8fa384fd7bf037133b254e08eacf47503daca1fe1c934dda1cfe32c1365299e",
+        "block": 3,
+        "bank_role": "bankH",
+        "bank_address": "0x8BdD3C7F53B4de11df6E94c5430e6c37737E6c14",
+        "token_address": "0x7C5c053d52Bf4289910604Bbc41B00d128ef2A64",
+        "balance": 340000,
+        "issued": null,
+        "redeemed": null,
+        "incoming": null,
+        "outgoing": null
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x89633becfb02c24a9671e8cfc10333739bc4aa6249a6c6d6f572467749448f59",
+        "block": 4,
+        "bank_role": "bankA",
+        "bank_address": "0x94Ffdf56dc496a26a02edd065E77a4d3b888d67b",
+        "token_address": "0x7e98be433a43D4Fea094348FA7a67596fF3ddFb7",
+        "balance": 380000,
+        "issued": null,
+        "redeemed": null,
+        "incoming": null,
+        "outgoing": null
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x0d3fb1899223bc0a5b242f0011d9186edbd1930937b2fc9980901cea121ddfd9",
+        "block": 5,
+        "bank_role": "bankB",
+        "bank_address": "0x6B46E1D8312b785362eB07d191613EE4dA1a4cAb",
+        "token_address": "0x813389a272DAfA336B813884Fe5604C3d6CA4Dc4",
+        "balance": 160000,
+        "issued": null,
+        "redeemed": null,
+        "incoming": null,
+        "outgoing": null
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xf9327629ae758f2481a6bc111158b7c1df08159f6127b480fdbf33b20d97596c",
+        "block": 6,
+        "bank_role": "bankC",
+        "bank_address": "0xCf20148fA0CaAc8E322f2CE59f6D99d378F44a47",
+        "token_address": "0x26Ec085dF9dD74b24641D377481BF039e8cFb39B",
+        "balance": 100000,
+        "issued": null,
+        "redeemed": null,
+        "incoming": null,
+        "outgoing": null
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x298e1bd44e9d33b64d70d40b5a10308c3c7594ee26510f68733adbca13873a85",
+        "block": 7,
+        "bank_role": "bankD",
+        "bank_address": "0x284A812696F5E03208Ce99A3048fD00B0B1fd4eC",
+        "token_address": "0x2b9Ca36CB88e3FE408d14a572A69601Ee5FCCCe6",
+        "balance": 20000,
+        "issued": null,
+        "redeemed": null,
+        "incoming": null,
+        "outgoing": null
+      }
+    ],
+    "/v1/vendors": [
+      {
+        "source": "chain",
+        "tx_hash": "0x3cc0d88213f6cb87b4600c15054df54e088d056037c214061344b67174bd48dd",
+        "block": 32,
+        "vendor_role": "vendor",
+        "address": "0x0Fc626f183F8E3284A3A498d666402DBB55869F4",
+        "bank_role": "bankB",
+        "balance": 160000
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0xe096eb4b69c44334c30186c9bf6c53389170a168854833b322a4e7742439b994",
+        "block": 44,
+        "vendor_role": "paintingVendor",
+        "address": "0x2542dA5944E06B699322272c407D60CB7fb4E241",
+        "bank_role": "bankC",
+        "balance": 100000
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x3570c505366b6e0f74f7e4dd7dff844c166d60f620d86c930a97343f53ede9c6",
+        "block": 46,
+        "vendor_role": "lightingVendor",
+        "address": "0xd177F46A426039E06758bC2F8FaccC2aBBB541c3",
+        "bank_role": "bankD",
+        "balance": 20000
+      },
+      {
+        "source": "chain",
+        "tx_hash": "0x903520b3e6876fd9b79b2448946cf68296c923420b27c03a7684172f0c351f54",
+        "block": 48,
+        "vendor_role": "rentalVendor",
+        "address": "0xA274C2F90938607A1C42b2E73f7C85053468ca63",
+        "bank_role": "bankB",
+        "balance": 0
+      }
+    ]
+  },
+  "ballots": {
+    "102": {
+      "source": "database",
+      "tx_hash": null,
+      "block": null,
+      "proposal_id": "4",
+      "resident": "102",
+      "support": true,
+      "recorded_at": "2026-11-23T17:01:10.826501Z"
+    },
+    "103": {
+      "source": "database",
+      "tx_hash": null,
+      "block": null,
+      "proposal_id": "4",
+      "resident": "103",
+      "support": false,
+      "recorded_at": "2026-11-23T17:01:11.538356Z"
+    }
+  },
+  "mismatches": []
+}

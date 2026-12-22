@@ -1,0 +1,2 @@
+record_type,business_id,scenario_id,request_id,settlement_id,invoice_id,chain_id,vault,tx_hash,status
+demo_operating_record,demo-payment-5,g4-out-of-scope,5,,,91342,0xb45f1a48e04875340079804233b5484f7e348335,0xd230135633ec0cd4eba2c0270b05cea6882597efd6f1c1a01fa3030b369c46ac,0

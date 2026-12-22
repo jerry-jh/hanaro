@@ -1,0 +1,1159 @@
+{
+  "date_kst": "2026-11-19",
+  "baseline_backend_commit": "f175aabbfd89cc0239ab2aff10918153eece41ee",
+  "source_comparison": [
+    {
+      "path": "contracts/src/BuildingGovernance.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "7969998f81a82d6c3ee4812a46676cd1c1f2207ba18b93220b03660b8f54b159"
+    },
+    {
+      "path": "contracts/src/DemoClock.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "3518b6ad91fd84f76f1aad5138315ff3b87874c2fc79fd7fec073ef0c4af1a11"
+    },
+    {
+      "path": "contracts/src/Errors.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "53c9470ceaa5555942ac198deac59141c709c5c76b721a7cfee18a032e23633f"
+    },
+    {
+      "path": "contracts/src/InterbankSettlement.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "a15e81b37d1424734257156360786f525276f91e24ee6d27e49d8092f6e580e5"
+    },
+    {
+      "path": "contracts/src/IVoucherIssuer.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "831af4ac5b189e9c50f5d3cf609dacf72faec39ea5f6ca08e1174a832924b6ab"
+    },
+    {
+      "path": "contracts/src/MockDepositToken.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "b24d0fe5241cd9e02738539cd400abb1ba9bec85b0b5e14b1a6b65683d34bf8f"
+    },
+    {
+      "path": "contracts/src/MockWholesaleCBDC.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "c4affa7de1b76de8002f966ce6d8205e874334ba8bed6aec3ce434fe294bbc3c"
+    },
+    {
+      "path": "contracts/src/SettlementVault.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "3ba514d4bc19b6952ed7acba19ea9475272b11a9ec336ae74c0a645d7ba17204"
+    },
+    {
+      "path": "contracts/src/VoucherClaims.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "ee636f58d8eb3eddd1754414a4e4a9bda4e613e6a11f4726fbf111af0be6bc16"
+    },
+    {
+      "path": "contracts/src/VoucherIssuer.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "761005771138dc296051a6ec4b02ca4a17ee37d0b6a23bd1c16a36f4a97cf64c"
+    },
+    {
+      "path": "contracts/src/VoucherPrograms.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "6725a0e72ceecaed022d5ec69111de2ddcb43bb638ec068b8cae516b11b9679f"
+    },
+    {
+      "path": "contracts/src/VoucherWallet.sol",
+      "git_normalized_equal": true,
+      "prior_evm_hash_matches_current_raw": true,
+      "prior_evm_hash_matches_git_line_ending_variant": true,
+      "current_sha256": "b844b5a4ce851f7e8603d320d58842f634326675e38ed32817441c1b81d05c31"
+    }
+  ],
+  "abi_comparison": [
+    {
+      "path": "contracts/abi/BuildingGovernance.json",
+      "json_equal": true,
+      "functions": 19,
+      "events": 9,
+      "errors": 9,
+      "compiled_abi_equal": true
+    },
+    {
+      "path": "contracts/abi/DemoClock.json",
+      "json_equal": true,
+      "functions": 4,
+      "events": 2,
+      "errors": 3,
+      "compiled_abi_equal": true
+    },
+    {
+      "path": "contracts/abi/InterbankSettlement.json",
+      "json_equal": true,
+      "functions": 4,
+      "events": 4,
+      "errors": 4,
+      "compiled_abi_equal": true
+    },
+    {
+      "path": "contracts/abi/MockDepositToken.json",
+      "json_equal": true,
+      "functions": 33,
+      "events": 11,
+      "errors": 16,
+      "compiled_abi_equal": true
+    },
+    {
+      "path": "contracts/abi/MockWholesaleCBDC.json",
+      "json_equal": true,
+      "functions": 20,
+      "events": 8,
+      "errors": 13,
+      "compiled_abi_equal": true
+    },
+    {
+      "path": "contracts/abi/SettlementVault.json",
+      "json_equal": true,
+      "functions": 25,
+      "events": 9,
+      "errors": 16,
+      "compiled_abi_equal": true
+    },
+    {
+      "path": "contracts/abi/VoucherIssuer.json",
+      "json_equal": true,
+      "functions": 35,
+      "events": 15,
+      "errors": 24,
+      "compiled_abi_equal": true
+    }
+  ],
+  "actions": [
+    {
+      "action": "propose_policy",
+      "contract": "BuildingGovernance",
+      "function": "propose((bytes32,bytes32,address[],uint256,uint256)[],uint8,bytes32)",
+      "outputs": [
+        "uint256"
+      ],
+      "mutability": "nonpayable",
+      "roles": [
+        "representative"
+      ],
+      "signer_role": "representative"
+    },
+    {
+      "action": "vote",
+      "contract": "BuildingGovernance",
+      "function": "vote(uint256,bool)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "owner1",
+        "owner2",
+        "owner3",
+        "owner4",
+        "owner5",
+        "owner6",
+        "owner7",
+        "owner8"
+      ],
+      "signer_role": "actor"
+    },
+    {
+      "action": "close_proposal",
+      "contract": "BuildingGovernance",
+      "function": "close(uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "admin",
+        "operator"
+      ],
+      "signer_role": "operator"
+    },
+    {
+      "action": "submit_settlement",
+      "contract": "SettlementVault",
+      "function": "submitSettlement(bytes32,uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "platform"
+      ],
+      "signer_role": "platform"
+    },
+    {
+      "action": "convert_settlement",
+      "contract": "MockDepositToken",
+      "function": "convertSettlement(address,bytes32,uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "bankA"
+      ],
+      "signer_role": "bankA"
+    },
+    {
+      "action": "request_payment",
+      "contract": "SettlementVault",
+      "function": "requestPayment(uint256,address,bytes32,uint8)",
+      "outputs": [
+        "uint256"
+      ],
+      "mutability": "nonpayable",
+      "roles": [
+        "representative"
+      ],
+      "signer_role": "representative"
+    },
+    {
+      "action": "confirm_service",
+      "contract": "SettlementVault",
+      "function": "confirmService(uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "owner1",
+        "owner2",
+        "owner3",
+        "owner4",
+        "owner5",
+        "owner6",
+        "owner7",
+        "owner8"
+      ],
+      "signer_role": "actor"
+    },
+    {
+      "action": "approve_payment",
+      "contract": "SettlementVault",
+      "function": "approvePayment(uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "owner1",
+        "owner2",
+        "owner3",
+        "owner4",
+        "owner5",
+        "owner6",
+        "owner7",
+        "owner8"
+      ],
+      "signer_role": "actor"
+    },
+    {
+      "action": "execute_payment",
+      "contract": "SettlementVault",
+      "function": "executePayment(uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "bankA"
+      ],
+      "signer_role": "bankA"
+    },
+    {
+      "action": "fund_budget_approve",
+      "contract": "MockDepositToken",
+      "function": "approve(address,uint256)",
+      "outputs": [
+        "bool"
+      ],
+      "mutability": "nonpayable",
+      "roles": [
+        "district"
+      ],
+      "signer_role": "district"
+    },
+    {
+      "action": "fund_budget",
+      "contract": "VoucherIssuer",
+      "function": "fundBudget(uint8,uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "district"
+      ],
+      "signer_role": "district"
+    },
+    {
+      "action": "apply_for_support",
+      "contract": "SettlementVault",
+      "function": "applyForSupport()",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "representative"
+      ],
+      "signer_role": "actor"
+    },
+    {
+      "action": "enroll",
+      "contract": "VoucherIssuer",
+      "function": "enroll(address,uint256,uint256,uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "district"
+      ],
+      "signer_role": "district"
+    },
+    {
+      "action": "submit_record",
+      "contract": "VoucherIssuer",
+      "function": "submitRecord(address,uint8,uint32,uint256,uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "platform"
+      ],
+      "signer_role": "platform"
+    },
+    {
+      "action": "approve_claim",
+      "contract": "VoucherIssuer",
+      "function": "approveClaim(address,uint8,uint32)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "district"
+      ],
+      "signer_role": "district"
+    },
+    {
+      "action": "hold_claim",
+      "contract": "VoucherIssuer",
+      "function": "holdClaim(address,uint8,uint32,bytes32)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "district"
+      ],
+      "signer_role": "district"
+    },
+    {
+      "action": "reject_claim",
+      "contract": "VoucherIssuer",
+      "function": "rejectClaim(address,uint8,uint32,bytes32)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "district"
+      ],
+      "signer_role": "district"
+    },
+    {
+      "action": "issue_claim",
+      "contract": "VoucherIssuer",
+      "function": "issueClaim(address,uint8,uint32)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "bankA"
+      ],
+      "signer_role": "bankA"
+    },
+    {
+      "action": "return_expired",
+      "contract": "VoucherIssuer",
+      "function": "returnExpired(address,uint8)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "admin",
+        "district",
+        "operator"
+      ],
+      "signer_role": "operator"
+    },
+    {
+      "action": "return_budget_expired",
+      "contract": "VoucherIssuer",
+      "function": "returnBudgetExpired(uint8)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "admin",
+        "district",
+        "operator"
+      ],
+      "signer_role": "operator"
+    },
+    {
+      "action": "advance_clock",
+      "contract": "DemoClock",
+      "function": "advance(uint256)",
+      "outputs": [],
+      "mutability": "nonpayable",
+      "roles": [
+        "operator"
+      ],
+      "signer_role": "operator"
+    }
+  ],
+  "literal_view_call_sites_checked": 78,
+  "literal_view_calls": [
+    {
+      "file": "app/chain.py",
+      "line": 409,
+      "contract": "DemoClock",
+      "getter": "operator"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 414,
+      "contract": "BuildingGovernance",
+      "getter": "proposals"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 473,
+      "contract": "BuildingGovernance",
+      "getter": "rule"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 514,
+      "contract": "SettlementVault",
+      "getter": "getRequest"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 530,
+      "contract": "BuildingGovernance",
+      "getter": "rule"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 544,
+      "contract": "VoucherIssuer",
+      "getter": "enrollment"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 569,
+      "contract": "VoucherIssuer",
+      "getter": "getClaim"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 587,
+      "contract": "SettlementVault",
+      "getter": "getSettlement"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 588,
+      "contract": "MockDepositToken",
+      "getter": "balanceOf"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 634,
+      "contract": "SettlementVault",
+      "getter": "getSettlement"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 445,
+      "contract": "BuildingGovernance",
+      "getter": "activePolicy"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 447,
+      "contract": "BuildingGovernance",
+      "getter": "ownerCount"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 448,
+      "contract": "BuildingGovernance",
+      "getter": "totalWeight"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 474,
+      "contract": "BuildingGovernance",
+      "getter": "activePolicy"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 527,
+      "contract": "SettlementVault",
+      "getter": "requestStatus"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 548,
+      "contract": "VoucherIssuer",
+      "getter": "programs"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 572,
+      "contract": "VoucherIssuer",
+      "getter": "expiry"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 635,
+      "contract": "MockDepositToken",
+      "getter": "balanceOf"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 446,
+      "contract": "BuildingGovernance",
+      "getter": "nextProposalId"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 479,
+      "contract": "BuildingGovernance",
+      "getter": "isRecipient"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 549,
+      "contract": "VoucherIssuer",
+      "getter": "voucherBalance"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 679,
+      "contract": "BuildingGovernance",
+      "getter": "proposals"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 683,
+      "contract": "SettlementVault",
+      "getter": "getRequest"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 689,
+      "contract": "SettlementVault",
+      "getter": "getSettlement"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 348,
+      "contract": "DemoClock",
+      "getter": "timestamp"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 349,
+      "contract": "DemoClock",
+      "getter": "period"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 450,
+      "contract": "BuildingGovernance",
+      "getter": "owners"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 482,
+      "contract": "SettlementVault",
+      "getter": "paidByPeriod"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 561,
+      "contract": "VoucherIssuer",
+      "getter": "registeredVault"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 581,
+      "contract": "VoucherIssuer",
+      "getter": "voucherBalance"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 582,
+      "contract": "VoucherIssuer",
+      "getter": "budget"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 660,
+      "contract": "DemoClock",
+      "getter": "timestamp"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 661,
+      "contract": "DemoClock",
+      "getter": "period"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 664,
+      "contract": "MockDepositToken",
+      "getter": "balanceOf"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 665,
+      "contract": "VoucherIssuer",
+      "getter": "voucherBalance"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 666,
+      "contract": "VoucherIssuer",
+      "getter": "voucherBalance"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 668,
+      "contract": "BuildingGovernance",
+      "getter": "activePolicy"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 675,
+      "contract": "VoucherIssuer",
+      "getter": "getClaim"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 556,
+      "contract": "MockDepositToken",
+      "getter": "balanceOf"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 559,
+      "contract": "SettlementVault",
+      "getter": "activeSupportMode"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 560,
+      "contract": "VoucherIssuer",
+      "getter": "application"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 686,
+      "contract": "SettlementVault",
+      "getter": "requestStatus"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 431,
+      "contract": "BuildingGovernance",
+      "getter": "owners"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 432,
+      "contract": "BuildingGovernance",
+      "getter": "weightOf"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 433,
+      "contract": "BuildingGovernance",
+      "getter": "voted"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 554,
+      "contract": "VoucherIssuer",
+      "getter": "budget"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 670,
+      "contract": "VoucherIssuer",
+      "getter": "application"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 671,
+      "contract": "VoucherIssuer",
+      "getter": "enrollment"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 537,
+      "contract": "SettlementVault",
+      "getter": "approved"
+    },
+    {
+      "file": "app/chain.py",
+      "line": 672,
+      "contract": "VoucherIssuer",
+      "getter": "budget"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 184,
+      "contract": "VoucherIssuer",
+      "getter": "voucherBalance"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 148,
+      "contract": "BuildingGovernance",
+      "getter": "proposals"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 156,
+      "contract": "VoucherIssuer",
+      "getter": "getClaim"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 164,
+      "contract": "SettlementVault",
+      "getter": "getSettlement"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 173,
+      "contract": "VoucherIssuer",
+      "getter": "application"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 141,
+      "contract": "SettlementVault",
+      "getter": "getRequest"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 172,
+      "contract": "VoucherIssuer",
+      "getter": "enrollment"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 180,
+      "contract": "VoucherIssuer",
+      "getter": "budget"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 225,
+      "contract": "DemoClock",
+      "getter": "timestamp"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 225,
+      "contract": "DemoClock",
+      "getter": "period"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 233,
+      "contract": "MockDepositToken",
+      "getter": "balanceOf"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 235,
+      "contract": "VoucherIssuer",
+      "getter": "voucherBalance"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 142,
+      "contract": "SettlementVault",
+      "getter": "requestStatus"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 200,
+      "contract": "SettlementVault",
+      "getter": "getRequest"
+    },
+    {
+      "file": "app/ledger.py",
+      "line": 284,
+      "contract": "DemoClock",
+      "getter": "timestamp"
+    },
+    {
+      "file": "app/support.py",
+      "line": 75,
+      "contract": "MockDepositToken",
+      "getter": "allowance"
+    },
+    {
+      "file": "app/support.py",
+      "line": 98,
+      "contract": "SettlementVault",
+      "getter": "getRequest"
+    },
+    {
+      "file": "app/support.py",
+      "line": 159,
+      "contract": "VoucherIssuer",
+      "getter": "enrollment"
+    },
+    {
+      "file": "app/support.py",
+      "line": 164,
+      "contract": "VoucherIssuer",
+      "getter": "getClaim"
+    },
+    {
+      "file": "app/support.py",
+      "line": 150,
+      "contract": "DemoClock",
+      "getter": "timestamp"
+    },
+    {
+      "file": "app/support.py",
+      "line": 150,
+      "contract": "DemoClock",
+      "getter": "period"
+    },
+    {
+      "file": "app/support.py",
+      "line": 153,
+      "contract": "VoucherIssuer",
+      "getter": "application"
+    },
+    {
+      "file": "app/support.py",
+      "line": 176,
+      "contract": "VoucherIssuer",
+      "getter": "budget"
+    },
+    {
+      "file": "app/support.py",
+      "line": 177,
+      "contract": "VoucherIssuer",
+      "getter": "voucherBalance"
+    },
+    {
+      "file": "app/support.py",
+      "line": 103,
+      "contract": "DemoClock",
+      "getter": "timestamp"
+    },
+    {
+      "file": "app/support.py",
+      "line": 103,
+      "contract": "DemoClock",
+      "getter": "period"
+    },
+    {
+      "file": "app/support.py",
+      "line": 120,
+      "contract": "VoucherIssuer",
+      "getter": "voucherBalance"
+    },
+    {
+      "file": "app/support.py",
+      "line": 121,
+      "contract": "VoucherIssuer",
+      "getter": "voucherBalance"
+    }
+  ],
+  "ledger_event_definitions_missing": [],
+  "precheck_error_supplements": [
+    "ApprovalsMissing",
+    "CommitmentMissing",
+    "InsufficientVoucherBalance",
+    "MinimumOpenSpacesNotMet",
+    "MonthlyLimit",
+    "ScopeNotAllowed",
+    "UnregisteredRecipient",
+    "UsageBelowThreshold"
+  ],
+  "manifest": {
+    "chain_id": 91342,
+    "role_maps_identical": true,
+    "contract_addresses_changed": 8,
+    "old_keys": [
+      "chainId",
+      "contracts",
+      "creations",
+      "deployTransactions",
+      "deployedAt",
+      "explorer",
+      "network",
+      "roles",
+      "scenario"
+    ],
+    "new_keys": [
+      "chainId",
+      "contracts",
+      "network",
+      "roles"
+    ],
+    "registry_validation": "passed",
+    "writes_enabled": false
+  },
+  "giwa_read_validation": {
+    "status": "not_run",
+    "reason": "No GIWA_RPC_URL or CHAIN_RPC_URL configured"
+  },
+  "anvil": {
+    "status": "passed",
+    "client": "anvil/v1.7.1",
+    "chain_id": 91342,
+    "forked": false,
+    "fresh_deployment": true,
+    "unique_confirmed_jobs": 17,
+    "action_results_including_replay": 18,
+    "payment": {
+      "tx_hash": "0x5a57233749f227be47eceb80ab073f3956adfec90e57684da34134fd913641f0",
+      "job_id": "2afffbdb-21d5-4300-a4c1-d90336a1aaff",
+      "receipt_status": 1,
+      "events": [
+        {
+          "contract": "MockDepositToken",
+          "event": "Transfer",
+          "args": {
+            "from": "0x4ebC2b6085f979bB84B66BDd8A7cDeD26267aF72",
+            "to": "0x0000000000000000000000000000000000000000",
+            "value": 80000
+          },
+          "log_index": 0
+        },
+        {
+          "contract": "MockDepositToken",
+          "event": "InterbankSent",
+          "args": {
+            "customer": "0x4ebC2b6085f979bB84B66BDd8A7cDeD26267aF72",
+            "amount": 80000
+          },
+          "log_index": 1
+        },
+        {
+          "contract": "MockWholesaleCBDC",
+          "event": "Transfer",
+          "args": {
+            "from": "0x1DD69F17421F69B7e51c6DAEbFA44430808d3427",
+            "to": "0xEAD6d5Ec39d58C4f62b0Ba4b7044BB8faBEF7c37",
+            "value": 80000
+          },
+          "log_index": 2
+        },
+        {
+          "contract": "MockDepositTokenB",
+          "event": "Transfer",
+          "args": {
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0x6D72899033c5D52e93F65253F487Ec0Be4Be847a",
+            "value": 80000
+          },
+          "log_index": 3
+        },
+        {
+          "contract": "MockDepositTokenB",
+          "event": "InterbankReceived",
+          "args": {
+            "customer": "0x6D72899033c5D52e93F65253F487Ec0Be4Be847a",
+            "amount": 80000
+          },
+          "log_index": 4
+        },
+        {
+          "contract": "InterbankSettlement",
+          "event": "InterbankSettled",
+          "args": {
+            "payerBank": "0x1DD69F17421F69B7e51c6DAEbFA44430808d3427",
+            "payeeBank": "0xEAD6d5Ec39d58C4f62b0Ba4b7044BB8faBEF7c37",
+            "payer": "0x4ebC2b6085f979bB84B66BDd8A7cDeD26267aF72",
+            "payee": "0x6D72899033c5D52e93F65253F487Ec0Be4Be847a",
+            "amount": 80000
+          },
+          "log_index": 5
+        },
+        {
+          "contract": "SettlementVault",
+          "event": "PaymentExecuted",
+          "args": {
+            "requestId": 1,
+            "recipient": "0x6D72899033c5D52e93F65253F487Ec0Be4Be847a",
+            "amount": 80000,
+            "payerBank": "0x1DD69F17421F69B7e51c6DAEbFA44430808d3427",
+            "payeeBank": "0xEAD6d5Ec39d58C4f62b0Ba4b7044BB8faBEF7c37",
+            "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+            "period": 202610,
+            "policyId": 1
+          },
+          "log_index": 6
+        }
+      ],
+      "before": {
+        "a_supply": 93120,
+        "a_bankA": 0,
+        "a_bankB": 0,
+        "a_district": 0,
+        "a_vendor": 0,
+        "a_operator": 0,
+        "a_vault": 93120,
+        "b_supply": 0,
+        "b_bankA": 0,
+        "b_bankB": 0,
+        "b_district": 0,
+        "b_vendor": 0,
+        "b_operator": 0,
+        "b_vault": 0,
+        "wholesale_supply": 1000000,
+        "wholesale_bankA": 500000,
+        "wholesale_bankB": 500000,
+        "wholesale_district": 0,
+        "wholesale_vendor": 0,
+        "wholesale_operator": 0,
+        "wholesale_vault": 0,
+        "a_cumulativeConverted": 93120,
+        "a_cumulativeRedeemed": 0,
+        "a_cumulativeSent": 0,
+        "a_cumulativeReceived": 0,
+        "a_district_deposit": 0,
+        "b_cumulativeConverted": 0,
+        "b_cumulativeRedeemed": 0,
+        "b_cumulativeSent": 0,
+        "b_cumulativeReceived": 0,
+        "b_district_deposit": 0
+      },
+      "after": {
+        "a_supply": 13120,
+        "a_bankA": 0,
+        "a_bankB": 0,
+        "a_district": 0,
+        "a_vendor": 0,
+        "a_operator": 0,
+        "a_vault": 13120,
+        "b_supply": 80000,
+        "b_bankA": 0,
+        "b_bankB": 0,
+        "b_district": 0,
+        "b_vendor": 80000,
+        "b_operator": 0,
+        "b_vault": 0,
+        "wholesale_supply": 1000000,
+        "wholesale_bankA": 420000,
+        "wholesale_bankB": 580000,
+        "wholesale_district": 0,
+        "wholesale_vendor": 0,
+        "wholesale_operator": 0,
+        "wholesale_vault": 0,
+        "a_cumulativeConverted": 93120,
+        "a_cumulativeRedeemed": 0,
+        "a_cumulativeSent": 80000,
+        "a_cumulativeReceived": 0,
+        "a_district_deposit": 0,
+        "b_cumulativeConverted": 0,
+        "b_cumulativeRedeemed": 0,
+        "b_cumulativeSent": 0,
+        "b_cumulativeReceived": 80000,
+        "b_district_deposit": 0
+      },
+      "same_hash_nonce_redispatch": true
+    },
+    "rollback": [
+      {
+        "stage": "last_leg",
+        "tx_hash": "0x43377ca3eec0a32014a611f95aa6bb66af1bee85ec3c44306c985513b29ea9e5",
+        "status": 0,
+        "error": "NotRegisteredCustomer",
+        "assets_unchanged": true,
+        "logs": 0,
+        "gas_used": 91646,
+        "native_gas_cost_wei": "91737008327132",
+        "native_fee_rollback_claimed": false
+      },
+      {
+        "stage": "middle_leg",
+        "tx_hash": "0x05e8b7ffad9f8baf6ce7bdfc64b6af82052417d9d4fd83ecc852862740997070",
+        "status": 0,
+        "error": "InsufficientWholesale",
+        "assets_unchanged": true,
+        "logs": 0,
+        "gas_used": 75165,
+        "native_gas_cost_wei": "75230368820715",
+        "native_fee_rollback_claimed": false
+      }
+    ],
+    "full_voucher_api_e2e": "not_run; plan only",
+    "postgres_scope": "fresh dedicated loopback cluster; Base.metadata.create_all, not operational migration",
+    "owned_services_stopped": true
+  },
+  "backend_tests": {
+    "passed": 172,
+    "skipped": 2,
+    "duration_seconds": 93.74,
+    "scope": "tests/ excluding opt-in PostgreSQL; no actual GIWA integration"
+  },
+  "foundry": {
+    "passed": 177,
+    "failed": 0,
+    "skipped": 0,
+    "suites": 19,
+    "mode": "offline local EVM"
+  },
+  "kit_tests": {
+    "utf8_mode": {
+      "passed": 20,
+      "failed": 0
+    },
+    "windows_cp949": {
+      "passed": 19,
+      "failed": 1,
+      "failure": "UnicodeDecodeError reading UTF-8 baseline deployment JSON"
+    },
+    "rpc_echoed_raw_marker_leak_reproduced": true,
+    "source_sha256": "a326513de7503bf530f64f0c7e8e15c56ce8758ddbaca95418364eb232715e54"
+  },
+  "input_sha256": {
+    "app/actions.py": "f0418b4d6d6cd9319bab147b1b33f9f015faa8325b41fc81629d55b8c858df22",
+    "app/auth.py": "4d9c97adfd91cfef38be71f6a2348b2f8c3adbc692c0aae2a7e0cc01b7019775",
+    "app/business.py": "53963590eaee6c39a7fc278c2ef697242440db0e6154a382be5afc8358dc3bfd",
+    "app/chain.py": "3a0fef696627b265c238dd8efaa637afa644575da215449b4e940a7c303f064b",
+    "app/config.py": "f82500db609fc9277fe8f82d15c0b255ca3fbe3a8fcbe04415cf193eb4801a3c",
+    "app/contract_registry.py": "5424d4d7371f54eb1552867d14f02308d5c75f36b1190b83b73d34523cb1fb5b",
+    "app/database.py": "d2da7f600afc261c5ae12c060db4e571bcf1b8a6126defa280cb53a5966af64e",
+    "app/ledger.py": "3efd532eddf24ed1e42745b825e0b4f25d791ec86e35d4d2751b740234f66e36",
+    "app/main.py": "90b6b47c86ac398bdcf995e280ab41dc01b30f4ff9675248443e2bc0d7df3686",
+    "app/models.py": "ecf3ef0f6aed06249ee7cfee19494db45521dbad58c71e9abef55c8b1c07256e",
+    "app/read_api.py": "207e8725bd0a8c0cc1aeda46cd186a20c7860b7b47e7edeb7b9b70a0e0dc6e9f",
+    "app/schemas.py": "f76061f0df2598a4eba4f20dd8f69de0fe6cdbed2a0ee03a9761aad90827eb0a",
+    "app/settlements.py": "240166af6b6b7907ec38a933176cab3fed94d484c6e12db1c75032f462f8bdbc",
+    "app/settlement_api.py": "225c6e53588efbeb7aebfae6f70e6c22ad93df2cb4d1efd9071392fbb4369305",
+    "app/support.py": "266b30e7e14b62efb4892ea96997e465080f6e7727325a9bd2d49382c08ffee0",
+    "app/transactions.py": "6c94a9ed7f38955c219bce5facfbebffa792de65cd68a1de2b9a57ea36d30c47",
+    "app/__init__.py": "568d3ea3feb1cac550ccb348614360243a6328ebf2a731426703dcde24cdb379",
+    "contracts/script/Deploy.s.sol": "25fd268dfc434c8c04e10b9ec115821d5e5381370a33d637e9c1d73e7507ecfa",
+    "contracts/script/Scenario.s.sol": "0ebd739975d4bb5a00cbdcabe9aa049eff2cf8621b4cafd854c3b185b4b83ec5",
+    "contracts/script/VoucherScenario.s.sol": "90ee5395a1b2d3e4e2399f659000d4502abb32c34ebc7a98a7738644796ec275",
+    "contracts/config/local-kit.json": "5df0db36a72b632ddebca458583b74545898fbb979205654dab36477a32058f8",
+    "contracts/tools/local_kit.py": "a326513de7503bf530f64f0c7e8e15c56ce8758ddbaca95418364eb232715e54",
+    "contracts/test/test_local_kit.py": "eff3d90f1e082da79c9f7b47863f9791b30211c5fdd7a0adc270914bb1258fc9"
+  }
+}

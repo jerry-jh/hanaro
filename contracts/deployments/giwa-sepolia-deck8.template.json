@@ -1,0 +1,33 @@
+{
+  "network": "giwa-sepolia-deck8",
+  "chainId": 91342,
+  "writeEnabled": false,
+  "deploymentBlock": null,
+  "contracts": {},
+  "roles": {},
+  "banks": {
+    "bankA": {"letter": "A", "name": "A은행", "role": "미추홀구 구금고"},
+    "bankB": {"letter": "B", "name": "B은행", "role": "플랫폼 정산은행"},
+    "bankC": {"letter": "C", "name": "C은행", "role": "건물 1 관리단"},
+    "bankD": {"letter": "D", "name": "D은행", "role": "건물 2 관리단"},
+    "bankE": {"letter": "E", "name": "E은행", "role": "건물 3 관리단"},
+    "bankF": {"letter": "F", "name": "F은행", "role": "청소업체"},
+    "bankG": {"letter": "G", "name": "G은행", "role": "수선·도색업체"},
+    "bankH": {"letter": "H", "name": "H은행", "role": "조명업체"}
+  },
+  "buildings": {
+    "building-1": {"name": "건물 1", "type": "아파트", "bank": "bankC"},
+    "building-2": {"name": "건물 2", "type": "빌라", "bank": "bankD"},
+    "building-3": {"name": "건물 3", "type": "주택", "bank": "bankE"}
+  },
+  "vendorBanks": {
+    "vendor": "bankF",
+    "paintingVendor": "bankG",
+    "lightingVendor": "bankH"
+  },
+  "defaultBuilding": "building-2",
+  "districtBank": "bankA",
+  "platformBank": "bankB",
+  "scenarioPeriod": 202611,
+  "rejectedRecipient": "0x000000000000000000000000000000000000dEaD"
+}

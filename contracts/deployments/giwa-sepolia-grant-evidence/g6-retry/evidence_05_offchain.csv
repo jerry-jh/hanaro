@@ -1,0 +1,2 @@
+record_type,business_id,scenario_id,request_id,settlement_id,invoice_id,chain_id,vault,tx_hash,status
+demo_operating_record,demo-payment-4,g6-retry,4,,,91342,0xb45f1a48e04875340079804233b5484f7e348335,0xbb72c0872b53ba0bb9c04086f476d259a8163ee61075bae023173f505a7d7ce9,1

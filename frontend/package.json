@@ -1,0 +1,22 @@
+{
+  "name": "hanaro-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "setup": "npm --prefix apps/frontend-v2 ci && npm --prefix apps/console ci",
+    "dev": "npm run dev:mobile",
+    "dev:mobile": "npm --prefix apps/frontend-v2 run dev -- --port 3010",
+    "dev:console": "npm --prefix apps/console run dev -- --port 3000",
+    "typecheck": "npm --prefix apps/frontend-v2 run typecheck && npm --prefix apps/console run typecheck",
+    "lint": "npm --prefix apps/frontend-v2 run lint && npm --prefix apps/console run lint",
+    "test": "npm --prefix apps/frontend-v2 test",
+    "build": "npm run build:mobile && npm run build:console",
+    "build:mobile": "npm --prefix apps/frontend-v2 run build",
+    "build:console": "npm --prefix apps/console run build",
+    "postinstall": "npm run setup"
+  }
+}

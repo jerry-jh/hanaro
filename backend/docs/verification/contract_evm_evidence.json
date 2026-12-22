@@ -1,0 +1,1025 @@
+{
+  "rpc": "http://127.0.0.1:18545",
+  "client": "anvil/v1.7.1",
+  "chain_id": 91342,
+  "deployment": {
+    "network": "evm-verification-isolated",
+    "chainId": 91342,
+    "contracts": {
+      "DemoClock": "0x6c157be48c26ebab6839665c689440f937a6c39c",
+      "MockWholesaleCBDC": "0x5c50af216edb91e7cd2c14607fc3472cfc792c0e",
+      "MockDepositToken (은행 A)": "0xe01624a85162ba52d664e86ff40de6b5b2a2a7d3",
+      "MockDepositToken (은행 B)": "0x72dcb38770f504a2532d9e2ad8fe026bb8b4f086",
+      "InterbankSettlement": "0x52346363340cec0378f25aa6cad3761aab109063",
+      "BuildingGovernance": "0xc9874193aa91fcf4913e60114af7511765211105",
+      "SettlementVault": "0x620ed791fe93caabd2c56341992a95b542c3a517",
+      "VoucherIssuer": "0x3137daebae5b2ab726fd3611982a8a1029a0ae03"
+    },
+    "roles": {
+      "deployer": "0x7821EE6FC8Cc43e5E76cBBbc20078F76c17aaD36",
+      "centralBank": "0xe5fE506D58259F4ced57b1583f0739BD169C0710",
+      "bankA": "0x20203C9863719063D83adD6718b818F1fbC43207",
+      "bankB": "0xDB7EaC55e2A874059De3A5682F294C884b909631",
+      "platform": "0xaE3f9BCE11BFeDA24f45437aEfBb42Fa16C1D8Dc",
+      "representative": "0xd34Cfc4c8428Ed14Ffc9FA9e3521E6F231E3372e",
+      "operator": "0x4fDEEe4329Fd191EDE0a79a28f1bBfcF1c1e8002",
+      "vendor": "0xB910e5Eb56cD31Ed93d53baF5BB28ec5fC90e27A",
+      "district": "0x208046c9332Eda1444AC45Bece8604Cf9C6AcD3D",
+      "paintingVendor": "0x4168dfb92f1Ae12d0165f7652511Ac75A778aC2B",
+      "rentalVendor": "0x8f098C27c5667251408Ac7C94971A07C50976Bee",
+      "building2": "0x59b3f58F6af9584021248241564aad7d44Ca5241",
+      "building3": "0xF6bE2e5699BD6a8A847e89ecFF2ECCE77ab19551",
+      "owner1": "0x9194EC7C5a7089ae249af683A224338606A6D3Ae",
+      "owner2": "0x5916a0dCEAE5D71d7fdDa697c098e6b4D84E5e61",
+      "owner3": "0xc2c95C6f936667CAc52aA2D60474c8b683737c72",
+      "owner4": "0x418CBAfA7a51329eDbDB38a8cDf788f3F74942a8",
+      "owner5": "0xa0aEefcaD635E69b6c1637658Bb2A40357A52E8F",
+      "owner6": "0xB0E5166Ab4AfBB0C6E74C819397Db7F577155232",
+      "owner7": "0x0C798823e8f0D04ae6A2B7C5379ab762886ECd00",
+      "owner8": "0x0AE18A46C09373632610A18c52d1f16AaE8dcfee"
+    },
+    "writeEnabled": true
+  },
+  "jobs": [
+    {
+      "id": "cebd77f5-65d2-4486-8d3f-c2475eee30d0",
+      "action": "propose_policy",
+      "status": "CONFIRMED",
+      "tx_hash": "0xf4142f9519719e0ff5ad942c235e0898a4af60953c509def52dd1dc01343c4d4",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 90,
+      "confirmations": 1
+    },
+    {
+      "id": "78daca5c-624e-44d5-ac6b-319217b9de25",
+      "action": "vote",
+      "status": "CONFIRMED",
+      "tx_hash": "0xec58efd1dc0d8828d5069129f378373a682df4893ea7116fe9b8081927fadc5c",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 91,
+      "confirmations": 1
+    },
+    {
+      "id": "76837dd5-bb8b-48a6-a95f-9548df76560e",
+      "action": "vote",
+      "status": "CONFIRMED",
+      "tx_hash": "0xfabfe6d5a53a7db9c466e8c2d9b0224cc75b5151f84f8acebb1dbea1c0b54045",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 92,
+      "confirmations": 1
+    },
+    {
+      "id": "6c10d770-4110-4da0-9890-c9e5fc5e2a91",
+      "action": "vote",
+      "status": "CONFIRMED",
+      "tx_hash": "0xfc0c469d98f9b4c5077227223d309dd21faeeecc8161da222371329f0e349c24",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 93,
+      "confirmations": 1
+    },
+    {
+      "id": "d34f6547-dd64-419d-8e45-b0f85ff696a6",
+      "action": "vote",
+      "status": "CONFIRMED",
+      "tx_hash": "0x15c7c215ba487920ae13c686eed6a26b2cabebe10635e15fd66a5ceb8a511d27",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 94,
+      "confirmations": 1
+    },
+    {
+      "id": "f17441f7-0760-47f6-88a3-48c25d5dde75",
+      "action": "vote",
+      "status": "CONFIRMED",
+      "tx_hash": "0x4709a40e9fd6cdddf41f5d72cda167b6c61d8e40a70959fb17761d781b0755f3",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 95,
+      "confirmations": 1
+    },
+    {
+      "id": "8c03eb8c-5276-459c-92f8-862dee4947a9",
+      "action": "vote",
+      "status": "CONFIRMED",
+      "tx_hash": "0xbac3aced22f8c548c5b110acfe28696d4faf854a6f2cfbfb0d2bda31f4c90f83",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 96,
+      "confirmations": 1
+    },
+    {
+      "id": "ed12b983-58d2-491f-a325-8c768672a981",
+      "action": "vote",
+      "status": "CONFIRMED",
+      "tx_hash": "0x617760a767897827bc162fef32dd5f857b69fa3792b8e46db9c3b8e4cab7b4c5",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 97,
+      "confirmations": 1
+    },
+    {
+      "id": "851d2a88-6303-41d4-aa2d-9ba1020521b2",
+      "action": "advance_clock",
+      "status": "CONFIRMED",
+      "tx_hash": "0xb8607277c8f89cbae87643f52f72691d707fec464e996c2096e0c8b6f43e59d9",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 98,
+      "confirmations": 1
+    },
+    {
+      "id": "fbaed787-84c4-4986-88f7-d1cb8625f543",
+      "action": "close_proposal",
+      "status": "CONFIRMED",
+      "tx_hash": "0x0929e0d150f57780d26059e7d613f5e1306c572e3c5b6162c53abdcf7f8cdc94",
+      "nonce": 1,
+      "receipt_status": 1,
+      "block_number": 99,
+      "confirmations": 1
+    },
+    {
+      "id": "4a76ea83-c0d0-4ad1-850f-03ba4c9a74f5",
+      "action": "submit_settlement",
+      "status": "CONFIRMED",
+      "tx_hash": "0xff6d63403264be7c223b9faf31c2b03ebb9864b56d8b7a130a62d453ae6a5668",
+      "nonce": 0,
+      "receipt_status": 1,
+      "block_number": 100,
+      "confirmations": 1
+    },
+    {
+      "id": "4969f6e6-6ee1-4a4c-b210-620469ebdbb2",
+      "action": "convert_settlement",
+      "status": "CONFIRMED",
+      "tx_hash": "0x430d047fea454c8d4037ebf407b00008ef19defca53b9dc1c5aeeda23b7af96e",
+      "nonce": 5,
+      "receipt_status": 1,
+      "block_number": 101,
+      "confirmations": 1
+    },
+    {
+      "id": "ad6bace5-5221-4582-a76f-b94fa8f4b1a0",
+      "action": "request_payment",
+      "status": "CONFIRMED",
+      "tx_hash": "0x74a30a9766a3afaf7bbcd31c25d5dba4fbd76d33052123a2928b7eb538fd40e0",
+      "nonce": 1,
+      "receipt_status": 1,
+      "block_number": 102,
+      "confirmations": 1
+    },
+    {
+      "id": "4ed68cd9-dd73-438e-9301-6a2772b884e9",
+      "action": "confirm_service",
+      "status": "CONFIRMED",
+      "tx_hash": "0x1c748d29e4fc7a63fc5946003a5d4732d510529198dd2700f532b50abb7ded72",
+      "nonce": 1,
+      "receipt_status": 1,
+      "block_number": 103,
+      "confirmations": 1
+    },
+    {
+      "id": "31ce009b-dab3-45a4-9905-9b68643af0f4",
+      "action": "approve_payment",
+      "status": "CONFIRMED",
+      "tx_hash": "0xa59572c3aaa2967b43fc7d5078eb0d250f9856c30c1b403ad257b8a9d2373664",
+      "nonce": 2,
+      "receipt_status": 1,
+      "block_number": 104,
+      "confirmations": 1
+    },
+    {
+      "id": "ed07d730-747f-4c10-a2cf-31ed8991a9c3",
+      "action": "approve_payment",
+      "status": "CONFIRMED",
+      "tx_hash": "0xe4420ba10a6923a501f6e86858cb21b9e69ddc8268b06dea61e999d288ffec2e",
+      "nonce": 1,
+      "receipt_status": 1,
+      "block_number": 105,
+      "confirmations": 1
+    },
+    {
+      "id": "a09cc156-b703-4de7-8eec-978324d3357d",
+      "action": "execute_payment",
+      "status": "CONFIRMED",
+      "tx_hash": "0x509fd4663d2e28b1d2bbcbc6c9736853fbf51664ae1acf2c72d714e5c49d5ca3",
+      "nonce": 6,
+      "receipt_status": 1,
+      "block_number": 106,
+      "confirmations": 1
+    },
+    {
+      "id": "a09cc156-b703-4de7-8eec-978324d3357d",
+      "action": "execute_payment",
+      "status": "CONFIRMED",
+      "tx_hash": "0x509fd4663d2e28b1d2bbcbc6c9736853fbf51664ae1acf2c72d714e5c49d5ca3",
+      "nonce": 6,
+      "receipt_status": 1,
+      "block_number": 106,
+      "confirmations": 1
+    }
+  ],
+  "abi": {
+    "BuildingGovernance": "exact JSON equality",
+    "DemoClock": "exact JSON equality",
+    "InterbankSettlement": "exact JSON equality",
+    "MockDepositToken": "exact JSON equality",
+    "MockWholesaleCBDC": "exact JSON equality",
+    "SettlementVault": "exact JSON equality",
+    "VoucherIssuer": "exact JSON equality"
+  },
+  "actions": {
+    "propose_policy": "BuildingGovernance.propose",
+    "vote": "BuildingGovernance.vote",
+    "close_proposal": "BuildingGovernance.close",
+    "submit_settlement": "SettlementVault.submitSettlement",
+    "convert_settlement": "MockDepositToken.convertSettlement",
+    "request_payment": "SettlementVault.requestPayment",
+    "confirm_service": "SettlementVault.confirmService",
+    "approve_payment": "SettlementVault.approvePayment",
+    "execute_payment": "SettlementVault.executePayment",
+    "fund_budget_approve": "MockDepositToken.approve",
+    "fund_budget": "VoucherIssuer.fundBudget",
+    "apply_for_support": "SettlementVault.applyForSupport",
+    "enroll": "VoucherIssuer.enroll",
+    "submit_record": "VoucherIssuer.submitRecord",
+    "approve_claim": "VoucherIssuer.approveClaim",
+    "hold_claim": "VoucherIssuer.holdClaim",
+    "reject_claim": "VoucherIssuer.rejectClaim",
+    "issue_claim": "VoucherIssuer.issueClaim",
+    "return_expired": "VoucherIssuer.returnExpired",
+    "return_budget_expired": "VoucherIssuer.returnBudgetExpired",
+    "advance_clock": "DemoClock.advance"
+  },
+  "payment": {
+    "before": {
+      "a_supply": 93120,
+      "a_bankA": 0,
+      "a_bankB": 0,
+      "a_district": 0,
+      "a_vendor": 0,
+      "a_operator": 0,
+      "a_vault": 93120,
+      "b_supply": 0,
+      "b_bankA": 0,
+      "b_bankB": 0,
+      "b_district": 0,
+      "b_vendor": 0,
+      "b_operator": 0,
+      "b_vault": 0,
+      "wholesale_supply": 1000000,
+      "wholesale_bankA": 500000,
+      "wholesale_bankB": 500000,
+      "wholesale_district": 0,
+      "wholesale_vendor": 0,
+      "wholesale_operator": 0,
+      "wholesale_vault": 0,
+      "a_cumulativeConverted": 93120,
+      "a_cumulativeRedeemed": 0,
+      "a_cumulativeSent": 0,
+      "a_cumulativeReceived": 0,
+      "a_district_deposit": 0,
+      "b_cumulativeConverted": 0,
+      "b_cumulativeRedeemed": 0,
+      "b_cumulativeSent": 0,
+      "b_cumulativeReceived": 0,
+      "b_district_deposit": 0
+    },
+    "after": {
+      "a_supply": 13120,
+      "a_bankA": 0,
+      "a_bankB": 0,
+      "a_district": 0,
+      "a_vendor": 0,
+      "a_operator": 0,
+      "a_vault": 13120,
+      "b_supply": 80000,
+      "b_bankA": 0,
+      "b_bankB": 0,
+      "b_district": 0,
+      "b_vendor": 80000,
+      "b_operator": 0,
+      "b_vault": 0,
+      "wholesale_supply": 1000000,
+      "wholesale_bankA": 420000,
+      "wholesale_bankB": 580000,
+      "wholesale_district": 0,
+      "wholesale_vendor": 0,
+      "wholesale_operator": 0,
+      "wholesale_vault": 0,
+      "a_cumulativeConverted": 93120,
+      "a_cumulativeRedeemed": 0,
+      "a_cumulativeSent": 80000,
+      "a_cumulativeReceived": 0,
+      "a_district_deposit": 0,
+      "b_cumulativeConverted": 0,
+      "b_cumulativeRedeemed": 0,
+      "b_cumulativeSent": 0,
+      "b_cumulativeReceived": 80000,
+      "b_district_deposit": 0
+    },
+    "job": {
+      "id": "a09cc156-b703-4de7-8eec-978324d3357d",
+      "building_id": "building-1",
+      "action": "execute_payment",
+      "status": "CONFIRMED",
+      "execution": "dispatch",
+      "actor_role": "bankA",
+      "chain_id": 91342,
+      "contract": "SettlementVault",
+      "function": "executePayment",
+      "contract_address": "0x620ed791FE93caabd2c56341992A95b542c3A517",
+      "signer_role": "bankA",
+      "signer_address": "0x20203C9863719063D83adD6718b818F1fbC43207",
+      "nonce": 6,
+      "tx_hash": "0x509fd4663d2e28b1d2bbcbc6c9736853fbf51664ae1acf2c72d714e5c49d5ca3",
+      "request_id": null,
+      "proposal_id": null,
+      "target_proposal_id": null,
+      "target_request_id": "1",
+      "program": null,
+      "claim_period": null,
+      "claim_id": null,
+      "approval_job_id": null,
+      "audit_url": "/v1/jobs/a09cc156-b703-4de7-8eec-978324d3357d/audit",
+      "precheck_selector": "0x00000000",
+      "error_selector": null,
+      "error_name": null,
+      "error_code": null,
+      "receipt_status": 1,
+      "block_number": 106,
+      "block_hash": "0x586a756fdf71f51ae5dab582a953a4be9d293957d75f4c7521ee2ea62a959098",
+      "confirmations": 1,
+      "receipt": {
+        "transaction_hash": "0x509fd4663d2e28b1d2bbcbc6c9736853fbf51664ae1acf2c72d714e5c49d5ca3",
+        "transaction_index": 0,
+        "block_number": 106,
+        "block_hash": "0x586a756fdf71f51ae5dab582a953a4be9d293957d75f4c7521ee2ea62a959098",
+        "status": 1,
+        "gas_used": 270377,
+        "cumulative_gas_used": 270377
+      },
+      "events": [
+        {
+          "contract": "MockDepositToken",
+          "event": "Transfer",
+          "args": {
+            "from": "0x620ed791FE93caabd2c56341992A95b542c3A517",
+            "to": "0x0000000000000000000000000000000000000000",
+            "value": 80000
+          },
+          "log_index": 0
+        },
+        {
+          "contract": "MockDepositToken",
+          "event": "InterbankSent",
+          "args": {
+            "customer": "0x620ed791FE93caabd2c56341992A95b542c3A517",
+            "amount": 80000
+          },
+          "log_index": 1
+        },
+        {
+          "contract": "MockWholesaleCBDC",
+          "event": "Transfer",
+          "args": {
+            "from": "0x20203C9863719063D83adD6718b818F1fbC43207",
+            "to": "0xDB7EaC55e2A874059De3A5682F294C884b909631",
+            "value": 80000
+          },
+          "log_index": 2
+        },
+        {
+          "contract": "MockDepositTokenB",
+          "event": "Transfer",
+          "args": {
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0xB910e5Eb56cD31Ed93d53baF5BB28ec5fC90e27A",
+            "value": 80000
+          },
+          "log_index": 3
+        },
+        {
+          "contract": "MockDepositTokenB",
+          "event": "InterbankReceived",
+          "args": {
+            "customer": "0xB910e5Eb56cD31Ed93d53baF5BB28ec5fC90e27A",
+            "amount": 80000
+          },
+          "log_index": 4
+        },
+        {
+          "contract": "InterbankSettlement",
+          "event": "InterbankSettled",
+          "args": {
+            "payerBank": "0x20203C9863719063D83adD6718b818F1fbC43207",
+            "payeeBank": "0xDB7EaC55e2A874059De3A5682F294C884b909631",
+            "payer": "0x620ed791FE93caabd2c56341992A95b542c3A517",
+            "payee": "0xB910e5Eb56cD31Ed93d53baF5BB28ec5fC90e27A",
+            "amount": 80000
+          },
+          "log_index": 5
+        },
+        {
+          "contract": "SettlementVault",
+          "event": "PaymentExecuted",
+          "args": {
+            "requestId": 1,
+            "recipient": "0xB910e5Eb56cD31Ed93d53baF5BB28ec5fC90e27A",
+            "amount": 80000,
+            "payerBank": "0x20203C9863719063D83adD6718b818F1fbC43207",
+            "payeeBank": "0xDB7EaC55e2A874059De3A5682F294C884b909631",
+            "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+            "period": 202610,
+            "policyId": 1
+          },
+          "log_index": 6
+        }
+      ],
+      "created_at": "2026-11-18T12:20:04.104469+09:00",
+      "signed_at": "2026-11-18T12:20:04.605456+09:00",
+      "submitted_at": "2026-11-18T12:20:04.624865+09:00",
+      "confirmed_at": "2026-11-18T12:20:04.710358+09:00"
+    },
+    "log_count": 7,
+    "idempotent_redispatch": true
+  },
+  "rollback": [
+    {
+      "stage": "last_leg",
+      "tx_hash": "0x949fb4dfcfaa2a77d45ca89dc679f8d78e93832a858c08a53ff03f42c785636e",
+      "status": 0,
+      "block": 109,
+      "error": "NotRegisteredCustomer",
+      "selector": "0xd704fb4c",
+      "before": {
+        "a_supply": 613120,
+        "a_bankA": 0,
+        "a_bankB": 0,
+        "a_district": 600000,
+        "a_vendor": 0,
+        "a_operator": 0,
+        "a_vault": 13120,
+        "b_supply": 80000,
+        "b_bankA": 0,
+        "b_bankB": 0,
+        "b_district": 0,
+        "b_vendor": 80000,
+        "b_operator": 0,
+        "b_vault": 0,
+        "wholesale_supply": 1000000,
+        "wholesale_bankA": 420000,
+        "wholesale_bankB": 580000,
+        "wholesale_district": 0,
+        "wholesale_vendor": 0,
+        "wholesale_operator": 0,
+        "wholesale_vault": 0,
+        "a_cumulativeConverted": 693120,
+        "a_cumulativeRedeemed": 0,
+        "a_cumulativeSent": 80000,
+        "a_cumulativeReceived": 0,
+        "a_district_deposit": 0,
+        "b_cumulativeConverted": 0,
+        "b_cumulativeRedeemed": 0,
+        "b_cumulativeSent": 0,
+        "b_cumulativeReceived": 80000,
+        "b_district_deposit": 0
+      },
+      "after": {
+        "a_supply": 613120,
+        "a_bankA": 0,
+        "a_bankB": 0,
+        "a_district": 600000,
+        "a_vendor": 0,
+        "a_operator": 0,
+        "a_vault": 13120,
+        "b_supply": 80000,
+        "b_bankA": 0,
+        "b_bankB": 0,
+        "b_district": 0,
+        "b_vendor": 80000,
+        "b_operator": 0,
+        "b_vault": 0,
+        "wholesale_supply": 1000000,
+        "wholesale_bankA": 420000,
+        "wholesale_bankB": 580000,
+        "wholesale_district": 0,
+        "wholesale_vendor": 0,
+        "wholesale_operator": 0,
+        "wholesale_vault": 0,
+        "a_cumulativeConverted": 693120,
+        "a_cumulativeRedeemed": 0,
+        "a_cumulativeSent": 80000,
+        "a_cumulativeReceived": 0,
+        "a_district_deposit": 0,
+        "b_cumulativeConverted": 0,
+        "b_cumulativeRedeemed": 0,
+        "b_cumulativeSent": 0,
+        "b_cumulativeReceived": 80000,
+        "b_district_deposit": 0
+      },
+      "logs": 0,
+      "gateway_revert_name": "NotRegisteredCustomer",
+      "trace": {
+        "from": "0x208046c9332eda1444ac45bece8604cf9c6acd3d",
+        "gas": "0xeeb1c",
+        "gasUsed": "0x165fe",
+        "to": "0x52346363340cec0378f25aa6cad3761aab109063",
+        "input": "0x4a0ba49d000000000000000000000000e01624a85162ba52d664e86ff40de6b5b2a2a7d300000000000000000000000072dcb38770f504a2532d9e2ad8fe026bb8b4f0860000000000000000000000004fdeee4329fd191ede0a79a28f1bbfcf1c1e80020000000000000000000000000000000000000000000000000000000000000064",
+        "output": "0xd704fb4c",
+        "error": "execution reverted",
+        "calls": [
+          {
+            "from": "0x52346363340cec0378f25aa6cad3761aab109063",
+            "gas": "0xea30a",
+            "gasUsed": "0x131",
+            "to": "0xe01624a85162ba52d664e86ff40de6b5b2a2a7d3",
+            "input": "0x76cdb03b",
+            "output": "0x00000000000000000000000020203c9863719063d83add6718b818f1fbc43207",
+            "type": "STATICCALL"
+          },
+          {
+            "from": "0x52346363340cec0378f25aa6cad3761aab109063",
+            "gas": "0xe969c",
+            "gasUsed": "0x131",
+            "to": "0x72dcb38770f504a2532d9e2ad8fe026bb8b4f086",
+            "input": "0x76cdb03b",
+            "output": "0x000000000000000000000000db7eac55e2a874059de3a5682f294c884b909631",
+            "type": "STATICCALL"
+          },
+          {
+            "from": "0x52346363340cec0378f25aa6cad3761aab109063",
+            "gas": "0xe81a7",
+            "gasUsed": "0x798c",
+            "to": "0xe01624a85162ba52d664e86ff40de6b5b2a2a7d3",
+            "input": "0xd4b63878000000000000000000000000208046c9332eda1444ac45bece8604cf9c6acd3d0000000000000000000000000000000000000000000000000000000000000064",
+            "calls": [
+              {
+                "from": "0xe01624a85162ba52d664e86ff40de6b5b2a2a7d3",
+                "gas": "0xe3315",
+                "gasUsed": "0xa22",
+                "to": "0x5c50af216edb91e7cd2c14607fc3472cfc792c0e",
+                "input": "0x7bdf0bd1000000000000000000000000208046c9332eda1444ac45bece8604cf9c6acd3d",
+                "output": "0x00000000000000000000000020203c9863719063d83add6718b818f1fbc43207",
+                "type": "STATICCALL"
+              },
+              {
+                "from": "0xe01624a85162ba52d664e86ff40de6b5b2a2a7d3",
+                "gas": "0xe1521",
+                "gasUsed": "0x252",
+                "to": "0x5c50af216edb91e7cd2c14607fc3472cfc792c0e",
+                "input": "0x7bdf0bd1000000000000000000000000208046c9332eda1444ac45bece8604cf9c6acd3d",
+                "output": "0x00000000000000000000000020203c9863719063d83add6718b818f1fbc43207",
+                "type": "STATICCALL"
+              }
+            ],
+            "value": "0x0",
+            "type": "CALL"
+          },
+          {
+            "from": "0x52346363340cec0378f25aa6cad3761aab109063",
+            "gas": "0xe0872",
+            "gasUsed": "0x4d15",
+            "to": "0x5c50af216edb91e7cd2c14607fc3472cfc792c0e",
+            "input": "0x9266914100000000000000000000000020203c9863719063d83add6718b818f1fbc43207000000000000000000000000db7eac55e2a874059de3a5682f294c884b9096310000000000000000000000000000000000000000000000000000000000000064",
+            "value": "0x0",
+            "type": "CALL"
+          },
+          {
+            "from": "0x52346363340cec0378f25aa6cad3761aab109063",
+            "gas": "0xdbb19",
+            "gasUsed": "0x167c",
+            "to": "0x72dcb38770f504a2532d9e2ad8fe026bb8b4f086",
+            "input": "0x433164070000000000000000000000004fdeee4329fd191ede0a79a28f1bbfcf1c1e80020000000000000000000000000000000000000000000000000000000000000064",
+            "output": "0xd704fb4c",
+            "error": "execution reverted",
+            "calls": [
+              {
+                "from": "0x72dcb38770f504a2532d9e2ad8fe026bb8b4f086",
+                "gas": "0xd7953",
+                "gasUsed": "0xa22",
+                "to": "0x5c50af216edb91e7cd2c14607fc3472cfc792c0e",
+                "input": "0x7bdf0bd10000000000000000000000004fdeee4329fd191ede0a79a28f1bbfcf1c1e8002",
+                "output": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                "type": "STATICCALL"
+              }
+            ],
+            "value": "0x0",
+            "type": "CALL"
+          }
+        ],
+        "value": "0x0",
+        "type": "CALL"
+      }
+    },
+    {
+      "stage": "middle_leg",
+      "tx_hash": "0xa7e888a802774fc27e35e6d9a8344337a8c7704cffaa8b449f14c995d49a1790",
+      "status": 0,
+      "block": 110,
+      "error": "InsufficientWholesale",
+      "selector": "0x8e74779f",
+      "before": {
+        "a_supply": 613120,
+        "a_bankA": 0,
+        "a_bankB": 0,
+        "a_district": 600000,
+        "a_vendor": 0,
+        "a_operator": 0,
+        "a_vault": 13120,
+        "b_supply": 80000,
+        "b_bankA": 0,
+        "b_bankB": 0,
+        "b_district": 0,
+        "b_vendor": 80000,
+        "b_operator": 0,
+        "b_vault": 0,
+        "wholesale_supply": 1000000,
+        "wholesale_bankA": 420000,
+        "wholesale_bankB": 580000,
+        "wholesale_district": 0,
+        "wholesale_vendor": 0,
+        "wholesale_operator": 0,
+        "wholesale_vault": 0,
+        "a_cumulativeConverted": 693120,
+        "a_cumulativeRedeemed": 0,
+        "a_cumulativeSent": 80000,
+        "a_cumulativeReceived": 0,
+        "a_district_deposit": 0,
+        "b_cumulativeConverted": 0,
+        "b_cumulativeRedeemed": 0,
+        "b_cumulativeSent": 0,
+        "b_cumulativeReceived": 80000,
+        "b_district_deposit": 0
+      },
+      "after": {
+        "a_supply": 613120,
+        "a_bankA": 0,
+        "a_bankB": 0,
+        "a_district": 600000,
+        "a_vendor": 0,
+        "a_operator": 0,
+        "a_vault": 13120,
+        "b_supply": 80000,
+        "b_bankA": 0,
+        "b_bankB": 0,
+        "b_district": 0,
+        "b_vendor": 80000,
+        "b_operator": 0,
+        "b_vault": 0,
+        "wholesale_supply": 1000000,
+        "wholesale_bankA": 420000,
+        "wholesale_bankB": 580000,
+        "wholesale_district": 0,
+        "wholesale_vendor": 0,
+        "wholesale_operator": 0,
+        "wholesale_vault": 0,
+        "a_cumulativeConverted": 693120,
+        "a_cumulativeRedeemed": 0,
+        "a_cumulativeSent": 80000,
+        "a_cumulativeReceived": 0,
+        "a_district_deposit": 0,
+        "b_cumulativeConverted": 0,
+        "b_cumulativeRedeemed": 0,
+        "b_cumulativeSent": 0,
+        "b_cumulativeReceived": 80000,
+        "b_district_deposit": 0
+      },
+      "logs": 0,
+      "gateway_revert_name": "InsufficientWholesale",
+      "trace": {
+        "from": "0x208046c9332eda1444ac45bece8604cf9c6acd3d",
+        "gas": "0xeeb04",
+        "gasUsed": "0x1259d",
+        "to": "0x52346363340cec0378f25aa6cad3761aab109063",
+        "input": "0x4a0ba49d000000000000000000000000e01624a85162ba52d664e86ff40de6b5b2a2a7d300000000000000000000000072dcb38770f504a2532d9e2ad8fe026bb8b4f086000000000000000000000000b910e5eb56cd31ed93d53baf5bb28ec5fc90e27a0000000000000000000000000000000000000000000000000000000000086470",
+        "output": "0x8e74779f",
+        "error": "execution reverted",
+        "calls": [
+          {
+            "from": "0x52346363340cec0378f25aa6cad3761aab109063",
+            "gas": "0xea2f3",
+            "gasUsed": "0x131",
+            "to": "0xe01624a85162ba52d664e86ff40de6b5b2a2a7d3",
+            "input": "0x76cdb03b",
+            "output": "0x00000000000000000000000020203c9863719063d83add6718b818f1fbc43207",
+            "type": "STATICCALL"
+          },
+          {
+            "from": "0x52346363340cec0378f25aa6cad3761aab109063",
+            "gas": "0xe9684",
+            "gasUsed": "0x131",
+            "to": "0x72dcb38770f504a2532d9e2ad8fe026bb8b4f086",
+            "input": "0x76cdb03b",
+            "output": "0x000000000000000000000000db7eac55e2a874059de3a5682f294c884b909631",
+            "type": "STATICCALL"
+          },
+          {
+            "from": "0x52346363340cec0378f25aa6cad3761aab109063",
+            "gas": "0xe818f",
+            "gasUsed": "0x798c",
+            "to": "0xe01624a85162ba52d664e86ff40de6b5b2a2a7d3",
+            "input": "0xd4b63878000000000000000000000000208046c9332eda1444ac45bece8604cf9c6acd3d0000000000000000000000000000000000000000000000000000000000086470",
+            "calls": [
+              {
+                "from": "0xe01624a85162ba52d664e86ff40de6b5b2a2a7d3",
+                "gas": "0xe32fe",
+                "gasUsed": "0xa22",
+                "to": "0x5c50af216edb91e7cd2c14607fc3472cfc792c0e",
+                "input": "0x7bdf0bd1000000000000000000000000208046c9332eda1444ac45bece8604cf9c6acd3d",
+                "output": "0x00000000000000000000000020203c9863719063d83add6718b818f1fbc43207",
+                "type": "STATICCALL"
+              },
+              {
+                "from": "0xe01624a85162ba52d664e86ff40de6b5b2a2a7d3",
+                "gas": "0xe1509",
+                "gasUsed": "0x252",
+                "to": "0x5c50af216edb91e7cd2c14607fc3472cfc792c0e",
+                "input": "0x7bdf0bd1000000000000000000000000208046c9332eda1444ac45bece8604cf9c6acd3d",
+                "output": "0x00000000000000000000000020203c9863719063d83add6718b818f1fbc43207",
+                "type": "STATICCALL"
+              }
+            ],
+            "value": "0x0",
+            "type": "CALL"
+          },
+          {
+            "from": "0x52346363340cec0378f25aa6cad3761aab109063",
+            "gas": "0xe085a",
+            "gasUsed": "0x2496",
+            "to": "0x5c50af216edb91e7cd2c14607fc3472cfc792c0e",
+            "input": "0x9266914100000000000000000000000020203c9863719063d83add6718b818f1fbc43207000000000000000000000000db7eac55e2a874059de3a5682f294c884b9096310000000000000000000000000000000000000000000000000000000000086470",
+            "output": "0x8e74779f",
+            "error": "execution reverted",
+            "value": "0x0",
+            "type": "CALL"
+          }
+        ],
+        "value": "0x0",
+        "type": "CALL"
+      }
+    }
+  ],
+  "deployment_receipts": [
+    {
+      "tx_hash": "0xc9f10417ecc6676ecfa5725b23c4cb22403d1d979119315a89b949aedcfa163d",
+      "status": "0x1",
+      "block": "0x38"
+    },
+    {
+      "tx_hash": "0xd5313f7e3dcea338e0357a52a85049aa108d0eb45a3090a4170b23ad6c040372",
+      "status": "0x1",
+      "block": "0x39"
+    },
+    {
+      "tx_hash": "0xeda010cb600423f57f59b775d5b65007079d6c791eb05e8731c25e125382a77c",
+      "status": "0x1",
+      "block": "0x3a"
+    },
+    {
+      "tx_hash": "0x2b08b820e299b59354bf02e70e303bebdd8144cb855d7eb75190e0def74178e7",
+      "status": "0x1",
+      "block": "0x3b"
+    },
+    {
+      "tx_hash": "0x7d0819da6b80305b6602dbfd98bad097852940a95453394b3aa07844b175968f",
+      "status": "0x1",
+      "block": "0x3c"
+    },
+    {
+      "tx_hash": "0xafef0b8fa5e50db8924eb0eaeec733bd6d5d71a8f9a89c39c6c88f3fcb7efbce",
+      "status": "0x1",
+      "block": "0x3d"
+    },
+    {
+      "tx_hash": "0xa96840cc396834a9b4ebb07312254d30fcec58aa4423b5890bf09857c8c7a6a0",
+      "status": "0x1",
+      "block": "0x3e"
+    },
+    {
+      "tx_hash": "0x6ee7f1cd42103a5c853dd8b3cf26815f4bde090b1eee0ea02f03a6c6c825c13a",
+      "status": "0x1",
+      "block": "0x3f"
+    },
+    {
+      "tx_hash": "0xdc98c9e3a6a9ef0e2da0cbc59cda3c61ce775f69391049cdbead54489414b295",
+      "status": "0x1",
+      "block": "0x40"
+    },
+    {
+      "tx_hash": "0x464a52ffdf075d05cb0e46a8fe70f010ca4d7368f65bd1e4c679d4606282898e",
+      "status": "0x1",
+      "block": "0x41"
+    },
+    {
+      "tx_hash": "0xf7b876aa3b07baca1e35a91a6f4a35f329bd86d00c9b81afa04a2e24b750cd15",
+      "status": "0x1",
+      "block": "0x42"
+    },
+    {
+      "tx_hash": "0x77d89fb882835698836728e57dbc07ef22fe0046d1124b2efe67d2f29eb37b8a",
+      "status": "0x1",
+      "block": "0x43"
+    },
+    {
+      "tx_hash": "0x15b81c20a6a0ef29702b0b5f01140712cce2900932a95cbd2f13e6b2abbfc0e6",
+      "status": "0x1",
+      "block": "0x44"
+    },
+    {
+      "tx_hash": "0x2986315d91a93d257dc0b9e72fba2eec0b4ac745ac110418c3d6f0a2204481a8",
+      "status": "0x1",
+      "block": "0x45"
+    },
+    {
+      "tx_hash": "0xe164c91d2410c5ddfbc2335d7b457fc53069141b67ede686342a63f52c354ccc",
+      "status": "0x1",
+      "block": "0x46"
+    },
+    {
+      "tx_hash": "0xf52a286f76e04ee5f794c0332ece512974f9d5f3f1772b64012d3950f3362f62",
+      "status": "0x1",
+      "block": "0x47"
+    },
+    {
+      "tx_hash": "0x24ab4baa8e011fe712d2a8e52375fb6bcd0c37dbf0996923cf461e93029f6c4b",
+      "status": "0x1",
+      "block": "0x48"
+    },
+    {
+      "tx_hash": "0x25c18aad44f84aad0ebc0c54f904adf814bf5f6fd741298ddbbe35feb1d8629f",
+      "status": "0x1",
+      "block": "0x49"
+    },
+    {
+      "tx_hash": "0x922cb8a347261549ec1becf91217348146b1277527ce76f4c5fdfa0168f38b24",
+      "status": "0x1",
+      "block": "0x4a"
+    },
+    {
+      "tx_hash": "0x8355e70e256185ada6a2b9dadd6e62890c670e3538db8a0da7e9ef2b7ffc79df",
+      "status": "0x1",
+      "block": "0x4b"
+    },
+    {
+      "tx_hash": "0xa51dfcc0a63fd6593284c8cefbc022ca87a08064bc5b80dc6a8c23c89b7a5222",
+      "status": "0x1",
+      "block": "0x4c"
+    },
+    {
+      "tx_hash": "0xee6aa3e9797bf47dc244123db86e1ef11df9e857b3ab282a07c76acd6366f999",
+      "status": "0x1",
+      "block": "0x4d"
+    },
+    {
+      "tx_hash": "0xee61b329c74544d397cf0b2658fef5b9cfd6ba8f9c71369edc9ff934ecfc3ede",
+      "status": "0x1",
+      "block": "0x4e"
+    },
+    {
+      "tx_hash": "0x3a36a49eccc91ee3e8d221138e383a232d2f9abff4aeb36db4cbabb16b14441a",
+      "status": "0x1",
+      "block": "0x4f"
+    },
+    {
+      "tx_hash": "0xdc3ea383fa72a4af6df9399d1a31d6fb79c0ce3a5f9c46d52a1e78b93e906148",
+      "status": "0x1",
+      "block": "0x50"
+    },
+    {
+      "tx_hash": "0x98ba182f1ba6dc246ad0fd5fe245475a36f31ad037b1d12e589d6e06c262f636",
+      "status": "0x1",
+      "block": "0x51"
+    },
+    {
+      "tx_hash": "0xfb2c6196bec1fc9b02beacaf8a66fee8b7ed0b037a2af3aac9e06e3fa59f5e40",
+      "status": "0x1",
+      "block": "0x52"
+    },
+    {
+      "tx_hash": "0xe2f21e0165090603567bdef544e8944523f5f32481ef68fdcc25bba021e74073",
+      "status": "0x1",
+      "block": "0x53"
+    },
+    {
+      "tx_hash": "0x7cfe0268f37a29ad936a936b820bb9ba3c9e753672b59ecdbafa45b2737c0989",
+      "status": "0x1",
+      "block": "0x54"
+    },
+    {
+      "tx_hash": "0xe66f31692b52386eac33022ae8dba6050d3bdeeeb654f4c6b6f07543a5f574b6",
+      "status": "0x1",
+      "block": "0x55"
+    },
+    {
+      "tx_hash": "0x40d6c3d7784b6b39dc60e81fe66e7096bfc5aa8ca5f2ab058e7290ad93172628",
+      "status": "0x1",
+      "block": "0x56"
+    },
+    {
+      "tx_hash": "0x61dbc2d74c67c7e45c3a20d3ac2acab96c5eec5002062247695f73b69d4c74c6",
+      "status": "0x1",
+      "block": "0x57"
+    },
+    {
+      "tx_hash": "0x110434ef17222e868d5fc2532b8551747d304d00ff82cd18790ae4ff1788e4b9",
+      "status": "0x1",
+      "block": "0x58"
+    },
+    {
+      "tx_hash": "0xc20e9158c8eb0be3dd257c1cc391f926c7bd9bc4d1a830119f1867e19d0dac8e",
+      "status": "0x1",
+      "block": "0x59"
+    }
+  ],
+  "unique_confirmed_jobs": 17,
+  "source_sha256": {
+    "app/actions.py": "f0418b4d6d6cd9319bab147b1b33f9f015faa8325b41fc81629d55b8c858df22",
+    "app/auth.py": "9966709b81adebd4ffcc3aaca37ccbe27d7c1f7a578483c01963d6936ae5951a",
+    "app/business.py": "53963590eaee6c39a7fc278c2ef697242440db0e6154a382be5afc8358dc3bfd",
+    "app/chain.py": "3a0fef696627b265c238dd8efaa637afa644575da215449b4e940a7c303f064b",
+    "app/config.py": "f82500db609fc9277fe8f82d15c0b255ca3fbe3a8fcbe04415cf193eb4801a3c",
+    "app/contract_registry.py": "5424d4d7371f54eb1552867d14f02308d5c75f36b1190b83b73d34523cb1fb5b",
+    "app/database.py": "d2da7f600afc261c5ae12c060db4e571bcf1b8a6126defa280cb53a5966af64e",
+    "app/main.py": "4828183500be6ecccc3662febbdf3c7ddc2c4e7b6b76cd1d384a0ddc04e4f3dd",
+    "app/models.py": "ecf3ef0f6aed06249ee7cfee19494db45521dbad58c71e9abef55c8b1c07256e",
+    "app/read_api.py": "207e8725bd0a8c0cc1aeda46cd186a20c7860b7b47e7edeb7b9b70a0e0dc6e9f",
+    "app/schemas.py": "1b6faf44bfc819aa0f930fb680b18c312bf2f82e8bca39807e1a871cf2569d84",
+    "app/settlements.py": "240166af6b6b7907ec38a933176cab3fed94d484c6e12db1c75032f462f8bdbc",
+    "app/settlement_api.py": "225c6e53588efbeb7aebfae6f70e6c22ad93df2cb4d1efd9071392fbb4369305",
+    "app/support.py": "266b30e7e14b62efb4892ea96997e465080f6e7727325a9bd2d49382c08ffee0",
+    "app/transactions.py": "6c94a9ed7f38955c219bce5facfbebffa792de65cd68a1de2b9a57ea36d30c47",
+    "app/__init__.py": "568d3ea3feb1cac550ccb348614360243a6328ebf2a731426703dcde24cdb379",
+    "contracts/src/BuildingGovernance.sol": "7969998f81a82d6c3ee4812a46676cd1c1f2207ba18b93220b03660b8f54b159",
+    "contracts/src/DemoClock.sol": "3518b6ad91fd84f76f1aad5138315ff3b87874c2fc79fd7fec073ef0c4af1a11",
+    "contracts/src/Errors.sol": "53c9470ceaa5555942ac198deac59141c709c5c76b721a7cfee18a032e23633f",
+    "contracts/src/InterbankSettlement.sol": "a15e81b37d1424734257156360786f525276f91e24ee6d27e49d8092f6e580e5",
+    "contracts/src/IVoucherIssuer.sol": "831af4ac5b189e9c50f5d3cf609dacf72faec39ea5f6ca08e1174a832924b6ab",
+    "contracts/src/MockDepositToken.sol": "b24d0fe5241cd9e02738539cd400abb1ba9bec85b0b5e14b1a6b65683d34bf8f",
+    "contracts/src/MockWholesaleCBDC.sol": "c4affa7de1b76de8002f966ce6d8205e874334ba8bed6aec3ce434fe294bbc3c",
+    "contracts/src/SettlementVault.sol": "3ba514d4bc19b6952ed7acba19ea9475272b11a9ec336ae74c0a645d7ba17204",
+    "contracts/src/VoucherClaims.sol": "ee636f58d8eb3eddd1754414a4e4a9bda4e613e6a11f4726fbf111af0be6bc16",
+    "contracts/src/VoucherIssuer.sol": "761005771138dc296051a6ec4b02ca4a17ee37d0b6a23bd1c16a36f4a97cf64c",
+    "contracts/src/VoucherPrograms.sol": "6725a0e72ceecaed022d5ec69111de2ddcb43bb638ec068b8cae516b11b9679f",
+    "contracts/src/VoucherWallet.sol": "b844b5a4ce851f7e8603d320d58842f634326675e38ed32817441c1b81d05c31",
+    "contracts/script/Deploy.s.sol": "25fd268dfc434c8c04e10b9ec115821d5e5381370a33d637e9c1d73e7507ecfa",
+    "contracts/script/Scenario.s.sol": "0ebd739975d4bb5a00cbdcabe9aa049eff2cf8621b4cafd854c3b185b4b83ec5",
+    "contracts/script/VoucherScenario.s.sol": "90ee5395a1b2d3e4e2399f659000d4502abb32c34ebc7a98a7738644796ec275",
+    "contracts/abi/BuildingGovernance.json": "48c7a25dad6084e9ce2c529f918a00c085ffeab71a61078da59a37a48310e2c9",
+    "contracts/abi/DemoClock.json": "983d276510f553344ecefcd92fe644027d928b22abd6a59eba8340660ee8a173",
+    "contracts/abi/InterbankSettlement.json": "6577aa952d435e812ef226226fd6ebf5191d6b032f633b546df5b49a3ac95892",
+    "contracts/abi/MockDepositToken.json": "696889b0e1824faccfff9c14899f81f48e8bc61453902fc29b2c5d478f099f87",
+    "contracts/abi/MockWholesaleCBDC.json": "279e80ba256c0ff750d18b3ccda2b0c3f7c443425dbba80b7ec7a77eb77c74dc",
+    "contracts/abi/SettlementVault.json": "f98b05e64df7149fc8a5dba2358376b16073ed581517315e33c9465375eae497",
+    "contracts/abi/VoucherIssuer.json": "b2d09acfe08b43b57dafd7ab85a62615af1a7b435da10c1427ebe637134473bc",
+    "contracts/foundry.toml": "737a29176e6482ea58ba63e042b256754c0a1e489d240a8ab75dca68f4f8423f",
+    "contracts/config/local-kit.json": "5df0db36a72b632ddebca458583b74545898fbb979205654dab36477a32058f8",
+    "contracts/deployments/giwa-sepolia.json": "1c8fb8a1f824f73e342f9bca26826f969e993f96e13ca619c7e984686a2e1261"
+  },
+  "base_commit": "e84d722b5eb41077bce8391c2c93839c31f2d305",
+  "scope_note": "2026-11-18 KST; local Anvil only, existing dirty backend workspace preserved; no GIWA RPC calls. PostgreSQL Base.metadata.create_all, not Alembic validation.",
+  "foundry": {
+    "version": "1.7.1",
+    "commit": "4072e48705af9d93e3c0f6e29e93b5e9a40caed8",
+    "solc": "0.8.30",
+    "evm": "cancun",
+    "tests": 177,
+    "suites": 19,
+    "failures": 0,
+    "skipped": 0,
+    "suite_results": [
+      "Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 7.30ms (2.30ms CPU time)",
+      "Suite result: ok. 30 passed; 0 failed; 0 skipped; finished in 8.35ms (6.46ms CPU time)",
+      "Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 9.84ms (4.08ms CPU time)",
+      "Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 10.72ms (5.78ms CPU time)",
+      "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.78ms (1.13ms CPU time)",
+      "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 5.36ms (3.50ms CPU time)",
+      "Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 6.55ms (4.82ms CPU time)",
+      "Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 8.01ms (5.15ms CPU time)",
+      "Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 88.92ms (86.79ms CPU time)",
+      "Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 98.60ms (93.12ms CPU time)",
+      "Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 8.65ms (2.71ms CPU time)",
+      "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 109.79ms (77.42ms CPU time)",
+      "Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 122.05ms (124.43ms CPU time)",
+      "Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 12.72ms (10.53ms CPU time)",
+      "Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 46.46ms (47.99ms CPU time)",
+      "Suite result: ok. 27 passed; 0 failed; 0 skipped; finished in 25.66ms (23.00ms CPU time)",
+      "Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 18.20ms (10.07ms CPU time)",
+      "Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 3.82s (17.62s CPU time)",
+      "Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 4.38s (8.99s CPU time)"
+    ]
+  },
+  "abi_sha256": {
+    "BuildingGovernance": "48c7a25dad6084e9ce2c529f918a00c085ffeab71a61078da59a37a48310e2c9",
+    "DemoClock": "983d276510f553344ecefcd92fe644027d928b22abd6a59eba8340660ee8a173",
+    "InterbankSettlement": "6577aa952d435e812ef226226fd6ebf5191d6b032f633b546df5b49a3ac95892",
+    "MockDepositToken": "696889b0e1824faccfff9c14899f81f48e8bc61453902fc29b2c5d478f099f87",
+    "MockWholesaleCBDC": "279e80ba256c0ff750d18b3ccda2b0c3f7c443425dbba80b7ec7a77eb77c74dc",
+    "SettlementVault": "f98b05e64df7149fc8a5dba2358376b16073ed581517315e33c9465375eae497",
+    "VoucherIssuer": "b2d09acfe08b43b57dafd7ab85a62615af1a7b435da10c1427ebe637134473bc"
+  },
+  "verification_tool_sha256": "6bc4f685bee9355a8d0f42bd6c11261fb97e607d4dc7beb40dba74c7d8b24f91"
+}

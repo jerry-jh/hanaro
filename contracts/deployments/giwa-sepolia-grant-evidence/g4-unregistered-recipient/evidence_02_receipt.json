@@ -1,0 +1,9 @@
+{
+  "chain_id": 91342,
+  "tx_hash": "0xa8f5731b9ac9494dae888826fd89dc07484169141263974157a7fc1ef43f01e7",
+  "block_number": 41986191,
+  "status": 0,
+  "gas_used": 31324,
+  "from": "0x7d0aafa318746bf29f5d7344b98cfeda3b2cfd0c",
+  "to": "0xb45f1a48e04875340079804233b5484f7e348335"
+}

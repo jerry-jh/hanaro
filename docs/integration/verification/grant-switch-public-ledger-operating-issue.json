@@ -1,0 +1,109 @@
+{
+  "building_id": "building-1",
+  "chain_id": 91342,
+  "block_number": 41986143,
+  "balances": [
+    {
+      "fund": "parking_revenue",
+      "amount": 13120,
+      "unit": "KRW",
+      "custody": "MockDepositTokenH / SettlementVault",
+      "source": "chain"
+    },
+    {
+      "fund": "operating_voucher",
+      "amount": 100000,
+      "unit": "KRW",
+      "custody": "GrantIssuer / program 0",
+      "source": "chain"
+    },
+    {
+      "fund": "incentive_voucher",
+      "amount": 0,
+      "unit": "KRW",
+      "custody": "GrantIssuer / program 1",
+      "source": "chain"
+    }
+  ],
+  "settlements": [],
+  "source": "chain+database",
+  "activity": {
+    "source": "chain+database",
+    "chain_id": 91342,
+    "building_id": "building-1",
+    "block_number": 41986143,
+    "block_hash": "0x17a1de77787140bd74fa74c2bbb238376c130a4b9ccad1649f3e66608eb7d14a",
+    "confirmations": 2654,
+    "demo_timestamp": 1793404800,
+    "demo_period": 202610,
+    "unit": "KRW",
+    "unsupported": [
+      "bounded_window_not_full_history",
+      "external_failed_transactions_without_logs_or_jobs_not_discoverable"
+    ],
+    "audience": "public",
+    "entries": [
+      {
+        "entry_key": "5dab604838f5f8c9f5579b71",
+        "action": "issue_claim",
+        "category": "issue_claim",
+        "effect": "issue",
+        "funds": [
+          {
+            "fund": "operating_voucher",
+            "amount": 100000
+          }
+        ],
+        "amount": 100000,
+        "amount_source": "chain_event",
+        "purpose": null,
+        "program": 0,
+        "period": 202610,
+        "job_id": null,
+        "business_kind": "claim",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Issued",
+        "proof_status": "confirmed",
+        "tx_hash": "0xf90d0e7299d2353e5c98a103a3a978cc7fa2cd812311950faa5936ec4411d357",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986143,
+          "confirmations": 2664,
+          "gas_used": 142467
+        },
+        "events": [
+          {
+            "contract": "GrantIssuer",
+            "event": "GrantIssued",
+            "log_index": 37,
+            "values": {
+              "program": 0,
+              "period": 202610,
+              "amount": 100000
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986143,
+        "source": "chain",
+        "unsupported": []
+      }
+    ],
+    "event_window": {
+      "from_block": 41986143,
+      "to_block": 41986143,
+      "full_history": false
+    },
+    "limit": 20,
+    "offset": 0,
+    "has_more": false,
+    "database_scan_limit": 201,
+    "database_window": "latest_records_not_pinned_to_chain_block"
+  }
+}

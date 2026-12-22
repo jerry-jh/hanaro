@@ -1,0 +1,1768 @@
+{
+  "rpc": "https://sepolia-rpc.giwa.io",
+  "deployment": "giwa-sepolia-grant-integration.json",
+  "http_method": "GET",
+  "chain_writes_enabled": false,
+  "request_bundles": "Four screen bundles from the reviewer's wire-fix-1124/burst.py, started concurrently with unchanged paths.",
+  "database": "Fresh SQLite file per screen and topology, shared across all apps and both phases of that pair. Files removed after each pair.",
+  "isolated": "Each request constructs a fresh ASGI app, DB engine and RPC provider, including in the warm phase.",
+  "shared": "A single ASGI app, DB engine and RPC provider serves both phases.",
+  "read_transport_attempts": "Retrying RPC transport calls, including attempts that return rate-limit responses.",
+  "rpc_rate_limit_responses": "Counts RPC result errors and HTTP quota responses observed by the normal transport retries.",
+  "wall_clock": "Includes app creation for isolated mode, worker setup and HTTP requests. Warm gate uses individual HTTP response times.",
+  "harness": {
+    "repository_working_directory": "/Users/arkstar/Projects/hanaro-all-in-one.wt/sol-wire-all-1124",
+    "scratch": "/var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB",
+    "setup_changes_from_review_burst": [
+      "Kept four named screen bundles, endpoint paths, auth roles, concurrent worker count and public GIWA endpoint from the supplied burst.py.",
+      "Create one fresh SQLite database per screen and topology. Every isolated app receives its own engine and RPC provider pointed at that same database, and the warm phase replaces each app while retaining the database.",
+      "The shared topology reuses one app and RPC provider across requests and phases. Cold and warm each launch the full request bundle concurrently.",
+      "Log elapsed times, HTTP status, cache row counts, and the normal retry transport's quota symptoms. Count retries without altering the provider's transport policy.",
+      "Dispose databases and delete the temporary SQLite directories after each pair. Use generated local bearer credentials, disable Python dotenv loading, and disable chain writes."
+    ],
+    "commands": [
+      "TMPDIR=/var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python /Users/arkstar/Projects/hanaro-all-in-one-plans/wire-fix-1124/burst.py \"$PWD\" bok",
+      "TMPDIR=/var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/burst.py \"$PWD\" /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/runs.json --pause 12 --revision cache-wiring-v1",
+      "TMPDIR=/var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/burst.py \"$PWD\" /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/runs-v2.json --screens bok --modes isolated --pause 12 --revision cache-and-validation-v2",
+      "TMPDIR=/var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/burst.py \"$PWD\" /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/runs-v3.json --screens bok --modes isolated --pause 16 --revision canonical-fill-v3",
+      "TMPDIR=/var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/burst.py \"$PWD\" /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/runs-v3.json --screens bok --modes shared --pause 12 --revision canonical-fill-v3",
+      "TMPDIR=/var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB PYTHON_DOTENV_DISABLED=1 backend/.venv/bin/python /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/burst.py \"$PWD\" /var/folders/jn/4v9y4px14h5_y06_shr7096w0000gn/T/hanaro-wire-burst.QU4q24QAdB/runs-v3.json --screens bankh1 miyuol resident --pause 12 --revision canonical-fill-v3"
+    ],
+    "quota_and_repeats": [
+      "Initial cache-wiring diagnostic ended after both bok pairs, leaving public RPC idle during code changes. Isolated failures persisted despite 12 confirmed cached chunks.",
+      "Shared validation recovered cold isolated bok. Warm isolated bok still had 24 HTTP 429 responses and six exhausted block-header reads, which motivated verifying finalized headers once before persistence.",
+      "The canonical-fill remeasurement began after the cooldown and code changes. A 16-second pause separated its focused bok isolated phases. Subsequent pairs used 12-second pauses between whole bursts. All observed quota response counts and request outcomes are included per phase."
+    ]
+  },
+  "backend_source_sha256": "56f87333af74e6a2114907c70a065e51a4d5acd530ce76d3030beaf91cc46c3c",
+  "final_backend_source_sha256": "0adc76601f05fac807e8a7bcff9b9e68ecdbcd6544000b1bff57076ceadf8cbd",
+  "backend_source_note": "The first canonical-fill-v3 burst preceded a read_api.py module docstring correction. Substituting the prior docstring reconstructs the measured-source digest exactly. Subsequent pairs used the same runtime implementation.",
+  "backend_source_sha256_definition": "SHA-256 over sorted backend/app Python paths, each followed by one NUL byte and the binary SHA-256 of that file.",
+  "baseline": {
+    "code": "68360bf",
+    "source": "Fresh execution of the provided wire-fix-1124/burst.py before backend edits. The original uses a private SQLite DB per app.",
+    "finished_at_utc": "2026-11-23T17:24:43+00:00",
+    "screen": "bok",
+    "topology": "isolated",
+    "elapsed_seconds": 27.74,
+    "requests": [
+      {
+        "path": "/v1/buildings",
+        "status": 503,
+        "seconds": 10.97,
+        "error_code": "CHAIN_UNAVAILABLE"
+      },
+      {
+        "path": "/v1/demo/clock",
+        "status": 200,
+        "seconds": 24.22
+      },
+      {
+        "path": "/v1/interbank?limit=200",
+        "status": 503,
+        "seconds": 10.95,
+        "error_code": "CHAIN_UNAVAILABLE"
+      },
+      {
+        "path": "/v1/banks/accounts",
+        "status": 503,
+        "seconds": 10.92,
+        "error_code": "CHAIN_UNAVAILABLE"
+      },
+      {
+        "path": "/v1/banks/bankH/transactions?limit=200",
+        "status": 503,
+        "seconds": 10.96,
+        "error_code": "CHAIN_UNAVAILABLE"
+      },
+      {
+        "path": "/v1/banks/bankA/transactions?limit=200",
+        "status": 200,
+        "seconds": 27.41
+      },
+      {
+        "path": "/v1/banks/bankB/transactions?limit=200",
+        "status": 200,
+        "seconds": 27.43
+      },
+      {
+        "path": "/v1/banks/bankC/transactions?limit=200",
+        "status": 503,
+        "seconds": 11.02,
+        "error_code": "CHAIN_UNAVAILABLE"
+      },
+      {
+        "path": "/v1/banks/bankD/transactions?limit=200",
+        "status": 503,
+        "seconds": 10.92,
+        "error_code": "CHAIN_UNAVAILABLE"
+      }
+    ],
+    "cold_no_503": false
+  },
+  "measured_code": "canonical-fill-v3",
+  "matrix": [
+    {
+      "screen": "bok",
+      "topology": "isolated",
+      "started_at_utc": "2026-11-23T17:33:47+00:00",
+      "cold_seconds": 13.476,
+      "cold_http_503": 0,
+      "cold_http_200": 9,
+      "warm_max_request_seconds": 1.52,
+      "warm_http_200": 9,
+      "requests_per_phase": 9
+    },
+    {
+      "screen": "bok",
+      "topology": "shared",
+      "started_at_utc": "2026-11-23T17:34:37+00:00",
+      "cold_seconds": 16.17,
+      "cold_http_503": 0,
+      "cold_http_200": 9,
+      "warm_max_request_seconds": 6.015,
+      "warm_http_200": 9,
+      "requests_per_phase": 9
+    },
+    {
+      "screen": "bankh1",
+      "topology": "isolated",
+      "started_at_utc": "2026-11-23T17:35:25+00:00",
+      "cold_seconds": 9.368,
+      "cold_http_503": 0,
+      "cold_http_200": 7,
+      "warm_max_request_seconds": 1.494,
+      "warm_http_200": 7,
+      "requests_per_phase": 7
+    },
+    {
+      "screen": "bankh1",
+      "topology": "shared",
+      "started_at_utc": "2026-11-23T17:36:00+00:00",
+      "cold_seconds": 14.607,
+      "cold_http_503": 0,
+      "cold_http_200": 7,
+      "warm_max_request_seconds": 4.35,
+      "warm_http_200": 7,
+      "requests_per_phase": 7
+    },
+    {
+      "screen": "miyuol",
+      "topology": "isolated",
+      "started_at_utc": "2026-11-23T17:36:43+00:00",
+      "cold_seconds": 9.518,
+      "cold_http_503": 0,
+      "cold_http_200": 6,
+      "warm_max_request_seconds": 3.595,
+      "warm_http_200": 6,
+      "requests_per_phase": 6
+    },
+    {
+      "screen": "miyuol",
+      "topology": "shared",
+      "started_at_utc": "2026-11-23T17:37:20+00:00",
+      "cold_seconds": 15.602,
+      "cold_http_503": 0,
+      "cold_http_200": 6,
+      "warm_max_request_seconds": 5.775,
+      "warm_http_200": 6,
+      "requests_per_phase": 6
+    },
+    {
+      "screen": "resident",
+      "topology": "isolated",
+      "started_at_utc": "2026-11-23T17:38:06+00:00",
+      "cold_seconds": 16.313,
+      "cold_http_503": 0,
+      "cold_http_200": 2,
+      "warm_max_request_seconds": 2.43,
+      "warm_http_200": 2,
+      "requests_per_phase": 2
+    },
+    {
+      "screen": "resident",
+      "topology": "shared",
+      "started_at_utc": "2026-11-23T17:38:49+00:00",
+      "cold_seconds": 15.609,
+      "cold_http_503": 0,
+      "cold_http_200": 2,
+      "warm_max_request_seconds": 2.515,
+      "warm_http_200": 2,
+      "requests_per_phase": 2
+    }
+  ],
+  "acceptance": {
+    "all_four_screens_measured_in_both_modes": true,
+    "every_warm_request_200_within_8_seconds": true,
+    "no_cold_isolated_503": true,
+    "all_cold_screens_within_60_seconds": true,
+    "passed": true
+  },
+  "runs": [
+    {
+      "screen": "bok",
+      "topology": "isolated",
+      "code": "cache-wiring-v1",
+      "started_at_utc": "2026-11-23T17:28:25+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 36.872,
+        "rate_limit_responses": {
+          "rpc_-32016": 1256
+        },
+        "read_transport_attempts": 95,
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 503,
+            "seconds": 16.21,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 503,
+            "seconds": 16.21,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 36.623,
+            "block_number": 42109815
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 36.607,
+            "block_number": 42109815
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 503,
+            "seconds": 10.953,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 503,
+            "seconds": 10.957,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 503,
+            "seconds": 11.007,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 200,
+            "seconds": 36.534,
+            "block_number": 42109815
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 503,
+            "seconds": 10.96,
+            "error_code": "CHAIN_UNAVAILABLE"
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 27.726,
+        "rate_limit_responses": {
+          "rpc_-32016": 1148
+        },
+        "read_transport_attempts": 79,
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 503,
+            "seconds": 16.016,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 503,
+            "seconds": 16.123,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 503,
+            "seconds": 10.925,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 503,
+            "seconds": 10.935,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 503,
+            "seconds": 10.978,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 200,
+            "seconds": 27.234,
+            "block_number": 42109864
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 200,
+            "seconds": 27.23,
+            "block_number": 42109864
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 503,
+            "seconds": 10.927,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 503,
+            "seconds": 16.083,
+            "error_code": "CHAIN_UNAVAILABLE"
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": false,
+        "warm_all_200_and_at_most_8_seconds": false
+      }
+    },
+    {
+      "screen": "bok",
+      "topology": "shared",
+      "code": "cache-wiring-v1",
+      "started_at_utc": "2026-11-23T17:29:54+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 14.888,
+        "rate_limit_responses": {
+          "rpc_-32016": 3
+        },
+        "read_transport_attempts": 42,
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 5.112,
+            "block_number": 42109878
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 4.901,
+            "block_number": 42109877
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 13.484,
+            "block_number": 42109878
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 14.504,
+            "block_number": 42109879
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 200,
+            "seconds": 13.904,
+            "block_number": 42109878
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 200,
+            "seconds": 14.113,
+            "block_number": 42109879
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 200,
+            "seconds": 14.323,
+            "block_number": 42109879
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 200,
+            "seconds": 13.693,
+            "block_number": 42109878
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 200,
+            "seconds": 14.88,
+            "block_number": 42109879
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 7.338,
+        "rate_limit_responses": {},
+        "read_transport_attempts": 36,
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 2.319,
+            "block_number": 42109904
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 2.952,
+            "block_number": 42109904
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 6.914,
+            "block_number": 42109905
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 7.122,
+            "block_number": 42109905
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 200,
+            "seconds": 6.081,
+            "block_number": 42109904
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 200,
+            "seconds": 6.29,
+            "block_number": 42109904
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 200,
+            "seconds": 6.7,
+            "block_number": 42109905
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 200,
+            "seconds": 7.33,
+            "block_number": 42109905
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 200,
+            "seconds": 6.5,
+            "block_number": 42109905
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": true
+      }
+    },
+    {
+      "screen": "bok",
+      "topology": "isolated",
+      "code": "cache-and-validation-v2",
+      "started_at_utc": "2026-11-23T17:31:33+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 8.5,
+        "rate_limit_responses": {
+          "rpc_-32016": 13
+        },
+        "read_transport_attempts": 66,
+        "rpc_breakdown": {
+          "deployment_validation/eth_call": {
+            "transport_attempts": 2
+          },
+          "deployment_validation/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "deployment_validation/eth_getCode": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_call": {
+            "rpc_-32016": 2,
+            "transport_attempts": 10
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 8
+          },
+          "route_read/eth_getBlockByNumber": {
+            "rpc_-32016": 1,
+            "transport_attempts": 35
+          },
+          "route_read/eth_getLogs": {
+            "rpc_-32016": 10,
+            "transport_attempts": 9
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 1.676,
+            "block_number": 42109977
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 7.029,
+            "block_number": 42109978
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 8.137,
+            "block_number": 42109978
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 8.169,
+            "block_number": 42109978
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 200,
+            "seconds": 8.15,
+            "block_number": 42109978
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 200,
+            "seconds": 8.211,
+            "block_number": 42109983
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 200,
+            "seconds": 8.254,
+            "block_number": 42109978
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 200,
+            "seconds": 8.151,
+            "block_number": 42109978
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 200,
+            "seconds": 8.169,
+            "block_number": 42109978
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 6.949,
+        "rate_limit_responses": {
+          "http_429": 24,
+          "rpc_-32016": 4
+        },
+        "read_transport_attempts": 78,
+        "rpc_breakdown": {
+          "route_read/eth_call": {
+            "rpc_-32016": 4,
+            "transport_attempts": 10
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 9
+          },
+          "route_read/eth_getBlockByNumber": {
+            "final_rate_limited": 6,
+            "http_429": 24,
+            "transport_attempts": 52
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 7
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 1.101,
+            "block_number": 42109997
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 1.101,
+            "block_number": 42109998
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 503,
+            "seconds": 5.065,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 6.558,
+            "block_number": 42109998
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 503,
+            "seconds": 5.201,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 503,
+            "seconds": 5.168,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 503,
+            "seconds": 5.199,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 503,
+            "seconds": 4.984,
+            "error_code": "CHAIN_UNAVAILABLE"
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 503,
+            "seconds": 5.043,
+            "error_code": "CHAIN_UNAVAILABLE"
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": false
+      }
+    },
+    {
+      "screen": "bok",
+      "topology": "isolated",
+      "code": "canonical-fill-v3",
+      "started_at_utc": "2026-11-23T17:33:47+00:00",
+      "cold_to_warm_pause_seconds": 16,
+      "cold": {
+        "elapsed_seconds": 13.476,
+        "rate_limit_responses": {
+          "rpc_-32016": 18
+        },
+        "read_transport_attempts": 66,
+        "rpc_breakdown": {
+          "deployment_validation/eth_call": {
+            "transport_attempts": 2
+          },
+          "deployment_validation/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "deployment_validation/eth_getCode": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_call": {
+            "rpc_-32016": 6,
+            "transport_attempts": 22
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 8
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 23
+          },
+          "route_read/eth_getLogs": {
+            "rpc_-32016": 12,
+            "transport_attempts": 9
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 1.678,
+            "block_number": 42110111
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 7.036,
+            "block_number": 42110111
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 13.128,
+            "block_number": 42110111
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 8.017,
+            "block_number": 42110111
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 200,
+            "seconds": 8.041,
+            "block_number": 42110112
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 200,
+            "seconds": 13.131,
+            "block_number": 42110112
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 200,
+            "seconds": 13.217,
+            "block_number": 42110111
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 200,
+            "seconds": 13.209,
+            "block_number": 42110112
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 200,
+            "seconds": 13.169,
+            "block_number": 42110111
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 2.12,
+        "rate_limit_responses": {},
+        "read_transport_attempts": 52,
+        "rpc_breakdown": {
+          "route_read/eth_call": {
+            "transport_attempts": 16
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 9
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 20
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 7
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 1.096,
+            "block_number": 42110140
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 1.126,
+            "block_number": 42110140
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 1.52,
+            "block_number": 42110140
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 1.367,
+            "block_number": 42110140
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 200,
+            "seconds": 1.39,
+            "block_number": 42110140
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 200,
+            "seconds": 1.333,
+            "block_number": 42110140
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 200,
+            "seconds": 1.36,
+            "block_number": 42110141
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 200,
+            "seconds": 1.345,
+            "block_number": 42110141
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 200,
+            "seconds": 1.362,
+            "block_number": 42110140
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": true
+      }
+    },
+    {
+      "screen": "bok",
+      "topology": "shared",
+      "code": "canonical-fill-v3",
+      "started_at_utc": "2026-11-23T17:34:37+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 16.17,
+        "rate_limit_responses": {
+          "rpc_-32016": 2
+        },
+        "read_transport_attempts": 40,
+        "rpc_breakdown": {
+          "deployment_validation/eth_call": {
+            "transport_attempts": 2
+          },
+          "deployment_validation/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "deployment_validation/eth_getCode": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_call": {
+            "rpc_-32016": 2,
+            "transport_attempts": 18
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 15
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 3
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 4.56,
+            "block_number": 42110161
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 4.866,
+            "block_number": 42110161
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 15.117,
+            "block_number": 42110162
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 16.159,
+            "block_number": 42110163
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 200,
+            "seconds": 15.735,
+            "block_number": 42110163
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 200,
+            "seconds": 15.323,
+            "block_number": 42110163
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 200,
+            "seconds": 15.525,
+            "block_number": 42110163
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 200,
+            "seconds": 14.916,
+            "block_number": 42110163
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 200,
+            "seconds": 15.948,
+            "block_number": 42110162
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 6.031,
+        "rate_limit_responses": {},
+        "read_transport_attempts": 30,
+        "rpc_breakdown": {
+          "route_read/eth_call": {
+            "transport_attempts": 16
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 11
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 3
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 3.117,
+            "block_number": 42110189
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 2.281,
+            "block_number": 42110189
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 4.769,
+            "block_number": 42110189
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 5.809,
+            "block_number": 42110190
+          },
+          {
+            "path": "/v1/banks/bankH/transactions?limit=200",
+            "status": 200,
+            "seconds": 5.593,
+            "block_number": 42110190
+          },
+          {
+            "path": "/v1/banks/bankA/transactions?limit=200",
+            "status": 200,
+            "seconds": 6.015,
+            "block_number": 42110191
+          },
+          {
+            "path": "/v1/banks/bankB/transactions?limit=200",
+            "status": 200,
+            "seconds": 5.382,
+            "block_number": 42110190
+          },
+          {
+            "path": "/v1/banks/bankC/transactions?limit=200",
+            "status": 200,
+            "seconds": 5.171,
+            "block_number": 42110190
+          },
+          {
+            "path": "/v1/banks/bankD/transactions?limit=200",
+            "status": 200,
+            "seconds": 4.963,
+            "block_number": 42110190
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": true
+      }
+    },
+    {
+      "screen": "bankh1",
+      "topology": "isolated",
+      "code": "canonical-fill-v3",
+      "started_at_utc": "2026-11-23T17:35:25+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 9.368,
+        "rate_limit_responses": {
+          "rpc_-32016": 2
+        },
+        "read_transport_attempts": 46,
+        "rpc_breakdown": {
+          "deployment_validation/eth_call": {
+            "transport_attempts": 2
+          },
+          "deployment_validation/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "deployment_validation/eth_getCode": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_call": {
+            "transport_attempts": 14
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 5
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 16
+          },
+          "route_read/eth_getLogs": {
+            "rpc_-32016": 2,
+            "transport_attempts": 7
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 1.661,
+            "block_number": 42110210
+          },
+          {
+            "path": "/v1/actions",
+            "status": 200,
+            "seconds": 0.226
+          },
+          {
+            "path": "/v1/buildings/building-1/settlements?limit=200",
+            "status": 200,
+            "seconds": 9.065,
+            "block_number": 42110210
+          },
+          {
+            "path": "/v1/buildings/building-1/requests?limit=200",
+            "status": 200,
+            "seconds": 9.082,
+            "block_number": 42110210
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 8.755,
+            "block_number": 42110210
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 8.733,
+            "block_number": 42110210
+          },
+          {
+            "path": "/v1/vendors",
+            "status": 200,
+            "seconds": 8.966,
+            "block_number": 42110210
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 1.804,
+        "rate_limit_responses": {},
+        "read_transport_attempts": 38,
+        "rpc_breakdown": {
+          "route_read/eth_call": {
+            "transport_attempts": 14
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 6
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 13
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 5
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 0.902,
+            "block_number": 42110230
+          },
+          {
+            "path": "/v1/actions",
+            "status": 200,
+            "seconds": 0.088
+          },
+          {
+            "path": "/v1/buildings/building-1/settlements?limit=200",
+            "status": 200,
+            "seconds": 1.489,
+            "block_number": 42110230
+          },
+          {
+            "path": "/v1/buildings/building-1/requests?limit=200",
+            "status": 200,
+            "seconds": 1.476,
+            "block_number": 42110230
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 1.287,
+            "block_number": 42110230
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 1.281,
+            "block_number": 42110230
+          },
+          {
+            "path": "/v1/vendors",
+            "status": 200,
+            "seconds": 1.494,
+            "block_number": 42110230
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": true
+      }
+    },
+    {
+      "screen": "bankh1",
+      "topology": "shared",
+      "code": "canonical-fill-v3",
+      "started_at_utc": "2026-11-23T17:36:00+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 14.607,
+        "rate_limit_responses": {
+          "rpc_-32016": 50
+        },
+        "read_transport_attempts": 34,
+        "rpc_breakdown": {
+          "deployment_validation/eth_call": {
+            "transport_attempts": 2
+          },
+          "deployment_validation/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "deployment_validation/eth_getCode": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_call": {
+            "transport_attempts": 14
+          },
+          "route_read/eth_getBlockByNumber": {
+            "rpc_-32016": 50,
+            "transport_attempts": 13
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 3
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 3.456,
+            "block_number": 42110244
+          },
+          {
+            "path": "/v1/actions",
+            "status": 200,
+            "seconds": 0.034
+          },
+          {
+            "path": "/v1/buildings/building-1/settlements?limit=200",
+            "status": 200,
+            "seconds": 14.201,
+            "block_number": 42110245
+          },
+          {
+            "path": "/v1/buildings/building-1/requests?limit=200",
+            "status": 200,
+            "seconds": 14.602,
+            "block_number": 42110245
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 13.995,
+            "block_number": 42110244
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 13.165,
+            "block_number": 42110245
+          },
+          {
+            "path": "/v1/vendors",
+            "status": 200,
+            "seconds": 14.402,
+            "block_number": 42110245
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 4.359,
+        "rate_limit_responses": {},
+        "read_transport_attempts": 22,
+        "rpc_breakdown": {
+          "route_read/eth_call": {
+            "transport_attempts": 14
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 7
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 1
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 0.438,
+            "block_number": 42110270
+          },
+          {
+            "path": "/v1/actions",
+            "status": 200,
+            "seconds": 0.021
+          },
+          {
+            "path": "/v1/buildings/building-1/settlements?limit=200",
+            "status": 200,
+            "seconds": 3.94,
+            "block_number": 42110271
+          },
+          {
+            "path": "/v1/buildings/building-1/requests?limit=200",
+            "status": 200,
+            "seconds": 4.141,
+            "block_number": 42110271
+          },
+          {
+            "path": "/v1/banks/accounts",
+            "status": 200,
+            "seconds": 3.727,
+            "block_number": 42110271
+          },
+          {
+            "path": "/v1/interbank?limit=200",
+            "status": 200,
+            "seconds": 2.903,
+            "block_number": 42110271
+          },
+          {
+            "path": "/v1/vendors",
+            "status": 200,
+            "seconds": 4.35,
+            "block_number": 42110271
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": true
+      }
+    },
+    {
+      "screen": "miyuol",
+      "topology": "isolated",
+      "code": "canonical-fill-v3",
+      "started_at_utc": "2026-11-23T17:36:43+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 9.518,
+        "rate_limit_responses": {
+          "rpc_-32016": 35
+        },
+        "read_transport_attempts": 50,
+        "rpc_breakdown": {
+          "deployment_validation/eth_call": {
+            "transport_attempts": 2
+          },
+          "deployment_validation/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "deployment_validation/eth_getCode": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_call": {
+            "rpc_-32016": 3,
+            "transport_attempts": 21
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 4
+          },
+          "route_read/eth_getBlockByNumber": {
+            "rpc_-32016": 32,
+            "transport_attempts": 17
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 4
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 1.559,
+            "block_number": 42110288
+          },
+          {
+            "path": "/v1/actions",
+            "status": 200,
+            "seconds": 0.084
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 6.826,
+            "block_number": 42110288
+          },
+          {
+            "path": "/v1/buildings/building-1/settlements?limit=200",
+            "status": 200,
+            "seconds": 7.927,
+            "block_number": 42110288
+          },
+          {
+            "path": "/v1/buildings/building-1/support",
+            "status": 200,
+            "seconds": 9.294,
+            "block_number": 42110288
+          },
+          {
+            "path": "/v1/buildings/building-1/claims?limit=200",
+            "status": 200,
+            "seconds": 7.908,
+            "block_number": 42110288
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 3.851,
+        "rate_limit_responses": {},
+        "read_transport_attempts": 40,
+        "rpc_breakdown": {
+          "route_read/eth_call": {
+            "transport_attempts": 19
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 5
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 13
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 3
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 1.107,
+            "block_number": 42110309
+          },
+          {
+            "path": "/v1/actions",
+            "status": 200,
+            "seconds": 0.09
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 0.988,
+            "block_number": 42110309
+          },
+          {
+            "path": "/v1/buildings/building-1/settlements?limit=200",
+            "status": 200,
+            "seconds": 1.506,
+            "block_number": 42110309
+          },
+          {
+            "path": "/v1/buildings/building-1/support",
+            "status": 200,
+            "seconds": 3.595,
+            "block_number": 42110309
+          },
+          {
+            "path": "/v1/buildings/building-1/claims?limit=200",
+            "status": 200,
+            "seconds": 1.34,
+            "block_number": 42110309
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": true
+      }
+    },
+    {
+      "screen": "miyuol",
+      "topology": "shared",
+      "code": "canonical-fill-v3",
+      "started_at_utc": "2026-11-23T17:37:20+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 15.602,
+        "rate_limit_responses": {
+          "rpc_-32016": 60
+        },
+        "read_transport_attempts": 41,
+        "rpc_breakdown": {
+          "deployment_validation/eth_call": {
+            "transport_attempts": 2
+          },
+          "deployment_validation/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "deployment_validation/eth_getCode": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_call": {
+            "transport_attempts": 19
+          },
+          "route_read/eth_getBlockByNumber": {
+            "rpc_-32016": 60,
+            "transport_attempts": 14
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 4
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 3.638,
+            "block_number": 42110325
+          },
+          {
+            "path": "/v1/actions",
+            "status": 200,
+            "seconds": 0.038
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 3.213,
+            "block_number": 42110325
+          },
+          {
+            "path": "/v1/buildings/building-1/settlements?limit=200",
+            "status": 200,
+            "seconds": 14.35,
+            "block_number": 42110325
+          },
+          {
+            "path": "/v1/buildings/building-1/support",
+            "status": 200,
+            "seconds": 15.598,
+            "block_number": 42110325
+          },
+          {
+            "path": "/v1/buildings/building-1/claims?limit=200",
+            "status": 200,
+            "seconds": 13.722,
+            "block_number": 42110326
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 5.782,
+        "rate_limit_responses": {},
+        "read_transport_attempts": 29,
+        "rpc_breakdown": {
+          "route_read/eth_call": {
+            "transport_attempts": 19
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 8
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 2
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings",
+            "status": 200,
+            "seconds": 2.291,
+            "block_number": 42110352
+          },
+          {
+            "path": "/v1/actions",
+            "status": 200,
+            "seconds": 0.011
+          },
+          {
+            "path": "/v1/demo/clock",
+            "status": 200,
+            "seconds": 1.879,
+            "block_number": 42110351
+          },
+          {
+            "path": "/v1/buildings/building-1/settlements?limit=200",
+            "status": 200,
+            "seconds": 3.747,
+            "block_number": 42110352
+          },
+          {
+            "path": "/v1/buildings/building-1/support",
+            "status": 200,
+            "seconds": 5.775,
+            "block_number": 42110351
+          },
+          {
+            "path": "/v1/buildings/building-1/claims?limit=200",
+            "status": 200,
+            "seconds": 3.135,
+            "block_number": 42110352
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": true
+      }
+    },
+    {
+      "screen": "resident",
+      "topology": "isolated",
+      "code": "canonical-fill-v3",
+      "started_at_utc": "2026-11-23T17:38:06+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 16.313,
+        "rate_limit_responses": {
+          "rpc_-32016": 43
+        },
+        "read_transport_attempts": 27,
+        "rpc_breakdown": {
+          "deployment_validation/eth_call": {
+            "transport_attempts": 2
+          },
+          "deployment_validation/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "deployment_validation/eth_getCode": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_call": {
+            "rpc_-32016": 24,
+            "transport_attempts": 10
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_getBlockByNumber": {
+            "rpc_-32016": 19,
+            "transport_attempts": 8
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 3
+          },
+          "route_read/eth_getTransactionReceipt": {
+            "transport_attempts": 1
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings/building-1/residents/102",
+            "status": 200,
+            "seconds": 7.824,
+            "block_number": 42110370
+          },
+          {
+            "path": "/v1/ledger/building-1?view=public",
+            "status": 200,
+            "seconds": 16.255,
+            "block_number": 42110370
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 2.518,
+        "rate_limit_responses": {},
+        "read_transport_attempts": 18,
+        "rpc_breakdown": {
+          "route_read/eth_call": {
+            "transport_attempts": 8
+          },
+          "route_read/eth_chainId": {
+            "transport_attempts": 2
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 5
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 2
+          },
+          "route_read/eth_getTransactionReceipt": {
+            "transport_attempts": 1
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings/building-1/residents/102",
+            "status": 200,
+            "seconds": 1.58,
+            "block_number": 42110398
+          },
+          {
+            "path": "/v1/ledger/building-1?view=public",
+            "status": 200,
+            "seconds": 2.43,
+            "block_number": 42110398
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": true
+      }
+    },
+    {
+      "screen": "resident",
+      "topology": "shared",
+      "code": "canonical-fill-v3",
+      "started_at_utc": "2026-11-23T17:38:49+00:00",
+      "cold_to_warm_pause_seconds": 12,
+      "cold": {
+        "elapsed_seconds": 15.609,
+        "rate_limit_responses": {
+          "rpc_-32016": 15
+        },
+        "read_transport_attempts": 25,
+        "rpc_breakdown": {
+          "deployment_validation/eth_call": {
+            "transport_attempts": 2
+          },
+          "deployment_validation/eth_chainId": {
+            "transport_attempts": 1
+          },
+          "deployment_validation/eth_getCode": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_call": {
+            "transport_attempts": 8
+          },
+          "route_read/eth_getBlockByNumber": {
+            "rpc_-32016": 15,
+            "transport_attempts": 10
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 2
+          },
+          "route_read/eth_getTransactionReceipt": {
+            "transport_attempts": 1
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings/building-1/residents/102",
+            "status": 200,
+            "seconds": 14.587,
+            "block_number": 42110413
+          },
+          {
+            "path": "/v1/ledger/building-1?view=public",
+            "status": 200,
+            "seconds": 15.603,
+            "block_number": 42110413
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "warm": {
+        "elapsed_seconds": 2.522,
+        "rate_limit_responses": {},
+        "read_transport_attempts": 13,
+        "rpc_breakdown": {
+          "route_read/eth_call": {
+            "transport_attempts": 8
+          },
+          "route_read/eth_getBlockByNumber": {
+            "transport_attempts": 3
+          },
+          "route_read/eth_getLogs": {
+            "transport_attempts": 1
+          },
+          "route_read/eth_getTransactionReceipt": {
+            "transport_attempts": 1
+          }
+        },
+        "requests": [
+          {
+            "path": "/v1/buildings/building-1/residents/102",
+            "status": 200,
+            "seconds": 1.486,
+            "block_number": 42110440
+          },
+          {
+            "path": "/v1/ledger/building-1?view=public",
+            "status": 200,
+            "seconds": 2.515,
+            "block_number": 42110440
+          }
+        ],
+        "persisted_log_chunks": 12
+      },
+      "gates": {
+        "cold_screen_at_most_60_seconds": true,
+        "cold_no_503": true,
+        "warm_all_200_and_at_most_8_seconds": true
+      }
+    }
+  ]
+}

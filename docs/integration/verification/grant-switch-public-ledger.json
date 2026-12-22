@@ -1,0 +1,1043 @@
+{
+  "building_id": "building-1",
+  "chain_id": 91342,
+  "block_number": 41986275,
+  "balances": [
+    {
+      "fund": "parking_revenue",
+      "amount": 13120,
+      "unit": "KRW",
+      "custody": "MockDepositTokenH / SettlementVault",
+      "source": "chain"
+    },
+    {
+      "fund": "operating_voucher",
+      "amount": 0,
+      "unit": "KRW",
+      "custody": "GrantIssuer / program 0",
+      "source": "chain"
+    },
+    {
+      "fund": "incentive_voucher",
+      "amount": 0,
+      "unit": "KRW",
+      "custody": "GrantIssuer / program 1",
+      "source": "chain"
+    }
+  ],
+  "settlements": [],
+  "source": "chain+database",
+  "activity": {
+    "source": "chain+database",
+    "chain_id": 91342,
+    "building_id": "building-1",
+    "block_number": 41986275,
+    "block_hash": "0x68f61d229076087f8670a2a3fc4b19f8b8f1a19df9065adb7588818f94d5b813",
+    "confirmations": 2244,
+    "demo_timestamp": 1798761600,
+    "demo_period": 202701,
+    "unit": "KRW",
+    "unsupported": [
+      "bounded_window_not_full_history",
+      "external_failed_transactions_without_logs_or_jobs_not_discoverable"
+    ],
+    "audience": "public",
+    "entries": [
+      {
+        "entry_key": "5b8153a5b118f4ad0fc786c9",
+        "action": "return_expired",
+        "category": "return_expired",
+        "effect": "return",
+        "funds": [
+          {
+            "fund": "incentive_voucher",
+            "amount": 20000
+          }
+        ],
+        "amount": 20000,
+        "amount_source": "chain_event",
+        "purpose": null,
+        "program": 1,
+        "period": null,
+        "job_id": null,
+        "business_kind": "voucher_balance",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "BalanceEmpty",
+        "proof_status": "confirmed",
+        "tx_hash": "0xd2ea74a7912c8c8bb6d5a2939a97d2252f830fef3f2bae6d707337fa1e45bcea",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986275,
+          "confirmations": 2273,
+          "gas_used": 82157
+        },
+        "events": [
+          {
+            "contract": "GrantIssuer",
+            "event": "GrantReturned",
+            "log_index": 5,
+            "values": {
+              "program": 1,
+              "amount": 20000
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1798761600,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986275,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "4802a071d8999e4fcfd292ae",
+        "action": "advance_clock",
+        "category": "advance_clock",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": null,
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": null,
+        "proof_status": "confirmed",
+        "tx_hash": "0xbffdf1f1315d6fec2d5dc3c9c8f24e9888b4dab0a63374e1cfd3607a69983389",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986211,
+          "confirmations": 2340,
+          "gas_used": 28007
+        },
+        "events": [
+          {
+            "contract": "DemoClock",
+            "event": "ClockAdvanced",
+            "log_index": 29,
+            "values": {
+              "previousTimestamp": 1793404800,
+              "timestamp": 1798761600
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1798761600,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986211,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "ac38a70e928c754b152b8369",
+        "action": "execute_payment",
+        "category": "voucher_payment",
+        "effect": "payment",
+        "funds": [
+          {
+            "fund": "operating_voucher",
+            "amount": 0
+          },
+          {
+            "fund": "incentive_voucher",
+            "amount": 10000
+          }
+        ],
+        "amount": 10000,
+        "amount_source": "chain_event",
+        "purpose": "lighting",
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0xbb72c0872b53ba0bb9c04086f476d259a8163ee61075bae023173f505a7d7ce9",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986206,
+          "confirmations": 2346,
+          "gas_used": 252967
+        },
+        "events": [
+          {
+            "contract": "InterbankSettlement",
+            "event": "InterbankSettled",
+            "log_index": 13,
+            "values": {
+              "amount": 10000
+            }
+          },
+          {
+            "contract": "GrantIssuer",
+            "event": "GrantSpent",
+            "log_index": 14,
+            "values": {
+              "operatingAmount": 0,
+              "incentiveAmount": 10000
+            }
+          },
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentExecuted",
+            "log_index": 15,
+            "values": {
+              "requestId": 4,
+              "amount": 10000,
+              "period": 202610,
+              "policyId": 1
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986206,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "957dd3e5b440805a2f42e858",
+        "action": "execute_payment",
+        "category": "voucher_payment",
+        "effect": "payment",
+        "funds": [
+          {
+            "fund": "operating_voucher",
+            "amount": 0
+          },
+          {
+            "fund": "incentive_voucher",
+            "amount": 10000
+          }
+        ],
+        "amount": 10000,
+        "amount_source": "chain_event",
+        "purpose": "lighting",
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0x7b1550374cf5188b833dd76cb708e90acd84be505fdcd10241774ec323e41896",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986196,
+          "confirmations": 2360,
+          "gas_used": 355567
+        },
+        "events": [
+          {
+            "contract": "InterbankSettlement",
+            "event": "InterbankSettled",
+            "log_index": 18,
+            "values": {
+              "amount": 10000
+            }
+          },
+          {
+            "contract": "GrantIssuer",
+            "event": "GrantSpent",
+            "log_index": 19,
+            "values": {
+              "operatingAmount": 0,
+              "incentiveAmount": 10000
+            }
+          },
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentExecuted",
+            "log_index": 20,
+            "values": {
+              "requestId": 3,
+              "amount": 10000,
+              "period": 202610,
+              "policyId": 1
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986196,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "2c512d5fa3b15d3f1e1dcf37",
+        "action": "approve_payment",
+        "category": "approve_payment",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Ready",
+        "proof_status": "confirmed",
+        "tx_hash": "0xe539ea184aa69527ecdcf7db6a5867473218c6db3490ddadcd9199c7966fa652",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986187,
+          "confirmations": 2372,
+          "gas_used": 78156
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "log_index": 16,
+            "values": {
+              "requestId": 6,
+              "approvalCount": 1
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986187,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "424ac7e9c60dff8adc6b2c98",
+        "action": "approve_payment",
+        "category": "approve_payment",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Ready",
+        "proof_status": "confirmed",
+        "tx_hash": "0x8b47b573d8443a3142998856e4be9675884bf85672c569a81a828e89ec473181",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986187,
+          "confirmations": 2375,
+          "gas_used": 61056
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "log_index": 22,
+            "values": {
+              "requestId": 6,
+              "approvalCount": 2
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986187,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "55f56642b84685abfbab879f",
+        "action": "confirm_service",
+        "category": "confirm_service",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Ready",
+        "proof_status": "confirmed",
+        "tx_hash": "0x34aa0be4b81ad2ace1aed23d0153114f226c7c41c6f2c7c53f2b5c8361a0c06b",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986185,
+          "confirmations": 2378,
+          "gas_used": 53161
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "ServiceConfirmed",
+            "log_index": 28,
+            "values": {
+              "requestId": 6
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986185,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "bce58533256003e0a12f32b5",
+        "action": "request_payment",
+        "category": "request_payment",
+        "effect": "none",
+        "funds": [
+          {
+            "fund": "voucher_combined",
+            "amount": 20000
+          }
+        ],
+        "amount": 20000,
+        "amount_source": "chain_event",
+        "purpose": "lighting",
+        "program": null,
+        "period": 202610,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Ready",
+        "proof_status": "confirmed",
+        "tx_hash": "0x7d3163414962f13fecc25aac9b9e72ae73ecfa99162b9f6bc680b947848a5b47",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986183,
+          "confirmations": 2382,
+          "gas_used": 185699
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentRequested",
+            "log_index": 68,
+            "values": {
+              "requestId": 6,
+              "amount": 20000,
+              "source": 1,
+              "period": 202610
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986183,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "f971a51c1165936d7e6401f6",
+        "action": "approve_payment",
+        "category": "approve_payment",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Ready",
+        "proof_status": "confirmed",
+        "tx_hash": "0xf103e5e9f5485ca8b2cb635b9f248c4e9f43d9f37d560328984d4bd14b111787",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986181,
+          "confirmations": 2385,
+          "gas_used": 61056
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "log_index": 45,
+            "values": {
+              "requestId": 5,
+              "approvalCount": 2
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986181,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "c446dccde49a36ffa30ed640",
+        "action": "approve_payment",
+        "category": "approve_payment",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Ready",
+        "proof_status": "confirmed",
+        "tx_hash": "0xf8db2da143d91bfd13b3bd4080153b14e037f0cde6ca0afe3d95c98d862e6fde",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986179,
+          "confirmations": 2390,
+          "gas_used": 78156
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "log_index": 44,
+            "values": {
+              "requestId": 5,
+              "approvalCount": 1
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986179,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "e829fd0060b49c4b27ead0be",
+        "action": "confirm_service",
+        "category": "confirm_service",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Ready",
+        "proof_status": "confirmed",
+        "tx_hash": "0x9c04a232e0cd99618d6f0be9b8498bf49dc0ec3ef617bf3f62bd29765562f142",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986177,
+          "confirmations": 2394,
+          "gas_used": 53161
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "ServiceConfirmed",
+            "log_index": 61,
+            "values": {
+              "requestId": 5
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986177,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "77282eeec247edea50a4a0df",
+        "action": "request_payment",
+        "category": "request_payment",
+        "effect": "none",
+        "funds": [
+          {
+            "fund": "voucher_combined",
+            "amount": 20000
+          }
+        ],
+        "amount": 20000,
+        "amount_source": "chain_event",
+        "purpose": "other",
+        "program": null,
+        "period": 202610,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Ready",
+        "proof_status": "confirmed",
+        "tx_hash": "0x9f4d2642963ce80f8f44240c11b930d3c60ad806231df9b3013e68040f32a0c9",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986176,
+          "confirmations": 2396,
+          "gas_used": 185783
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentRequested",
+            "log_index": 11,
+            "values": {
+              "requestId": 5,
+              "amount": 20000,
+              "source": 1,
+              "period": 202610
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986176,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "019fb0923a3f51d1faeb820e",
+        "action": "approve_payment",
+        "category": "approve_payment",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0x1f3e2f26553c721776361c82ea56db37da23f9bf2bc5eaa22b421a43dbf229b3",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986175,
+          "confirmations": 2399,
+          "gas_used": 61056
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "log_index": 51,
+            "values": {
+              "requestId": 4,
+              "approvalCount": 2
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986175,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "f10669a23251359c3ab72574",
+        "action": "approve_payment",
+        "category": "approve_payment",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0x2ab571aa81e64343e90c71ee5402fcbbf8edde6fc9033de783ecde91a5decfd9",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986174,
+          "confirmations": 2401,
+          "gas_used": 78156
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "log_index": 0,
+            "values": {
+              "requestId": 4,
+              "approvalCount": 1
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986174,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "a21fb116d987069889af1847",
+        "action": "confirm_service",
+        "category": "confirm_service",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0xa93d07cee869ed211300fb0cf078a4a67bc46b00f9e6c691003a39b5ded28038",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986172,
+          "confirmations": 2405,
+          "gas_used": 53161
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "ServiceConfirmed",
+            "log_index": 39,
+            "values": {
+              "requestId": 4
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986172,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "18001c011bccbacfc0b257e1",
+        "action": "request_payment",
+        "category": "request_payment",
+        "effect": "none",
+        "funds": [
+          {
+            "fund": "voucher_combined",
+            "amount": 10000
+          }
+        ],
+        "amount": 10000,
+        "amount_source": "chain_event",
+        "purpose": "lighting",
+        "program": null,
+        "period": 202610,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0x762e886bc2ed8b83351b32d225ea4132717a0d37d1ee29acdaa0928d27eac818",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986171,
+          "confirmations": 2408,
+          "gas_used": 185699
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentRequested",
+            "log_index": 0,
+            "values": {
+              "requestId": 4,
+              "amount": 10000,
+              "source": 1,
+              "period": 202610
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986171,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "bec9c5f3e1e2cf3e940cf3e3",
+        "action": "approve_payment",
+        "category": "approve_payment",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0xd788944942436a037dd95c20d8cb4a2677db9eb2df7e6c6594634b05e29310cf",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986169,
+          "confirmations": 2411,
+          "gas_used": 61056
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "log_index": 1,
+            "values": {
+              "requestId": 3,
+              "approvalCount": 2
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986169,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "837269e5de1893ebaf59cbe1",
+        "action": "approve_payment",
+        "category": "approve_payment",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0xe30fdfd7b3604284be28af4807133a11a6b9949d6d710b3bc553fb72ff67df1a",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986167,
+          "confirmations": 2415,
+          "gas_used": 78156
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentApproved",
+            "log_index": 12,
+            "values": {
+              "requestId": 3,
+              "approvalCount": 1
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986167,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "bf85d87cf26f80206d8479d6",
+        "action": "confirm_service",
+        "category": "confirm_service",
+        "effect": "none",
+        "funds": [],
+        "amount": null,
+        "amount_source": null,
+        "purpose": null,
+        "program": null,
+        "period": null,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0xe5c51e754ea56238a5fbe95dea0ab550fe442714cbc8e1f549dbc168e89fb963",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986165,
+          "confirmations": 2418,
+          "gas_used": 53161
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "ServiceConfirmed",
+            "log_index": 28,
+            "values": {
+              "requestId": 3
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986165,
+        "source": "chain",
+        "unsupported": []
+      },
+      {
+        "entry_key": "b44fee2ca8d84f2527cc91ea",
+        "action": "request_payment",
+        "category": "request_payment",
+        "effect": "none",
+        "funds": [
+          {
+            "fund": "voucher_combined",
+            "amount": 10000
+          }
+        ],
+        "amount": 10000,
+        "amount_source": "chain_event",
+        "purpose": "lighting",
+        "program": null,
+        "period": 202610,
+        "job_id": null,
+        "business_kind": "payment",
+        "business_id": null,
+        "requested_role": null,
+        "signer_role": null,
+        "job_status": null,
+        "chain_status": "Paid",
+        "proof_status": "confirmed",
+        "tx_hash": "0x2a14513a719d1de100511ed9263117ba4de96329d3a0f8a7f031e3d6ff8963ca",
+        "receipt": {
+          "status": 1,
+          "block_number": 41986163,
+          "confirmations": 2422,
+          "gas_used": 185699
+        },
+        "events": [
+          {
+            "contract": "SettlementVault",
+            "event": "PaymentRequested",
+            "log_index": 25,
+            "values": {
+              "requestId": 3,
+              "amount": 10000,
+              "source": 1,
+              "period": 202610
+            }
+          }
+        ],
+        "reason_code": null,
+        "stage": "receipt",
+        "demo_timestamp": 1793404800,
+        "demo_time_source": "receipt_block_end",
+        "block_number": 41986163,
+        "source": "chain",
+        "unsupported": []
+      }
+    ],
+    "event_window": {
+      "from_block": 41984276,
+      "to_block": 41986275,
+      "full_history": false
+    },
+    "limit": 20,
+    "offset": 0,
+    "has_more": true,
+    "database_scan_limit": 201,
+    "database_window": "latest_records_not_pinned_to_chain_block"
+  }
+}

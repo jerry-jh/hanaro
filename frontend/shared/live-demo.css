@@ -1,0 +1,67 @@
+.hanaro-live-demo {
+  --demo-ink: #18283b;
+  --demo-muted: #4f6073;
+  --demo-border: #d9e2ec;
+  --demo-accent: #094a9e;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  color: var(--demo-ink);
+}
+.hanaro-live-demo h1, .hanaro-live-demo h2, .hanaro-live-demo p { margin: 0; }
+.hanaro-live-demo__header { padding: 18px 0 6px; }
+.hanaro-live-demo__header h1 { margin-block: 5px; font-size: clamp(25px, 5vw, 34px); font-weight: 750; }
+.hanaro-live-demo__eyebrow, .hanaro-live-demo__header p { color: var(--demo-muted); font-size: 14px; }
+.hanaro-live-demo__controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.hanaro-live-demo__controls label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; }
+.hanaro-live-demo button, .hanaro-live-demo select {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid var(--demo-border);
+  border-radius: 7px;
+  background: white;
+  color: var(--demo-ink);
+  font: inherit;
+}
+.hanaro-live-demo button { width: fit-content; cursor: pointer; font-size: 13px; font-weight: 650; }
+.hanaro-live-demo button[data-demo-run]:enabled, .hanaro-live-demo button[data-demo-next-month]:enabled {
+  border-color: var(--demo-accent);
+  background: var(--demo-accent);
+  color: white;
+}
+.hanaro-live-demo button:disabled, .hanaro-live-demo select:disabled {
+  cursor: default;
+  background: #eef2f6;
+  color: #5f6e7e;
+}
+.hanaro-live-demo__controls [role="status"] { align-self: center; color: var(--demo-muted); font-size: 13px; }
+.hanaro-live-demo__summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hanaro-live-demo__summary > div, .hanaro-live-demo__step, .hanaro-live-demo__next-month {
+  border: 1px solid var(--demo-border);
+  border-radius: 9px;
+  padding: 12px;
+  background: white;
+}
+.hanaro-live-demo__summary > div { display: grid; gap: 4px; font-size: 13px; }
+.hanaro-live-demo__summary strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.hanaro-live-demo__summary span, .hanaro-live-demo__summary small { color: var(--demo-muted); overflow-wrap: anywhere; }
+.hanaro-live-demo__steps, .hanaro-live-demo__jobs { margin: 0; padding: 0; list-style: none; }
+.hanaro-live-demo__steps { display: grid; gap: 8px; }
+.hanaro-live-demo__step-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.hanaro-live-demo__step-head h2 { font-size: 15px; font-weight: 700; }
+.hanaro-live-demo__step-head p, .hanaro-live-demo .hanaro-live-demo__detail, .hanaro-live-demo__next-month p { color: var(--demo-muted); font-size: 13px; }
+.hanaro-live-demo__number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e9f1fb; color: var(--demo-accent); font-size: 13px; font-weight: 700; }
+.hanaro-live-demo .hanaro-live-demo__detail { margin-top: 8px; }
+.hanaro-live-demo__refusal, .hanaro-live-demo__next-month button { margin-top: 8px; }
+.hanaro-live-demo__job { display: grid; gap: 3px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--demo-border); font-size: 13px; }
+.hanaro-live-demo__job [data-demo-status="CONFIRMED"] { color: #146346; }
+.hanaro-live-demo__job [data-demo-status="PRECHECK_FAILED"], .hanaro-live-demo__job [data-demo-status="REVERTED"], .hanaro-live-demo__error { color: #a1242c; }
+.hanaro-live-demo .hanaro-live-demo__hash { color: var(--demo-accent); text-decoration: underline; overflow-wrap: anywhere; font-family: monospace; }
+@media (max-width: 570px) {
+  .hanaro-live-demo__summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hanaro-live-demo__summary > div:last-child { grid-column: 1 / -1; }
+  .hanaro-live-demo__step-head { grid-template-columns: auto minmax(0, 1fr); }
+  .hanaro-live-demo__step-head button { grid-column: 2; }
+}

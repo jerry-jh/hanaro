@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-21T09:12:19.425638+00:00",
+  "transport": "local Next.js server proxy -> Railway HTTPS GET public ledger",
+  "status": 200,
+  "building_id": "building-1",
+  "chain_id": 91342,
+  "block_number": 41907218,
+  "balances": [
+    {
+      "fund": "parking_revenue",
+      "amount": 0,
+      "unit": "KRW",
+      "custody": "MockDepositTokenH / SettlementVault",
+      "source": "chain"
+    },
+    {
+      "fund": "operating_voucher",
+      "amount": 0,
+      "unit": "KRW",
+      "custody": "VoucherIssuer / program 0",
+      "source": "chain"
+    },
+    {
+      "fund": "incentive_voucher",
+      "amount": 0,
+      "unit": "KRW",
+      "custody": "VoucherIssuer / program 1",
+      "source": "chain"
+    }
+  ],
+  "entries_count": 0,
+  "source": "chain+database"
+}

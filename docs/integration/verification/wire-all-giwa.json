@@ -1,0 +1,1213 @@
+{
+  "deployment": "giwa-sepolia-grant-integration.json",
+  "chain_writes_enabled": false,
+  "database": "temporary SQLite with no production records",
+  "cold_definition": "first request to this path on a shared fresh local process",
+  "samples": [
+    {
+      "screen": "/district",
+      "path": "/v1/buildings",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.719,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107925,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 1,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x935ec0f967514cbf618151065def7e281c165bc5890e66d31f9ae8c4c3cc8368",
+            "block": 41987571,
+            "building_id": "building-1",
+            "building_wallet": "0xC3F123d87F8535A0fB49cfCF82F7AF6024c04054",
+            "name": null,
+            "dong": null
+          }
+        }
+      },
+      "warm": {
+        "seconds": 8.663,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107926,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 1,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x935ec0f967514cbf618151065def7e281c165bc5890e66d31f9ae8c4c3cc8368",
+            "block": 41987571,
+            "building_id": "building-1",
+            "building_wallet": "0xC3F123d87F8535A0fB49cfCF82F7AF6024c04054",
+            "name": null,
+            "dong": null
+          }
+        }
+      }
+    },
+    {
+      "screen": "/district",
+      "path": "/v1/buildings/building-1/support",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 3.075,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107935,
+          "demo_period": 202611,
+          "balances": [
+            {
+              "fund": "parking_revenue",
+              "amount": 26240,
+              "unit": "KRW",
+              "custody": "MockDepositToken (bankH) / SettlementVault",
+              "source": "chain"
+            },
+            {
+              "fund": "operating_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 0",
+              "source": "chain"
+            },
+            {
+              "fund": "incentive_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 1",
+              "source": "chain"
+            }
+          ],
+          "unsupported": [
+            "scope_enumeration_requires_program_creation_events"
+          ]
+        }
+      },
+      "warm": {
+        "seconds": 3.095,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107938,
+          "demo_period": 202611,
+          "balances": [
+            {
+              "fund": "parking_revenue",
+              "amount": 26240,
+              "unit": "KRW",
+              "custody": "MockDepositToken (bankH) / SettlementVault",
+              "source": "chain"
+            },
+            {
+              "fund": "operating_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 0",
+              "source": "chain"
+            },
+            {
+              "fund": "incentive_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 1",
+              "source": "chain"
+            }
+          ],
+          "unsupported": [
+            "scope_enumeration_requires_program_creation_events"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "/district",
+      "path": "/v1/buildings/building-1/claims",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.046,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107941,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 0
+        }
+      },
+      "warm": {
+        "seconds": 1.046,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107942,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 0
+        }
+      }
+    },
+    {
+      "screen": "/district",
+      "path": "/v1/buildings/building-1/grant-activity",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.05,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107943,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 0
+        }
+      },
+      "warm": {
+        "seconds": 1.051,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107944,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 0
+        }
+      }
+    },
+    {
+      "screen": "/miyuol",
+      "path": "/v1/buildings/building-1/settlements",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.143,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107945,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 2,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x0077674030f0eef4ad5e6a8e262b4c0d9b0ec248229810978bd022d3610fedf3",
+            "block": 42094835,
+            "settlement_id": "LW-f5bf58c90adc4094b2ab7066e83c",
+            "settlement_id_hex": "0x4c572d6635626635386339306164633430393462326162373036366538336300",
+            "state": "CONVERTED",
+            "period": null,
+            "building_share": 93120,
+            "demo_timestamp": 1793458800
+          }
+        }
+      },
+      "warm": {
+        "seconds": 1.227,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107946,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 2,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x0077674030f0eef4ad5e6a8e262b4c0d9b0ec248229810978bd022d3610fedf3",
+            "block": 42094835,
+            "settlement_id": "LW-f5bf58c90adc4094b2ab7066e83c",
+            "settlement_id_hex": "0x4c572d6635626635386339306164633430393462326162373036366538336300",
+            "state": "CONVERTED",
+            "period": null,
+            "building_share": 93120,
+            "demo_timestamp": 1793458800
+          }
+        }
+      }
+    },
+    {
+      "screen": "/bank-h",
+      "path": "/v1/buildings/building-1/requests",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 6.321,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107947,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 2,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+            "block": 42095026,
+            "request_id": "2",
+            "recipient": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+            "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+            "amount": 80000,
+            "payment_source": 0,
+            "period": 202611,
+            "demo_timestamp": 1793458800,
+            "chain_status": "Paid",
+            "approvals": 2,
+            "approvals_required": 2,
+            "service_confirmed": true,
+            "creation_event": {
+              "source": "chain_log",
+              "event": "PaymentRequested",
+              "tx_hash": "0x5cecbd725fb017250b9b8382f6afcb735ecbb1aa241ced6d1b5a664ff2e2ef2f",
+              "block_number": 42094865,
+              "block_hash": "0x4115888ccacb0f3a476bcf4a4a11f5071b9a52ae386035fd4e0bcdf9c5e7ade3",
+              "log_index": 138,
+              "recorded_at": null
+            },
+            "execution_event": {
+              "source": "chain_log",
+              "event": "PaymentExecuted",
+              "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+              "block_number": 42095026,
+              "block_hash": "0x03528cb724f7453661714ce9fc1dde67312f05fffbdeb632a44b3e31648d55a8",
+              "log_index": 171,
+              "recorded_at": null
+            },
+            "from_bank": "bankH",
+            "to_bank": "bankB"
+          }
+        }
+      },
+      "warm": {
+        "seconds": 1.267,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107954,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 2,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+            "block": 42095026,
+            "request_id": "2",
+            "recipient": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+            "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+            "amount": 80000,
+            "payment_source": 0,
+            "period": 202611,
+            "demo_timestamp": 1793458800,
+            "chain_status": "Paid",
+            "approvals": 2,
+            "approvals_required": 2,
+            "service_confirmed": true,
+            "creation_event": {
+              "source": "chain_log",
+              "event": "PaymentRequested",
+              "tx_hash": "0x5cecbd725fb017250b9b8382f6afcb735ecbb1aa241ced6d1b5a664ff2e2ef2f",
+              "block_number": 42094865,
+              "block_hash": "0x4115888ccacb0f3a476bcf4a4a11f5071b9a52ae386035fd4e0bcdf9c5e7ade3",
+              "log_index": 138,
+              "recorded_at": null
+            },
+            "execution_event": {
+              "source": "chain_log",
+              "event": "PaymentExecuted",
+              "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+              "block_number": 42095026,
+              "block_hash": "0x03528cb724f7453661714ce9fc1dde67312f05fffbdeb632a44b3e31648d55a8",
+              "log_index": 171,
+              "recorded_at": null
+            },
+            "from_bank": "bankH",
+            "to_bank": "bankB"
+          }
+        }
+      }
+    },
+    {
+      "screen": "/bank-h",
+      "path": "/v1/banks/accounts",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.048,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107955,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 5,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0xc4b4db0f3df32ab215a9e9303e29ce6b886f6bb8ee7430e382e81705eae62c98",
+            "block": 41987512,
+            "bank_role": "bankH",
+            "bank_address": "0xDa4D2D536acAAAa5dE59664FCa10C356C0De8650",
+            "token_address": "0x9E8286B1e9288D6D8F9E1e2fCa3daf4D9CE8d009",
+            "balance": 340000,
+            "issued": 500000,
+            "redeemed": 0,
+            "incoming": 0,
+            "outgoing": 160000
+          }
+        }
+      },
+      "warm": {
+        "seconds": 8.591,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107956,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 5,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0xc4b4db0f3df32ab215a9e9303e29ce6b886f6bb8ee7430e382e81705eae62c98",
+            "block": 41987512,
+            "bank_role": "bankH",
+            "bank_address": "0xDa4D2D536acAAAa5dE59664FCa10C356C0De8650",
+            "token_address": "0x9E8286B1e9288D6D8F9E1e2fCa3daf4D9CE8d009",
+            "balance": 340000,
+            "issued": 500000,
+            "redeemed": 0,
+            "incoming": 0,
+            "outgoing": 160000
+          }
+        }
+      }
+    },
+    {
+      "screen": "/bank-h",
+      "path": "/v1/banks/bankH/transactions",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.032,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107965,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 5,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+            "block": 42095026,
+            "event": "InterbankSent",
+            "account": "0xC3F123d87F8535A0fB49cfCF82F7AF6024c04054",
+            "amount": 80000,
+            "timestamp": 1793458800,
+            "log_index": 170,
+            "counterparty": "bankB"
+          }
+        }
+      },
+      "warm": {
+        "seconds": 1.029,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107966,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 5,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+            "block": 42095026,
+            "event": "InterbankSent",
+            "account": "0xC3F123d87F8535A0fB49cfCF82F7AF6024c04054",
+            "amount": 80000,
+            "timestamp": 1793458800,
+            "log_index": 170,
+            "counterparty": "bankB"
+          }
+        }
+      }
+    },
+    {
+      "screen": "/bank-h",
+      "path": "/v1/ledger/building-1?include_activity=true&limit=100",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 0.626,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain+database",
+          "block_number": 42107967,
+          "balances": [
+            {
+              "fund": "parking_revenue",
+              "amount": 26240,
+              "unit": "KRW",
+              "custody": "MockDepositTokenH / SettlementVault",
+              "source": "chain"
+            },
+            {
+              "fund": "operating_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 0",
+              "source": "chain"
+            },
+            {
+              "fund": "incentive_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 1",
+              "source": "chain"
+            }
+          ],
+          "activity": {
+            "source": "chain+database",
+            "chain_id": 91342,
+            "building_id": "building-1",
+            "block_number": 42107967,
+            "block_hash": "0x57d2923b205ad82c159d61e96ab7c0a848efeab8c2ba1bca901a0eeffc715ff4",
+            "confirmations": 1,
+            "demo_timestamp": 1793458800,
+            "demo_period": 202611,
+            "unit": "KRW",
+            "unsupported": [
+              "bounded_window_not_full_history",
+              "external_failed_transactions_without_logs_or_jobs_not_discoverable"
+            ],
+            "audience": "institution",
+            "event_window": {
+              "from_block": 42105968,
+              "to_block": 42107967,
+              "full_history": false
+            },
+            "limit": 100,
+            "offset": 0,
+            "has_more": false,
+            "database_scan_limit": 201,
+            "database_window": "latest_records_not_pinned_to_chain_block"
+          }
+        }
+      },
+      "warm": {
+        "seconds": 0.616,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain+database",
+          "block_number": 42107968,
+          "balances": [
+            {
+              "fund": "parking_revenue",
+              "amount": 26240,
+              "unit": "KRW",
+              "custody": "MockDepositTokenH / SettlementVault",
+              "source": "chain"
+            },
+            {
+              "fund": "operating_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 0",
+              "source": "chain"
+            },
+            {
+              "fund": "incentive_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 1",
+              "source": "chain"
+            }
+          ],
+          "activity": {
+            "source": "chain+database",
+            "chain_id": 91342,
+            "building_id": "building-1",
+            "block_number": 42107968,
+            "block_hash": "0x959a0cfe34424f799480445be97b6d81cc1dca9a1616893d6419dac7297bc038",
+            "confirmations": 1,
+            "demo_timestamp": 1793458800,
+            "demo_period": 202611,
+            "unit": "KRW",
+            "unsupported": [
+              "bounded_window_not_full_history",
+              "external_failed_transactions_without_logs_or_jobs_not_discoverable"
+            ],
+            "audience": "institution",
+            "event_window": {
+              "from_block": 42105969,
+              "to_block": 42107968,
+              "full_history": false
+            },
+            "limit": 100,
+            "offset": 0,
+            "has_more": false,
+            "database_scan_limit": 201,
+            "database_window": "latest_records_not_pinned_to_chain_block"
+          }
+        }
+      }
+    },
+    {
+      "screen": "/bank-h",
+      "path": "/v1/buildings/building-1/audit",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 0.003,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "database",
+          "entries_count": 0
+        }
+      },
+      "warm": {
+        "seconds": 0.001,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "database",
+          "entries_count": 0
+        }
+      }
+    },
+    {
+      "screen": "/bank-a",
+      "path": "/v1/banks/bankA/transactions",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 6.214,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107968,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 1,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x6f5f606231a0415f973ca299a0f713190abb2c0d271a28918ff035bd42e01424",
+            "block": 41987527,
+            "event": "WholesaleIssued",
+            "account": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+            "amount": 500000,
+            "timestamp": 1790812800,
+            "log_index": 13,
+            "counterparty": null
+          }
+        }
+      },
+      "warm": {
+        "seconds": 1.077,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107974,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 1,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x6f5f606231a0415f973ca299a0f713190abb2c0d271a28918ff035bd42e01424",
+            "block": 41987527,
+            "event": "WholesaleIssued",
+            "account": "0xb4972CEDAA99d59C1B1cDe6Abe16836b82a63716",
+            "amount": 500000,
+            "timestamp": 1790812800,
+            "log_index": 13,
+            "counterparty": null
+          }
+        }
+      }
+    },
+    {
+      "screen": "/bok",
+      "path": "/v1/interbank",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.031,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107975,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 2,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+            "block": 42095026,
+            "log_index": 170,
+            "timestamp": 1793458800,
+            "same_bank": false,
+            "from_bank": "bankH",
+            "to_bank": "bankB",
+            "from_bank_address": "0xDa4D2D536acAAAa5dE59664FCa10C356C0De8650",
+            "to_bank_address": "0xBd6564682a796921268Bd925d40f37b2c67CDa90",
+            "payer": "0xC3F123d87F8535A0fB49cfCF82F7AF6024c04054",
+            "payee": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+            "amount": 80000
+          }
+        }
+      },
+      "warm": {
+        "seconds": 1.031,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107976,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 2,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+            "block": 42095026,
+            "log_index": 170,
+            "timestamp": 1793458800,
+            "same_bank": false,
+            "from_bank": "bankH",
+            "to_bank": "bankB",
+            "from_bank_address": "0xDa4D2D536acAAAa5dE59664FCa10C356C0De8650",
+            "to_bank_address": "0xBd6564682a796921268Bd925d40f37b2c67CDa90",
+            "payer": "0xC3F123d87F8535A0fB49cfCF82F7AF6024c04054",
+            "payee": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+            "amount": 80000
+          }
+        }
+      }
+    },
+    {
+      "screen": "/bank-b",
+      "path": "/v1/banks/bankB/transactions",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.044,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107977,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 2,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+            "block": 42095026,
+            "event": "InterbankReceived",
+            "account": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+            "amount": 80000,
+            "timestamp": 1793458800,
+            "log_index": 170,
+            "counterparty": "bankH"
+          }
+        }
+      },
+      "warm": {
+        "seconds": 6.09,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107978,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 2,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0x2e874d8686f6978ba54285c5538f489ae24754d279e52837ec2e68e4df3c08c0",
+            "block": 42095026,
+            "event": "InterbankReceived",
+            "account": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+            "amount": 80000,
+            "timestamp": 1793458800,
+            "log_index": 170,
+            "counterparty": "bankH"
+          }
+        }
+      }
+    },
+    {
+      "screen": "/vendor",
+      "path": "/v1/vendors",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.235,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107985,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 4,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0xb8e997248c87ac859d45902be96db2b556eab99cc5f9b6c7ac8277386e03385c",
+            "block": 41987579,
+            "vendor_role": "vendor",
+            "address": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+            "bank_role": "bankB",
+            "balance": 160000
+          }
+        }
+      },
+      "warm": {
+        "seconds": 1.246,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107986,
+          "demo_period": 202611,
+          "unsupported": [],
+          "items_count": 4,
+          "first_item": {
+            "source": "chain",
+            "tx_hash": "0xb8e997248c87ac859d45902be96db2b556eab99cc5f9b6c7ac8277386e03385c",
+            "block": 41987579,
+            "vendor_role": "vendor",
+            "address": "0x9CE7C328cDF7F8e0076a5013CF9585EECf4484e3",
+            "bank_role": "bankB",
+            "balance": 160000
+          }
+        }
+      }
+    },
+    {
+      "screen": "/operator",
+      "path": "/v1/actions",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 0.002,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "chain_writes_enabled": false,
+          "actions_count": 4
+        }
+      },
+      "warm": {
+        "seconds": 0.001,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "chain_writes_enabled": false,
+          "actions_count": 4
+        }
+      }
+    },
+    {
+      "screen": "/operator",
+      "path": "/v1/demo/live-writes",
+      "limit_seconds": 60,
+      "cold": {
+        "seconds": 0.811,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107987,
+          "demo_period": 202611,
+          "unsupported": []
+        }
+      },
+      "warm": {
+        "seconds": 0.829,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107988,
+          "demo_period": 202611,
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "screen": "/operator",
+      "path": "/v1/demo/clock",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 0.832,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107989,
+          "period": 202611,
+          "demo_period": 202611,
+          "timestamp": 1793458800,
+          "unsupported": []
+        }
+      },
+      "warm": {
+        "seconds": 4.409,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107993,
+          "period": 202611,
+          "demo_period": 202611,
+          "timestamp": 1793458800,
+          "unsupported": []
+        }
+      }
+    },
+    {
+      "screen": "/operator",
+      "path": "/v1/buildings/building-1/policy",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 6.758,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42107994,
+          "demo_period": 202611,
+          "owner_count": 8,
+          "active_policy_id": "2",
+          "unsupported": [
+            "rule_enumeration_requires_proposal_creation_events"
+          ]
+        }
+      },
+      "warm": {
+        "seconds": 6.813,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42108001,
+          "demo_period": 202611,
+          "owner_count": 8,
+          "active_policy_id": "2",
+          "unsupported": [
+            "rule_enumeration_requires_proposal_creation_events"
+          ]
+        }
+      }
+    },
+    {
+      "screen": "/?resident=102",
+      "path": "/v1/buildings/building-1/residents/102",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.038,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42108007,
+          "demo_period": 202611,
+          "active_policy_id": "2",
+          "balances": {
+            "parking_revenue": 26240,
+            "operating_voucher": 0,
+            "incentive_voucher": 0
+          },
+          "resident": "102",
+          "maintenance_fee": null,
+          "payable_amount": null,
+          "unsupported": [],
+          "proposals_count": 2,
+          "household_benefit": 10000
+        }
+      },
+      "warm": {
+        "seconds": 1.019,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42108008,
+          "demo_period": 202611,
+          "active_policy_id": "2",
+          "balances": {
+            "parking_revenue": 26240,
+            "operating_voucher": 0,
+            "incentive_voucher": 0
+          },
+          "resident": "102",
+          "maintenance_fee": null,
+          "payable_amount": null,
+          "unsupported": [],
+          "proposals_count": 2,
+          "household_benefit": 10000
+        }
+      }
+    },
+    {
+      "screen": "/?resident=102",
+      "path": "/v1/ledger/building-1?view=public",
+      "limit_seconds": 60,
+      "cold": {
+        "seconds": 6.671,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain+database",
+          "block_number": 42108009,
+          "balances": [
+            {
+              "fund": "parking_revenue",
+              "amount": 26240,
+              "unit": "KRW",
+              "custody": "MockDepositTokenH / SettlementVault",
+              "source": "chain"
+            },
+            {
+              "fund": "operating_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 0",
+              "source": "chain"
+            },
+            {
+              "fund": "incentive_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 1",
+              "source": "chain"
+            }
+          ],
+          "activity": {
+            "source": "chain+database",
+            "chain_id": 91342,
+            "building_id": "building-1",
+            "block_number": 42108009,
+            "block_hash": "0x8337909c9a5b93d5537248980289e8f5d893804cd400c707dda446488340b683",
+            "confirmations": 1,
+            "demo_timestamp": 1793458800,
+            "demo_period": 202611,
+            "unit": "KRW",
+            "unsupported": [
+              "external_failed_transactions_without_logs_or_jobs_not_discoverable"
+            ],
+            "audience": "public",
+            "event_window": {
+              "from_block": 41987508,
+              "to_block": 42108009,
+              "full_history": false
+            },
+            "limit": 20,
+            "offset": 0,
+            "has_more": false,
+            "database_scan_limit": 201,
+            "database_window": "latest_records_not_pinned_to_chain_block"
+          }
+        }
+      },
+      "warm": {
+        "seconds": 0.002,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain+database",
+          "block_number": 42108009,
+          "balances": [
+            {
+              "fund": "parking_revenue",
+              "amount": 26240,
+              "unit": "KRW",
+              "custody": "MockDepositTokenH / SettlementVault",
+              "source": "chain"
+            },
+            {
+              "fund": "operating_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 0",
+              "source": "chain"
+            },
+            {
+              "fund": "incentive_voucher",
+              "amount": 0,
+              "unit": "KRW",
+              "custody": "GrantIssuer / program 1",
+              "source": "chain"
+            }
+          ],
+          "activity": {
+            "source": "chain+database",
+            "chain_id": 91342,
+            "building_id": "building-1",
+            "block_number": 42108009,
+            "block_hash": "0x8337909c9a5b93d5537248980289e8f5d893804cd400c707dda446488340b683",
+            "confirmations": 1,
+            "demo_timestamp": 1793458800,
+            "demo_period": 202611,
+            "unit": "KRW",
+            "unsupported": [
+              "external_failed_transactions_without_logs_or_jobs_not_discoverable"
+            ],
+            "audience": "public",
+            "event_window": {
+              "from_block": 41987508,
+              "to_block": 42108009,
+              "full_history": false
+            },
+            "limit": 20,
+            "offset": 0,
+            "has_more": false,
+            "database_scan_limit": 201,
+            "database_window": "latest_records_not_pinned_to_chain_block"
+          }
+        }
+      }
+    },
+    {
+      "screen": "/?resident=103",
+      "path": "/v1/buildings/building-1/residents/103",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 8.651,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42108016,
+          "demo_period": 202611,
+          "active_policy_id": "2",
+          "balances": {
+            "parking_revenue": 26240,
+            "operating_voucher": 0,
+            "incentive_voucher": 0
+          },
+          "resident": "103",
+          "maintenance_fee": null,
+          "payable_amount": null,
+          "unsupported": [],
+          "proposals_count": 2,
+          "household_benefit": 10000
+        }
+      },
+      "warm": {
+        "seconds": 1.023,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42108025,
+          "demo_period": 202611,
+          "active_policy_id": "2",
+          "balances": {
+            "parking_revenue": 26240,
+            "operating_voucher": 0,
+            "incentive_voucher": 0
+          },
+          "resident": "103",
+          "maintenance_fee": null,
+          "payable_amount": null,
+          "unsupported": [],
+          "proposals_count": 2,
+          "household_benefit": 10000
+        }
+      }
+    },
+    {
+      "screen": "/?resident=104",
+      "path": "/v1/buildings/building-1/residents/104",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 1.021,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42108026,
+          "demo_period": 202611,
+          "active_policy_id": "2",
+          "balances": {
+            "parking_revenue": 26240,
+            "operating_voucher": 0,
+            "incentive_voucher": 0
+          },
+          "resident": "104",
+          "maintenance_fee": null,
+          "payable_amount": null,
+          "unsupported": [],
+          "proposals_count": 2,
+          "household_benefit": 10000
+        }
+      },
+      "warm": {
+        "seconds": 8.633,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42108027,
+          "demo_period": 202611,
+          "active_policy_id": "2",
+          "balances": {
+            "parking_revenue": 26240,
+            "operating_voucher": 0,
+            "incentive_voucher": 0
+          },
+          "resident": "104",
+          "maintenance_fee": null,
+          "payable_amount": null,
+          "unsupported": [],
+          "proposals_count": 2,
+          "household_benefit": 10000
+        }
+      }
+    },
+    {
+      "screen": "/bank-h",
+      "path": "/v1/buildings/building-1/requests/2?from_block=42094865&to_block=42094865",
+      "limit_seconds": 20,
+      "cold": {
+        "seconds": 3.329,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42108036,
+          "demo_period": 202611,
+          "unsupported": [
+            "execution_tx_not_found_in_event_window"
+          ]
+        }
+      },
+      "warm": {
+        "seconds": 3.32,
+        "status": 200,
+        "within_limit": true,
+        "values": {
+          "source": "chain",
+          "block_number": 42108039,
+          "demo_period": 202611,
+          "unsupported": [
+            "execution_tx_not_found_in_event_window"
+          ]
+        }
+      }
+    }
+  ]
+}

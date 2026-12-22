@@ -1,0 +1,10 @@
+.env
+.env.*
+.local-kit/
+.pytest_cache/
+*.db
+*.local.json
+!/contracts/deployments/giwa-sepolia-grant-integration-vercel.local.json
+/contracts/broadcast/
+/contracts/cache/
+/contracts/out/

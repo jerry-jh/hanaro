@@ -1,0 +1,32 @@
+{
+  "network": "synthetic-two-bank",
+  "chainId": 91342,
+  "contracts": {
+    "BuildingGovernance": "0x4a16c038822dfcba4622e725e07f1783c1a4d62b",
+    "SettlementVault": "0xdaa9ef6b33b25a733e1f59857f37445592df4e48",
+    "GrantIssuer": "0xdbff10b466e4184551a600e2b0d25a85849ca0ed",
+    "MockDepositToken (은행 A)": "0xb83272ede5630bf234f09aaab522deffdc016ee0",
+    "MockDepositToken (은행 B)": "0x1a905843d5c1b248d7198b8173d75831cadbd2b3",
+    "MockWholesaleCBDC": "0xd848f9cbcfda95ff7b7cdd814d67d32e9154aef3",
+    "InterbankSettlement": "0x5d7b88f53ed38767fc6d909fbe4f6d8e241c82ad",
+    "DemoClock": "0x702d260ca1e1f9c070cb1cd4aad0076074a5837d"
+  },
+  "roles": {
+    "centralBank": "0xbaba99328526f7d869a4f7f64de70af8be801dee",
+    "bankA": "0x7c0a2075fbfc2854de9d04f0abb20ff22f1b6f30",
+    "bankB": "0x86dfc23732615aced4614087d537f714a9336c8a",
+    "platform": "0x145399b19c9d388431820cfafff26ab711eae06f",
+    "representative": "0x985b9db383336e5597704634ac0e4e94c284b8c6",
+    "operator": "0x7b352976788b06434950ebd7f01f839806f086ee",
+    "district": "0x7f22106b4ea315ab94c4a9d35458cca617d424dc",
+    "vendor": "0x473147d16e34923c39997b26b3aef14dd89291e1",
+    "owner1": "0x1431712b8eff6dc6d0ea3a8251f6c9c15705847f",
+    "owner2": "0xe2d9d2363cd339d8a621e624d52eceecf7cbdf2c",
+    "owner3": "0x87bded8c501340cf889e1cc3ad2842c4ff5b28de",
+    "owner4": "0xac6f9b4a63d510387af25e2ff4192ef12ff5638a",
+    "owner5": "0x226e513e0795c284bc5518c5a5f8af48283adafb",
+    "owner6": "0x158972931b0b4189df7943c94bec72b2cc45df11",
+    "owner7": "0x52f4b8ec1456c117c45ab1eb466e58e52f608666",
+    "owner8": "0x6f2e5edbde46953eb836e2f7c04383a98a3d68a8"
+  }
+}

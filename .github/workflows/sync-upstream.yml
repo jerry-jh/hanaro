@@ -1,0 +1,80 @@
+name: Sync upstream
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-upstream
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - name: Check access to the private upstream repositories
+        id: upstream-access
+        env:
+          # Fine-grained PAT with Contents read access to contracts, backend, and frontend.
+          HANARO_SYNC_TOKEN: ${{ secrets.HANARO_SYNC_TOKEN }}
+        run: |
+          if [ -z "$HANARO_SYNC_TOKEN" ]; then
+            echo '동기화를 건너뜁니다. 원본 저장소 세 곳에 읽기 권한이 있는 HANARO_SYNC_TOKEN을 등록하세요.'
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'configured=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.upstream-access.outputs.configured == 'true'
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Import new upstream commits
+        if: steps.upstream-access.outputs.configured == 'true'
+        id: sync
+        env:
+          GH_TOKEN: ${{ secrets.HANARO_SYNC_TOKEN }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          before=$(git rev-parse HEAD)
+          scripts/sync-upstream.sh
+          if [ "$before" != "$(git rev-parse HEAD)" ]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open a synchronization pull request
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          desired_state=$(git hash-object sync/upstream.json)
+          pending_commits=$(gh pr list --base "$DEFAULT_BRANCH" --state open --limit 100 \
+            --json headRefName,headRefOid,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository == false and (.headRefName | startswith("sync/upstream-"))) | .headRefOid')
+          while IFS= read -r pending; do
+            [ -n "$pending" ] || continue
+            pending_state=$(gh api --method GET 'repos/{owner}/{repo}/contents/sync/upstream.json' \
+              -f ref="$pending" --jq .sha)
+            if [ "$pending_state" = "$desired_state" ]; then
+              echo '같은 원본 SHA를 담은 동기화 PR이 열려 있습니다.'
+              exit 0
+            fi
+          done <<< "$pending_commits"
+
+          branch="sync/upstream-$(date -u +%Y%m%d-%H%M)"
+          git -c credential.https://github.com.helper= \
+            -c 'credential.https://github.com.helper=!gh auth git-credential' \
+            push origin "HEAD:refs/heads/$branch"
+          printf '%s\n' '원본 저장소의 새 커밋을 가져왔습니다. `sync/upstream.json`에서 가져온 SHA를 확인할 수 있습니다.' > "$RUNNER_TEMP/hanaro-upstream-pr.md"
+          gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
+            --title '원본 저장소 동기화' --body-file "$RUNNER_TEMP/hanaro-upstream-pr.md"

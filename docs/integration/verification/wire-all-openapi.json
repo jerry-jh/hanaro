@@ -1,0 +1,79 @@
+{
+  "baseline": "2dadb24",
+  "existing_paths_unchanged": 24,
+  "existing_schemas_unchanged": 44,
+  "existing_schema_additions": {
+    "Role": [
+      "vendor"
+    ],
+    "LiveWritesResponse": [
+      "scenario (optional)"
+    ]
+  },
+  "new_paths": {
+    "/v1/banks/accounts": [
+      "get"
+    ],
+    "/v1/banks/{bank_role}/transactions": [
+      "get"
+    ],
+    "/v1/buildings": [
+      "get"
+    ],
+    "/v1/buildings/{building_id}/claims": [
+      "get"
+    ],
+    "/v1/buildings/{building_id}/grant-activity": [
+      "get"
+    ],
+    "/v1/buildings/{building_id}/requests": [
+      "get"
+    ],
+    "/v1/buildings/{building_id}/residents/{resident}": [
+      "get"
+    ],
+    "/v1/buildings/{building_id}/residents/{resident}/votes/{proposal_id}": [
+      "post"
+    ],
+    "/v1/buildings/{building_id}/settlements": [
+      "get"
+    ],
+    "/v1/interbank": [
+      "get"
+    ],
+    "/v1/vendors": [
+      "get"
+    ]
+  },
+  "new_schemas": [
+    "AccountItem",
+    "Ballot",
+    "BallotInput",
+    "BallotTally",
+    "BankTransactionItem",
+    "Benefits",
+    "BuildingItem",
+    "ClaimItem",
+    "Evidence",
+    "FundBenefit",
+    "GrantItem",
+    "InterbankItem",
+    "LiveDemoScenario",
+    "MaintenanceFee",
+    "OperationsPage_AccountItem_",
+    "OperationsPage_BankTransactionItem_",
+    "OperationsPage_BuildingItem_",
+    "OperationsPage_ClaimItem_",
+    "OperationsPage_GrantItem_",
+    "OperationsPage_InterbankItem_",
+    "OperationsPage_PaymentItem_",
+    "OperationsPage_SettlementItem_",
+    "OperationsPage_VendorItem_",
+    "PaymentBenefit",
+    "PaymentItem",
+    "ResidentProposal",
+    "ResidentSnapshot",
+    "SettlementItem",
+    "VendorItem"
+  ]
+}

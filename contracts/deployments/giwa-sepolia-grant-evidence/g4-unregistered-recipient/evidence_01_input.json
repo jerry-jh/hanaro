@@ -1,0 +1,18 @@
+{
+  "scenario_id": "g4-unregistered-recipient",
+  "request_id": null,
+  "settlement_id": "0x53542d323032362d31302d303031000000000000000000000000000000000000",
+  "invoice_id": null,
+  "policy_contract": "0xeed340875ff358b129996f0e2437357ff50d9f7c",
+  "policy_version": 1,
+  "precheck": {
+    "block": 41986190,
+    "selector": "0x7ab37d7f"
+  },
+  "expected_reason": "UnregisteredRecipient",
+  "amount": 80000,
+  "recipient": "0x4CaAE23Dd595544f85b0d12d6848b34cb2D01363",
+  "purpose": "0x636c65616e696e67000000000000000000000000000000000000000000000000",
+  "payment_source": 0,
+  "approval_ref": []
+}
